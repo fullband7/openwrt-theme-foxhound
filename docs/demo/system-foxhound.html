@@ -4,7 +4,7 @@
 		<meta name="viewport" content="initial-scale=1.0">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/cascade.css">
 		<link id="fh-theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/palette/dark.css">
-		<script>(function(){try{var m=localStorage.getItem("foxhound_theme_mode");if(m&&/^[A-Za-z0-9_-]{1,64}$/.test(m)){var l=document.getElementById("fh-theme-css");if(l)l.href=l.href.replace(/\/palette\/[^/?#]+\.css/,"/palette/"+m+".css");}}catch(e){}})();</script>
+		<script>(function(){try{var m=localStorage.getItem("foxhound_theme_mode");if(m==="light"||m==="tailwind"){var l=document.getElementById("fh-theme-css");if(l)l.href=l.href.replace("dark.css",m+".css");}}catch(e){}})();</script>
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/mobile.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/icons.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/passwall.css">
@@ -144,7 +144,11 @@
             <div class="cbi-value">
             <div class="cbi-value-header">Color Mode</div>
             <div class="cbi-value-field">
-                <select id="theme_mode_select" class="cbi-input-select"></select>
+                <select id="theme_mode_select" class="cbi-input-select">
+                    <option value="dark" selected="">Dark</option>
+                    <option value="light">Light</option>
+                    <option value="tailwind">Tailwind</option>
+                </select>
                 <div style="margin-top: 8px;">
                     <button type="button" id="theme_apply_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Apply</button>
                 </div>
@@ -200,106 +204,13 @@
 (function(){
     "use strict";
     var STORAGE_KEY = "foxhound_theme_mode";
-    var PALETTE_RE = /^[A-Za-z0-9_-]{1,64}$/;
     function currentMode(){
-        try {
-            var mode = localStorage.getItem(STORAGE_KEY);
-            return mode && PALETTE_RE.test(mode) ? mode : "dark";
-        } catch (e) {
-            return "dark";
-        }
-    }
-    function paletteLabel(id){
-        return id.charAt(0).toUpperCase() + id.slice(1);
-    }
-    function activePalette(link){
-        var match = String(link.href || "").match(/\/palette\/([^/?#]+)\.css/i);
-        return match && PALETTE_RE.test(match[1]) ? match[1] : "dark";
+        try { return localStorage.getItem(STORAGE_KEY) || "dark"; } catch (e) { return "dark"; }
     }
     function applyLinkMode(mode){
         var link = document.getElementById("fh-theme-css");
-        if (!link || !PALETTE_RE.test(mode)) return;
-        link.href = link.href.replace(/\/palette\/[^/?#]+\.css/, "/palette/" + mode + ".css");
-    }
-    function uniquePalettes(ids){
-        var seen = Object.create(null);
-        var list = [];
-        for (var i = 0; i < ids.length; i++) {
-            var id = ids[i];
-            if (!PALETTE_RE.test(id) || seen[id]) continue;
-            seen[id] = true;
-            list.push(id);
-        }
-        list.sort(function(a, b){ return a < b ? -1 : a > b ? 1 : 0; });
-        return list;
-    }
-    function fillPaletteMenu(select, ids, current){
-        var list = uniquePalettes(ids);
-        select.textContent = "";
-        if (!list.length) {
-            var empty = document.createElement("option");
-            empty.value = "";
-            empty.disabled = true;
-            empty.selected = true;
-            empty.textContent = "No color palettes found";
-            select.appendChild(empty);
-            return;
-        }
-        var selected = list.indexOf(current) !== -1 ? current : (list.indexOf("dark") !== -1 ? "dark" : list[0]);
-        for (var i = 0; i < list.length; i++) {
-            var option = document.createElement("option");
-            option.value = list[i];
-            option.textContent = paletteLabel(list[i]);
-            if (list[i] === selected) option.selected = true;
-            select.appendChild(option);
-        }
-    }
-    function paletteSource(href){
-        return String(href || "").match(/^https?:\/\/cdn\.jsdelivr\.net\/gh\/([^/]+)\/([^@/]+)@([^/]+)\/(.+)\/palette\/[^/?#]+\.css(?:[?#].*)?$/i);
-    }
-    function palettesFromGithub(href){
-        var source = paletteSource(href);
-        if (!source) return Promise.reject(new Error("source"));
-        var path = (source[4] + "/palette").split("/").map(encodeURIComponent).join("/");
-        var url = "https://api.github.com/repos/" + source[1] + "/" + source[2] + "/contents/" + path + "?ref=" + encodeURIComponent(source[3]);
-        return fetch(url, { headers: { "Accept": "application/vnd.github+json" } }).then(function(response){
-            if (!response.ok) throw new Error("github");
-            return response.json();
-        }).then(function(items){
-            if (!Array.isArray(items)) throw new Error("github");
-            return items.filter(function(item){
-                return item && item.type === "file" && typeof item.name === "string" && /\.css$/i.test(item.name);
-            }).map(function(item){
-                return item.name.replace(/\.css$/i, "");
-            });
-        });
-    }
-    function palettesFromJsdelivr(href){
-        var source = paletteSource(href);
-        if (!source) return Promise.reject(new Error("source"));
-        var prefix = "/" + source[4] + "/palette/";
-        var url = "https://data.jsdelivr.com/v1/packages/gh/" + source[1] + "/" + source[2] + "@" + encodeURIComponent(source[3]) + "?structure=flat";
-        return fetch(url).then(function(response){
-            if (!response.ok) throw new Error("jsdelivr");
-            return response.json();
-        }).then(function(data){
-            var files = data && data.files || [];
-            var ids = [];
-            for (var i = 0; i < files.length; i++) {
-                var name = files[i] && files[i].name;
-                if (typeof name !== "string" || name.indexOf(prefix) !== 0) continue;
-                var base = name.slice(prefix.length);
-                if (base.indexOf("/") !== -1 || !/\.css$/i.test(base)) continue;
-                ids.push(base.replace(/\.css$/i, ""));
-            }
-            if (!ids.length) throw new Error("empty");
-            return ids;
-        });
-    }
-    function loadPalettes(link){
-        return palettesFromGithub(link.href).catch(function(){
-            return palettesFromJsdelivr(link.href);
-        });
+        if (!link) return;
+        link.href = link.href.replace(/[^\/]+\.css$/, mode + ".css");
     }
     function showModal(title, message, cls){
         var overlay = document.getElementById("modal_overlay");
@@ -310,33 +221,30 @@
         var heading = document.createElement("h4");
         heading.textContent = title;
         var text = document.createElement("p");
-        text.className = "cbi-margin-bottom" + (cls === "success-upload" ? " spinning" : "");
+        text.className = "cbi-margin-bottom";
         text.textContent = message;
         modal.appendChild(heading);
         modal.appendChild(text);
         document.body.classList.add("modal-overlay-active");
     }
-    var select = document.getElementById("theme_mode_select");
-    var link = document.getElementById("fh-theme-css");
-    var button = document.getElementById("theme_apply_btn");
-    if (select && link) {
-        fillPaletteMenu(select, [activePalette(link)], currentMode());
-        loadPalettes(link).then(function(ids){
-            fillPaletteMenu(select, ids, currentMode());
-        }).catch(function(){});
-    }
-    if (button) {
-        button.addEventListener("click", function(){
-            var mode = select && select.value ? select.value : currentMode();
-            if (!PALETTE_RE.test(mode)) return;
-            try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
-            applyLinkMode(mode);
-            showModal("Success", "Theme updated! Reloading...", "success-upload");
+    document.addEventListener("DOMContentLoaded", function(){
+        var select = document.getElementById("theme_mode_select");
+        if (select) select.value = currentMode();
+        var btn = document.getElementById("theme_apply_btn");
+        if (!btn) return;
+        btn.addEventListener("click", function(){
+            var mode = select ? select.value : "dark";
+            showModal("Please Wait...", "Applying theme...");
             setTimeout(function(){
-                window.location.replace(window.location.pathname + "?t=" + Date.now());
-            }, 900);
+                try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+                applyLinkMode(mode);
+                showModal("Success", "Theme updated! Reloading...", "success-upload");
+                setTimeout(function(){
+                    window.location.replace(window.location.pathname + "?t=" + Date.now());
+                }, 900);
+            }, 500);
         });
-    }
+    });
 })();
 </script>
 <style>
