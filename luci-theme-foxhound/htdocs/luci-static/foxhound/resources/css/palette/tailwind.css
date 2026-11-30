@@ -73,9 +73,9 @@
     --primary-color: #222222;
     --reverse-color: #ccc;
     --iface-badge: var(--modal-bg);
-    --modal-bg: var(--nav-primary);
+    --modal-bg: var(--header-primary);
     --modal-filter: ;
-    --modal-border: 1px solid #22293c;
+    --modal-border: 1px solid #1e2435;
     --modal-shadow: 0 2px 12px #11111159 !important;
     --modal-color: var(--color-cotton);
     --button-apply: #254256;
