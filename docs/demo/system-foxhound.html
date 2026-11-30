@@ -4,7 +4,7 @@
 		<meta name="viewport" content="initial-scale=1.0">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/cascade.css">
 		<link id="fh-theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/palette/dark.css">
-		<script>(function(){try{var m=localStorage.getItem("foxhound_theme_mode");if(m==="light"||m==="tailwind"){var l=document.getElementById("fh-theme-css");if(l)l.href=l.href.replace("dark.css",m+".css");}}catch(e){}})();</script>
+		<script src="luci-static/resources/theme-mode.js"></script>
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/mobile.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/icons.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/passwall.css">
@@ -207,11 +207,6 @@
     function currentMode(){
         try { return localStorage.getItem(STORAGE_KEY) || "dark"; } catch (e) { return "dark"; }
     }
-    function applyLinkMode(mode){
-        var link = document.getElementById("fh-theme-css");
-        if (!link) return;
-        link.href = link.href.replace(/[^\/]+\.css$/, mode + ".css");
-    }
     function showModal(title, message, cls){
         var overlay = document.getElementById("modal_overlay");
         var modal = overlay ? overlay.querySelector(".modal") : null;
@@ -237,7 +232,7 @@
             showModal("Please Wait...", "Applying theme...");
             setTimeout(function(){
                 try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
-                applyLinkMode(mode);
+                window.fhApplyTheme();
                 showModal("Success", "Theme updated! Reloading...", "success-upload");
                 setTimeout(function(){
                     window.location.replace(window.location.pathname + "?t=" + Date.now());
