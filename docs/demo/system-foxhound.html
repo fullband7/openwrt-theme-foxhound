@@ -229,15 +229,12 @@
         if (!btn) return;
         btn.addEventListener("click", function(){
             var mode = select ? select.value : "dark";
-            showModal("Please Wait...", "Applying theme...");
+            try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+            window.fhApplyTheme();
+            showModal("Success", "Theme updated! Reloading...", "success-upload");
             setTimeout(function(){
-                try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
-                window.fhApplyTheme();
-                showModal("Success", "Theme updated! Reloading...", "success-upload");
-                setTimeout(function(){
-                    window.location.replace(window.location.pathname + "?t=" + Date.now());
-                }, 900);
-            }, 500);
+                window.location.replace(window.location.pathname + "?t=" + Date.now());
+            }, 900);
         });
     });
 })();
@@ -952,7 +949,7 @@ html.fh-drag-cursor,html.fh-drag-cursor *{cursor:grabbing!important}
 					LuCI (HEAD detached at 128a7812) branch (26.180.75667~128a781)</a>
 				/
 				<a href="https://github.com/fullband7/openwrt-theme-foxhound" target="_blank" rel="noreferrer" style="color:var(--footer-fhc)">
-					FoxHound Theme v2.5.2</a>
+					FoxHound Theme v2.5.3</a>
 			</span></footer>
 
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
