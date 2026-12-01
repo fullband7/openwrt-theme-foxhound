@@ -56,6 +56,19 @@
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend .sw{width:8px;height:8px;border-radius:2px;display:inline-block;flex-shrink:0}
 @media (max-width:480px){.stat-split{grid-template-columns:88px 1fr;gap:12px}.ring-wrap{width:88px;height:88px}.ring{width:88px;height:88px}.ring-label b{font-size:17px}}
+.temp-card{--tc:var(--card-success);display:flex;flex-direction:column;gap:14px;min-width:0}
+.temp-card.is-hot{--tc:var(--card-warning)}
+.temp-card.is-crit{--tc:var(--card-danger)}
+.temp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.temp-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ctemp-color)}
+.temp-status{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding:3px 10px;border:1px solid var(--card-border);border-radius:99px;font-size:12px;font-weight:600;color:var(--card-value-color)}
+.temp-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc)}
+.temp-status-text{position:relative;top:-1px}
+.temp-value{display:flex;align-items:baseline;gap:3px;color:var(--card-value-color);font-variant-numeric:tabular-nums;line-height:1}
+.temp-num{font-size:40px;font-weight:700;letter-spacing:-.02em}
+.temp-unit{font-size:18px;font-weight:600;color:var(--card-label-color)}
+.temp-meter{height:8px;border-radius:99px;overflow:hidden;background:var(--dashboard-progress-track)}
+.temp-meter-fill{display:block;height:100%;border-radius:inherit;background:var(--tc)}
 </style>
 <div class="dashboard">
 <div id="fh-update-card" class="stat-card" style="display:none; position:relative; align-items:center;margin-bottom:10px;">
@@ -131,6 +144,6 @@
     </div>
 </div>
 <script>(()=>{const e=document.querySelector(".widgets-grid");if(!e)return;let i=0,l=0;const o=()=>{const r=getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length||1;let t=[];const d=()=>{for(const s of t)s.classList.remove("widget-span-full");t.length%r===1&&t[t.length-1].classList.add("widget-span-full"),t=[]};for(const s of e.children)s.classList.contains("widget")&&(s.classList.contains("widget-full")?d():t.push(s));d(),l=e.clientWidth},n=()=>{i||(i=requestAnimationFrame(()=>{i=0,o()}))};o(),addEventListener("load",n),addEventListener("resize",n),window.ResizeObserver&&new ResizeObserver(()=>{e.clientWidth!==l&&n()}).observe(e)})();</script>
-<script src="{{ media }}/resources/js/widget.js?v=20261130081608"></script>
+<script src="{{ media }}/resources/js/widget.js?v=1eb18e65e9da179cefbf766f990a6486"></script>
 <script>(()=>{const s=e=>document.getElementById(e),c=s("fh-update-card"),h=s("fh-update-version"),p=s("fh-skip-temp"),m=s("fh-dismiss-permanent"),_=s("fh-update-link");if(!c||!h||!p||!m||!_)return;const a="fh_last_check_time",i="fh_temp_dismiss_time",l="fh_notify_permanent_dismiss",d=6*60*60*1e3,v=e=>({get:t=>{try{return window[e].getItem(t)}catch{return null}},set:(t,o)=>{try{window[e].setItem(t,o)}catch{}},del:t=>{try{window[e].removeItem(t)}catch{}}}),r=v("localStorage"),n=v("sessionStorage");if(r.get(l)==="true")return;const u=()=>{c.style.display="none"};_.addEventListener("click",()=>r.set("foxhound_active_tab","update")),m.addEventListener("click",e=>{e.preventDefault(),u(),r.set(l,"true")}),p.addEventListener("click",e=>{e.preventDefault(),u(),n.set(i,String(Date.now()))});const g=()=>{const e=parseInt(n.get(i),10);return e?Date.now()-e<d?!0:(n.del(i),!1):!1},f=()=>{if(r.get(l)==="true")return;const e=parseInt(n.get(a),10);e&&Date.now()-e<d||L.require("rpc").then(t=>t.declare({object:"foxhound",method:"check_update",params:["force"]})(!1)).then(t=>{n.set(a,String(Date.now()));const o=t&&t.update_available===!0&&typeof t.latest_version=="string"&&t.latest_version;o||n.del(i),o&&!g()?(h.textContent=t.latest_version,c.style.display="flex"):u()}).catch(()=>n.set(a,String(Date.now())))};setTimeout(f,8e3),document.addEventListener("visibilitychange",()=>{document.hidden||f()}),setInterval(f,d)})();</script>
 {% include('footer') %}

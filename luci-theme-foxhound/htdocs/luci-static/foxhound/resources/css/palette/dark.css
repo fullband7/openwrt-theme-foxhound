@@ -27,6 +27,8 @@
     --header-border: 5px solid #182636;
     --header-shadow: 0 4px 12px #16161659;
     --toolbar-bg: var(--card-bg);
+	--sw-bg:var(--cbi-h3-bg);
+	--sw-end:var(--textarea-gradient-end);
     --fh-search: #1a2025;
     --fh-search-border: #1e272d;
     --main-border: 5px solid #182738;

@@ -400,7 +400,7 @@
         width: 100%;
         right: 15px;
         z-index: 4;
-        background: var(--menu-toggle-bg);
+        background: var(--header-primary);
         color: var(--color-white);
         border: 0;
         outline: 0;
@@ -414,8 +414,8 @@
     .menu-toggle button {
         background: 0 0;
         margin: 10px;
-        color: var(--color-white);
-        box-shadow: var(--shadow-outset-low);
+        color: var(--color-toggle-m);
+        box-shadow: 0 0 12px 0 #11111159;
         border-radius: 5px;
         border: 2px solid var(--toggle-nav-border);
         transition: 0.3s ease;
@@ -592,6 +592,8 @@
     .nav-reboot {
         margin-top: 0;
         border-radius: 0;
+		height:50px;
+		padding-top:5px;
         box-shadow: var(--shadow-inset-low)
     }
 

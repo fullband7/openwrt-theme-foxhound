@@ -3389,7 +3389,7 @@ body ._now_use_bg {
 }
 
 [data-page=admin-system-package-manager] .controls>div:not(.pager) {
-    background: linear-gradient(145deg, var(--cbi-h3-bg), var(--textarea-gradient-end));
+    background: linear-gradient(145deg, var(--sw-bg), var(--sw-end));
     border: 1px solid rgb(var(--overlay-white-rgb) / .05);
     border-radius: 8px;
     padding: 18px;
@@ -3404,7 +3404,6 @@ body ._now_use_bg {
 [data-page=admin-system-package-manager] input[type=text],
 [data-page=admin-system-package-manager] select {
     border-radius: 12px;
-    border: 1px solid rgb(var(--overlay-white-rgb) / .08)
 }
 
 .controls .cbi-progressbar {
@@ -3567,7 +3566,7 @@ body ._now_use_bg {
     margin: 0;
     background: var(--fh-search);
     border: 1px solid var(--fh-search-border);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 0 34px;
     font-size: 13px;
     line-height: normal;

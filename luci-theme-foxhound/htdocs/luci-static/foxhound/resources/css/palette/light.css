@@ -84,7 +84,7 @@
     --reboot-a-hover: var(--c-white);
     --logout-a: var(--c-gray-ccc);
     --logout-a-hover: var(--c-white);
-    --cbi-h3-bg: var(--c-slate-100);
+    --cbi-h3-bg: #eeeeee;
     --cbi-h3-border: 1px solid var(--c-slate-200);
     --cbi-h2-border: 1px solid var(--c-slate-200);
     --color-task: var(--color-cotton);
@@ -167,6 +167,8 @@
     --map-descr-gradient-end: var(--c-slate-100);
     --textarea-gradient-end: var(--c-white);
     --taskbar-first-child-bg: #3a3a3a;
+	--sw-bg:var(--card-bg);
+	--sw-end:var(--body-bg);
     --wizard-init-action-bg: #566478;
     --tooltip-notice-border: var(--c-slate-200);
     --now-use-bg-color: var(--c-slate-50);
@@ -316,7 +318,8 @@
     --dash-online-pulse-start: #4caf5080;
     --dash-online-pulse-end: #4caf5000;
     --mobile-table-border: #394d5e;
-    --toggle-nav-border: #24364d;
+    --toggle-nav-border: #aaaaaa;
+	--color-toggle-m:#222222;
     --menu-toggle-bg: #1e2e41;
     --menu-overlay-bg: #0006;
     --passwall-tab-hover-bg: #ffffff0d;
@@ -421,7 +424,7 @@
     --wifi-client-signal-medium: #FF9800;
     --wifi-client-signal-poor: #F44336;
     --wifi-client-hostname-color: var(--c-black);
-    --wifi-client-ip-color: #90CAF9;
+    --wifi-client-ip-color:  var(--c-black);
     --wifi-client-mac-color: var(--c-slate-700);
     --wifi-client-group-bg: var(--c-slate-300);
     --wifi-client-ssid-bg: #1f7fd1;

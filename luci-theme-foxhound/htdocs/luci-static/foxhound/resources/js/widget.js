@@ -641,40 +641,40 @@
                 y(r, I("Sensor unavailable"));
                 return
             }
-            var a = n < 70 ? "#4CAF50" : n < 90 ? "#FF9800" : "#F44336",
+            var a = n < 70 ? "" : n < 90 ? " is-hot" : " is-crit",
                 i = n < 70 ? "Normal" : n < 90 ? "Hot" : "Critical",
-                l = w(t.label, 16) || "CPU";
+                l = (w(t.label, 16) || "CPU") + " Temp",
+                s = se(n, 0, 100);
             y(r, o("div", {
-                style: {
-                    lineHeight: "1.2",
-                    textAlign: "center"
-                }
+                className: "temp-card" + a
             }, [o("div", {
+                className: "temp-head"
+            }, [o("span", {
+                className: "temp-label"
+            }, l), o("span", {
+                className: "temp-status"
+            }, o("span", {
+                className: "temp-status-text"
+            }, i))]), o("div", {
+                className: "temp-value"
+            }, [o("span", {
+                className: "temp-num"
+            }, n), o("span", {
+                className: "temp-unit"
+            }, "\xB0C")]), o("div", {
+                className: "temp-meter",
+                role: "meter",
+                "aria-label": l,
+                "aria-valuemin": 0,
+                "aria-valuemax": 100,
+                "aria-valuenow": s,
+                "aria-valuetext": n + "\xB0C, " + i
+            }, o("span", {
+                className: "temp-meter-fill",
                 style: {
-                    fontSize: "30px",
-                    marginBottom: "6px"
+                    width: s + "%"
                 }
-            }, "\u{1F321}\uFE0F"), o("div", {
-                style: {
-                    fontSize: "16px",
-                    color: "var(--ctemp-color)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px"
-                }
-            }, l + " Temp"), o("div", {
-                style: {
-                    fontSize: "34px",
-                    fontWeight: "700",
-                    color: a,
-                    marginTop: "6px"
-                }
-            }, n + "\xB0C"), o("div", {
-                style: {
-                    fontSize: "14px",
-                    color: a,
-                    marginTop: "4px"
-                }
-            }, i)]))
+            }))]))
         }
     }
 

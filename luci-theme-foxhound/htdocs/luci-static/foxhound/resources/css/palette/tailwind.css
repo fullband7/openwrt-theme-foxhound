@@ -29,6 +29,8 @@
     --toolbar-bg: var(--card-bg);
     --fh-search: #171c28;
     --fh-search-border: #1e272d;
+	--sw-bg:var(--cbi-h3-bg);
+	--sw-end:var(--textarea-gradient-end);
     --main-border: 5px solid #182738;
     --footer-primary: var(--header-primary);
     --footer-shadow: 0 4px 12px #16161659;
