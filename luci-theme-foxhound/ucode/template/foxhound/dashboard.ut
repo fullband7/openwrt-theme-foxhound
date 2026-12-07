@@ -158,5 +158,5 @@
 		
     </div>
 </div>
-<script src="{{ media }}/resources/js/widget.js?v=e65a5b756789b040e61a65b6fb44059b"></script>
+<script src="{{ media }}/resources/js/widget.js?v=1e978520d24cea411871ab64ece32885"></script>
 {% include('footer') %}
