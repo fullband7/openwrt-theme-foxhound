@@ -4,7 +4,7 @@ LUCI_TITLE:=FoxHound Theme
 LUCI_DESCRIPTION:=FoxHound is a dashboard-focused theme for the LuCI web interface.
 LUCI_DEPENDS:=+luci-base +jsonfilter
 
-PKG_VERSION:=2.5.3
+PKG_VERSION:=2.5.4
 PKG_RELEASE:=7
 
 PKG_MAINTAINER:=FoxHound Theme
@@ -18,6 +18,17 @@ endef
 
 define Package/luci-theme-foxhound/postinst
 #!/bin/sh
+FH_ROOT="$${IPKG_INSTROOT:-$${APK_INSTROOT}}"
+FH_CONF="$$FH_ROOT/etc/config/foxhound"
+FH_DEFAULT="$$FH_ROOT/usr/share/foxhound/fh-default"
+
+if [ "$${PKG_UPGRADE}" != "1" ] && [ ! -e "$$FH_CONF" ] && [ ! -L "$$FH_CONF" ] && [ -f "$$FH_DEFAULT" ]; then
+	FH_TMP=$$(mktemp "$$FH_ROOT/etc/config/.foxhound.XXXXXX") && {
+		cp "$$FH_DEFAULT" "$$FH_TMP" && chmod 0644 "$$FH_TMP" && ln "$$FH_TMP" "$$FH_CONF"
+		rm -f "$$FH_TMP"
+	}
+fi
+
 [ -n "$${IPKG_INSTROOT}" ] || [ -n "$${APK_INSTROOT}" ] && exit 0
 
 uci set luci.main.mediaurlbase=/luci-static/foxhound
@@ -38,6 +49,11 @@ define Package/luci-theme-foxhound/postrm
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] || [ -n "$${APK_INSTROOT}" ] && exit 0
 
+case "$$1" in
+	upgrade|failed-upgrade|abort-upgrade|abort-install) exit 0 ;;
+esac
+[ "$${PKG_UPGRADE}" = "1" ] && exit 0
+
 CURRENT_THEME=$$(uci -q get luci.main.mediaurlbase)
 
 [ "$$CURRENT_THEME" = "/luci-static/foxhound" ] && {
@@ -47,6 +63,7 @@ CURRENT_THEME=$$(uci -q get luci.main.mediaurlbase)
 
 uci -q delete foxhound.settings
 uci -q commit foxhound
+[ -z "$$(uci -q show foxhound 2>/dev/null)" ] && rm -f /etc/config/foxhound
 
 rm -rf /www/luci-static/foxhound
 rm -rf /tmp/foxhound
