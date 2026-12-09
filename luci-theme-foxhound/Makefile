@@ -2,10 +2,10 @@ include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=FoxHound Theme
 LUCI_DESCRIPTION:=FoxHound is a dashboard-focused theme for the LuCI web interface.
-LUCI_DEPENDS:=+luci-base +jsonfilter
+LUCI_DEPENDS:=+luci-base +rpcd-mod-ucode +ucode-mod-fs +ucode-mod-uci +ucode-mod-ubus +ucode-mod-uloop
 
-PKG_VERSION:=2.5.4
-PKG_RELEASE:=7
+PKG_VERSION:=2.5.5
+PKG_RELEASE:=8
 
 PKG_MAINTAINER:=FoxHound Theme
 PKG_LICENSE:=Apache-2.0
@@ -34,7 +34,6 @@ fi
 uci set luci.main.mediaurlbase=/luci-static/foxhound
 uci commit luci
 
-chmod 0755 /usr/libexec/rpcd/foxhound 2>/dev/null
 chmod 0755 /etc/uci-defaults/30_luci-theme-foxhound 2>/dev/null
 
 rm -f /tmp/luci-indexcache /tmp/luci-indexcache.*
