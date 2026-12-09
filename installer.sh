@@ -62,7 +62,7 @@ else
 	fail "Neither apk nor opkg found!"
 fi
 
-chmod 0755 /usr/libexec/rpcd/foxhound 2>/dev/null
+rm -f /usr/libexec/rpcd/foxhound
 uci set luci.main.mediaurlbase=/luci-static/foxhound && uci commit luci || fail "Could not activate the theme."
 rm -f /tmp/luci-indexcache /tmp/luci-indexcache.* 2>/dev/null
 rm -rf /tmp/luci-modulecache/ 2>/dev/null
