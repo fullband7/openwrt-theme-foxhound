@@ -20,8 +20,7 @@ const TASKBAR_PATH_MAX_LEN = 128;
 const GITHUB_MAX_BYTES = 262144;
 const RELEASE_FIELD_MAX_BYTES = 128;
 const RELEASE_BODY_MAX_BYTES = 10000;
-const UPDATE_CACHE_TTL = 21600;
-const UPDATE_FORCE_MIN_INTERVAL = 60;
+const UPDATE_LOCK_TTL = 45;
 const UPLOAD_DIR = '/www/luci-static/foxhound/resources/upload';
 const WEB_PREFIX = '/luci-static/foxhound/resources/upload';
 const PALETTE_DIR = '/www/luci-static/foxhound/resources/css/palette';
@@ -750,9 +749,9 @@ function get_current_version(pkg_mgr) {
 	for (let line in split(out, '\n')) {
 		let m = null;
 		if (pkg_mgr == 'apk')
-			m = match(line, /^luci-theme-foxhound-([0-9][0-9.]*)/);
+			m = match(line, /^luci-theme-foxhound-([0-9][0-9.]*(-r[0-9]+)?)/);
 		else
-			m = match(line, /^luci-theme-foxhound[ \t]*-[ \t]*([0-9][0-9.-]*)/);
+			m = match(line, /^luci-theme-foxhound[ \t]*-[ \t]*([0-9][0-9.]*(-r?[0-9]+)?)/);
 		if (m)
 			return m[1];
 	}
@@ -761,10 +760,6 @@ function get_current_version(pkg_mgr) {
 
 function strip_v(v) {
 	return replace(replace(v, /^[vV]/, ''), /[ \t\r\n]/g, '');
-}
-
-function strip_pkg_release(v) {
-	return replace(v, /-[rR]?[0-9]*$/, '');
 }
 
 function cap_utf8(v, max_bytes) {
@@ -799,116 +794,141 @@ function is_release_url(v) {
 		match(v, /^[A-Za-z0-9._~:\/%+@=-]+$/) != null;
 }
 
-function update_error(msg, current_ver, pkg_mgr) {
+function parse_version(v) {
+	let m = match(v, /^[vV]?([0-9]+(\.[0-9]+)*)(-[rR]?([0-9]+))?$/);
+	if (!m)
+		return null;
+	return {
+		nums: map(split(m[1], '.'), (n) => int(n)),
+		rel: m[4] ? int(m[4]) : null
+	};
+}
+
+function is_newer(latest, current) {
+	let a = parse_version(latest);
+	let b = parse_version(current);
+	if (!a || !b)
+		return strip_v(latest) != strip_v(current);
+	for (let i = 0; i < length(a.nums) || i < length(b.nums); i++) {
+		let x = a.nums[i] ?? 0;
+		let y = b.nums[i] ?? 0;
+		if (x != y)
+			return x > y;
+	}
+	return a.rel != null && b.rel != null && a.rel > b.rel;
+}
+
+function release_version(tag, assets, pkg_ext) {
+	for (let url in assets) {
+		if (substr(url, -4) != '.' + pkg_ext)
+			continue;
+		let m = match(url, /\/luci-theme-foxhound[-_]([0-9][0-9.]*(-r?[0-9]+)?)[^\/]*$/);
+		if (m)
+			return replace(m[1], /\.$/, '');
+	}
+	return tag;
+}
+
+function fetch_release() {
+	let raw = run_fixed("uclient-fetch -q -O- --timeout=15 --header='Accept: application/vnd.github+json' --user-agent='OpenWrt-LuCI-Updater/1.0' 'https://api.github.com/repos/fullband7/openwrt-theme-foxhound/releases/latest' 2>/dev/null", GITHUB_MAX_BYTES).out;
+	if (!raw)
+		return { error: 'Cannot reach GitHub API. Check internet connectivity.' };
+	let release = null;
+	try {
+		release = json(raw);
+	}
+	catch (e) {
+		release = null;
+	}
+	if (type(release) != 'object' || type(release.tag_name) != 'string' || !release.tag_name)
+		return { error: 'GitHub API responded but release data could not be parsed.' };
+	let assets = [];
+	if (type(release.assets) == 'array') {
+		for (let asset in release.assets) {
+			if (type(asset) != 'object')
+				continue;
+			let url = asset.browser_download_url;
+			if (is_release_url(url) && length(assets) < 64)
+				push(assets, url);
+		}
+	}
+	return {
+		tag: cap_utf8(release.tag_name, RELEASE_FIELD_MAX_BYTES),
+		name: cap_utf8(release.name, RELEASE_FIELD_MAX_BYTES),
+		body: cap_utf8(release.body, RELEASE_BODY_MAX_BYTES),
+		assets: assets
+	};
+}
+
+function start_update_fetch(result_file, lock_dir) {
+	if (!mkdir(lock_dir, 0o700))
+		return false;
+	unlink(result_file);
+	let started = task(() => {
+		try {
+			write_atomic(result_file, sprintf('%J', fetch_release()));
+		}
+		catch (e) {
+		}
+		rmdir(lock_dir);
+		return null;
+	}, () => {});
+	if (!started)
+		rmdir(lock_dir);
+	return !!started;
+}
+
+function update_error(msg) {
+	let pkg_mgr = get_pkg_manager();
 	return {
 		error: msg,
 		update_available: false,
-		current_version: current_ver,
+		current_version: get_current_version(pkg_mgr) || 'unknown',
 		pkg_manager: pkg_mgr
 	};
 }
 
 function rpc_check_update(args) {
-	let pkg_mgr = get_pkg_manager();
-	let current_ver = strip_pkg_release(get_current_version(pkg_mgr));
-	if (!current_ver)
-		current_ver = 'unknown';
-	let force = args.force == true;
 	if (!ensure_state_dir())
-		return update_error('Temporary state directory is unavailable.', current_ver, pkg_mgr);
-	let update_cache = STATE_DIR + '/update_cache.json';
-	let cache_fresh = false;
-	let cache_st = stat(update_cache);
-	if (cache_st) {
-		let cache_age = time() - cache_st.mtime;
-		if (cache_age >= 0) {
-			if (force)
-				cache_fresh = cache_age < UPDATE_FORCE_MIN_INTERVAL;
-			else
-				cache_fresh = cache_age < UPDATE_CACHE_TTL;
-		}
+		return update_error('Temporary state directory is unavailable.');
+	let result_file = STATE_DIR + '/update_cache.json';
+	let lock_dir = STATE_DIR + '/update.lock';
+	let lock_st = stat(lock_dir);
+	if (lock_st && time() - lock_st.mtime > UPDATE_LOCK_TTL) {
+		rmdir(lock_dir);
+		lock_st = null;
 	}
-	let cached = null;
-	if (cache_fresh) {
-		let raw_cache = readfile(update_cache, 1048576);
-		if (raw_cache) {
-			try {
-				cached = json(raw_cache);
-			}
-			catch (e) {
-				cached = null;
-			}
-		}
+	if (lock_st)
+		return { pending: true };
+	if (args.force == true) {
+		if (!start_update_fetch(result_file, lock_dir))
+			return update_error('Could not start the update check.');
+		return { pending: true };
 	}
-	else {
-		let raw = run_fixed("uclient-fetch -q -O- --timeout=15 --header='Accept: application/vnd.github+json' --user-agent='OpenWrt-LuCI-Updater/1.0' 'https://api.github.com/repos/fullband7/openwrt-theme-foxhound/releases/latest' 2>/dev/null", GITHUB_MAX_BYTES).out;
-		if (!raw)
-			return update_error('Cannot reach GitHub API. Check internet connectivity.', current_ver, pkg_mgr);
-		let release = null;
-		try {
-			release = json(raw);
-		}
-		catch (e) {
-			release = null;
-		}
-		if (type(release) != 'object' || type(release.tag_name) != 'string' || !release.tag_name)
-			return update_error('GitHub API responded but release data could not be parsed.', current_ver, pkg_mgr);
-		let assets = [];
-		let download_url = '';
-		let fallback_url = '';
-		let pkg_ext = pkg_mgr == 'apk' ? 'apk' : 'ipk';
-		if (type(release.assets) == 'array') {
-			for (let asset in release.assets) {
-				if (type(asset) != 'object')
-					continue;
-				let url = asset.browser_download_url;
-				if (!is_release_url(url) || length(assets) >= 64)
-					continue;
-				push(assets, url);
-				if (!download_url && index(url, '.') >= 0 &&
-				    substr(url, -length(pkg_ext)) == pkg_ext)
-					download_url = url;
-				if (!fallback_url && (substr(url, -4) == '.ipk' || substr(url, -4) == '.apk'))
-					fallback_url = url;
-			}
-		}
-		if (!download_url)
-			download_url = fallback_url;
-		cached = {
-			tag: cap_utf8(release.tag_name, RELEASE_FIELD_MAX_BYTES),
-			name: cap_utf8(release.name, RELEASE_FIELD_MAX_BYTES),
-			body: cap_utf8(release.body, RELEASE_BODY_MAX_BYTES),
-			assets: assets,
-			download_url: download_url
-		};
-		write_atomic(update_cache, sprintf('%J', cached));
+	let result = null;
+	try {
+		result = json(readfile(result_file, 1048576) || '');
 	}
-	if (type(cached) != 'object' || type(cached.tag) != 'string' || !cached.tag) {
-		unlink(update_cache);
-		return update_error('GitHub API responded but release data could not be parsed.', current_ver, pkg_mgr);
+	catch (e) {
+		result = null;
 	}
-	let latest_tag = cap_utf8(cached.tag, RELEASE_FIELD_MAX_BYTES);
-	let release_name = cap_utf8(cached.name, RELEASE_FIELD_MAX_BYTES);
-	let release_body = cap_utf8(cached.body, RELEASE_BODY_MAX_BYTES);
-	let assets = [];
-	if (type(cached.assets) == 'array') {
-		for (let url in cached.assets) {
-			if (is_release_url(url) && length(assets) < 64)
-				push(assets, url);
-		}
-	}
-	let download_url = is_release_url(cached.download_url) ? cached.download_url : '';
-	if (!release_name)
-		release_name = latest_tag;
-	let latest_ver = strip_pkg_release(latest_tag);
+	if (type(result) != 'object')
+		return update_error('Update check failed. Please try again.');
+	if (result.error)
+		return update_error(result.error);
+	let pkg_mgr = get_pkg_manager();
+	let pkg_ext = pkg_mgr == 'apk' ? 'apk' : 'ipk';
+	let current_ver = get_current_version(pkg_mgr) || 'unknown';
+	let latest_ver = release_version(result.tag, result.assets, pkg_ext);
+	let download_url = filter(result.assets, (url) => substr(url, -4) == '.' + pkg_ext)[0] ?? '';
 	return {
 		current_version: current_ver,
 		latest_version: latest_ver,
-		release_title: release_name,
-		release_notes: release_body,
-		assets: assets,
+		release_title: result.name || result.tag,
+		release_notes: result.body,
+		assets: result.assets,
 		download_url: download_url,
-		update_available: strip_v(latest_ver) != strip_v(current_ver),
+		update_available: is_newer(latest_ver, current_ver),
 		pkg_manager: pkg_mgr
 	};
 }
@@ -976,7 +996,8 @@ function copy_upload(tmp, dest, expected_size) {
 		}
 	}
 	src.close();
-	dst.close();
+	if (!dst.close())
+		failed = true;
 	if (failed || total != expected_size) {
 		unlink(staging);
 		return false;
@@ -990,12 +1011,16 @@ function copy_upload(tmp, dest, expected_size) {
 	return true;
 }
 
-function cleanup_old_variants(prefix) {
-	for (let ext in [ 'png', 'jpg', 'jpeg', 'gif', 'webp' ])
-		unlink(UPLOAD_DIR + '/' + prefix + '.' + ext);
+function remove_uploads(prefix, keep) {
+	for (let name in lsdir(UPLOAD_DIR) || []) {
+		if (name == keep || substr(name, 0, length(prefix)) != prefix)
+			continue;
+		if (match(substr(name, length(prefix)), /^(-[A-Za-z0-9_-]+)?\.(png|jpg|jpeg|gif|webp)$/))
+			unlink(UPLOAD_DIR + '/' + name);
+	}
 }
 
-function gen_bg_suffix() {
+function gen_suffix() {
 	let raw = readfile('/dev/urandom', 4);
 	let value = 0;
 	if (raw != null && length(raw) == 4) {
@@ -1008,66 +1033,19 @@ function gen_bg_suffix() {
 	return sprintf('%08d', value % 100000000);
 }
 
-function current_bg_filename(uci_key, prefix) {
-	let current = cursor().get('foxhound', 'settings', uci_key);
-	if (type(current) != 'string')
-		return '';
-	let expected = WEB_PREFIX + '/' + prefix;
-	let rest = '';
-	if (substr(current, 0, length(expected)) != expected)
-		return '';
-	rest = substr(current, length(expected));
-	if (rest == '.jpg' || rest == '.jpeg')
-		return prefix + rest;
-	if (match(rest, /^-[A-Za-z0-9_-]+\.(jpg|jpeg)$/))
-		return prefix + rest;
-	return '';
-}
-
-function finalize_logo_common(tmp, prefix, uci_key) {
+function finalize_upload(tmp, prefix, uci_key, jpg_only) {
 	let upload = check_upload(tmp);
 	if (upload.error)
 		return err_reply(upload.error);
-	if (!upload.ext) {
+	if (!upload.ext || (jpg_only && upload.ext != 'jpg')) {
 		unlink(tmp);
-		return err_reply('unsupported or invalid image format');
+		return err_reply(jpg_only ? 'file must be a valid JPG/JPEG image' : 'unsupported or invalid image format');
 	}
 	if (!ensure_upload_dir()) {
 		unlink(tmp);
 		return err_reply('write failed');
 	}
-	let dest = UPLOAD_DIR + '/' + prefix + '.' + upload.ext;
-	if (!copy_upload(tmp, dest, upload.size)) {
-		unlink(tmp);
-		return err_reply('write failed');
-	}
-	let reply = uci_write((c) => !!c.set('foxhound', 'settings', uci_key,
-		WEB_PREFIX + '/' + prefix + '.' + upload.ext));
-	if (!reply.success) {
-		unlink(dest);
-		return reply;
-	}
-	for (let ext in [ 'png', 'jpg', 'jpeg', 'gif', 'webp' ]) {
-		if (ext != upload.ext)
-			unlink(UPLOAD_DIR + '/' + prefix + '.' + ext);
-	}
-	return reply;
-}
-
-function finalize_bg_common(tmp, prefix, uci_key) {
-	let upload = check_upload(tmp);
-	if (upload.error)
-		return err_reply(upload.error);
-	if (upload.ext != 'jpg') {
-		unlink(tmp);
-		return err_reply('file must be a valid JPG/JPEG image');
-	}
-	if (!ensure_upload_dir()) {
-		unlink(tmp);
-		return err_reply('write failed');
-	}
-	let old_filename = current_bg_filename(uci_key, prefix);
-	let filename = prefix + '-' + gen_bg_suffix() + '.jpg';
+	let filename = prefix + '-' + gen_suffix() + '.' + upload.ext;
 	let dest = UPLOAD_DIR + '/' + filename;
 	if (!copy_upload(tmp, dest, upload.size)) {
 		unlink(tmp);
@@ -1079,12 +1057,11 @@ function finalize_bg_common(tmp, prefix, uci_key) {
 		unlink(dest);
 		return reply;
 	}
-	if (old_filename && old_filename != filename)
-		unlink(UPLOAD_DIR + '/' + old_filename);
+	remove_uploads(prefix, filename);
 	return reply;
 }
 
-function reset_logo_common(prefix, uci_key, default_value) {
+function reset_upload(prefix, uci_key, default_value) {
 	let reply = uci_write((c) => {
 		if (default_value)
 			return !!c.set('foxhound', 'settings', uci_key, default_value);
@@ -1092,21 +1069,7 @@ function reset_logo_common(prefix, uci_key, default_value) {
 		return true;
 	});
 	if (reply.success)
-		cleanup_old_variants(prefix);
-	return reply;
-}
-
-function reset_bg_common(prefix, uci_key) {
-	let old_filename = current_bg_filename(uci_key, prefix);
-	let reply = uci_write((c) => {
-		c.delete('foxhound', 'settings', uci_key);
-		return true;
-	});
-	if (reply.success) {
-		if (old_filename)
-			unlink(UPLOAD_DIR + '/' + old_filename);
-		cleanup_old_variants(prefix);
-	}
+		remove_uploads(prefix, '');
 	return reply;
 }
 
@@ -1139,13 +1102,13 @@ return {
 			args: { force: false },
 			call: (request) => rpc_check_update(request.args)
 		},
-		finalize_logo: { call: (request) => finalize_logo_common(TMP_LOGO, 'logo', 'logo_url') },
-		finalize_login_logo: { call: (request) => finalize_logo_common(TMP_LOGIN_LOGO, 'login-logo', 'login_logo_url') },
-		finalize_bg_main: { call: (request) => finalize_bg_common(TMP_BG_MAIN, 'bg-main', 'bg_main_url') },
-		finalize_bg_login: { call: (request) => finalize_bg_common(TMP_BG_LOGIN, 'bg-login', 'bg_login_url') },
-		reset_logo: { call: (request) => reset_logo_common('logo', 'logo_url', '') },
-		reset_login_logo: { call: (request) => reset_logo_common('login-logo', 'login_logo_url', '/luci-static/foxhound/resources/icons/logo.svg') },
-		reset_bg_main: { call: (request) => reset_bg_common('bg-main', 'bg_main_url') },
-		reset_bg_login: { call: (request) => reset_bg_common('bg-login', 'bg_login_url') }
+		finalize_logo: { call: (request) => finalize_upload(TMP_LOGO, 'logo', 'logo_url', false) },
+		finalize_login_logo: { call: (request) => finalize_upload(TMP_LOGIN_LOGO, 'login-logo', 'login_logo_url', false) },
+		finalize_bg_main: { call: (request) => finalize_upload(TMP_BG_MAIN, 'bg-main', 'bg_main_url', true) },
+		finalize_bg_login: { call: (request) => finalize_upload(TMP_BG_LOGIN, 'bg-login', 'bg_login_url', true) },
+		reset_logo: { call: (request) => reset_upload('logo', 'logo_url', '') },
+		reset_login_logo: { call: (request) => reset_upload('login-logo', 'login_logo_url', '/luci-static/foxhound/resources/icons/logo.svg') },
+		reset_bg_main: { call: (request) => reset_upload('bg-main', 'bg_main_url', '') },
+		reset_bg_login: { call: (request) => reset_upload('bg-login', 'bg_login_url', '') }
 	}
 };

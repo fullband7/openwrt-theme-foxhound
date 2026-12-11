@@ -8,4 +8,10 @@ if [ "$PKG_UPGRADE" != "1" ] && ! uci -q get luci.themes.FoxHound >/dev/null; th
 	EOT
 fi
 
+FH_UPLOAD=/luci-static/foxhound/resources/upload
+if [ "$(uci -q get foxhound.settings.bg_login_url)" = "$FH_UPLOAD/bg-login.jpg" ] && [ ! -f "/www$FH_UPLOAD/bg-login.jpg" ]; then
+	uci set foxhound.settings.bg_login_url="$FH_UPLOAD/default-bg-login.jpg"
+	uci commit foxhound
+fi
+
 exit 0
