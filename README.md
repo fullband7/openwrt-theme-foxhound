@@ -65,6 +65,17 @@ The installer does everything for you :
 - Downloads and installs the latest release
 - Activates FoxHound as your LuCI theme
 
+The APK packages are signed. If you wish to install the theme manually, use the public key once so `apk` can verify the package :
+
+```sh
+cat > /etc/apk/keys/foxhound.pem <<'EOF'
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8zD+0BT5Tl3plXNNakjnNfsP/jwf
+4tPaNNFUTjyCWxX+A7zaLvP9pt9b456poGMfXUyecJ+k/OfFzNQrDe7K8w==
+-----END PUBLIC KEY-----
+EOF
+```
+
 When it finishes, reload LuCI in your browser (`Ctrl + F5`) and log in. If the old theme still shows, reboot the router once.
 
 ## 🎨 Customization
