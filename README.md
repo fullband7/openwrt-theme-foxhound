@@ -76,7 +76,7 @@ MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8zD+0BT5Tl3plXNNakjnNfsP/jwf
 EOF
 ```
 
-When it finishes, reload LuCI in your browser (`Ctrl + F5`) and log in. If the old theme still shows, reboot the router once.
+When it finishes, reload LuCI in your browser (`Ctrl + F5`) and log in.
 
 ## 🎨 Customization
 
