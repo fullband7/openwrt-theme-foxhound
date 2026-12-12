@@ -62,6 +62,14 @@
 .temp-unit{font-size:20px;font-weight:600;color:var(--card-label-color)}
 @media (max-width:480px){.temp-card{gap:14px}.temp-thermo{width:48px}.temp-num{font-size:40px}.temp-unit{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.temp-fill{transition:none}}
+.fh-vpn-ip{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.fh-vpn-ip-value{transition:filter .35s ease;font-variant-numeric:tabular-nums}
+.fh-vpn-ip-value.fh-blurred{filter:blur(5px);user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);mask-composite:intersect}
+.fh-vpn-ip-toggle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;background:transparent;border:0;border-radius:6px;color:var(--card-label-color);cursor:pointer;flex:none}
+.fh-vpn-ip-toggle:hover{background:var(--drag-handle-hover-bg);color:var(--card-value-color)}
+.fh-vpn-ip-toggle:focus-visible{outline:2px solid var(--primary-color-high);outline-offset:1px}
+.fh-vpn-ip-toggle svg{width:15px;height:15px;display:block}
+.fh-vpn-row-label{color:var(--card-label-color)}.fh-vpn-row-value{color:var(--card-value-color);font-weight:700}.fh-vpn-active{color:var(--card-success)}
 </style>
 <div class="dashboard">
     <div class="stats-grid">
@@ -161,7 +169,7 @@
         <span class="widget-icon" style="background: var(--widget-icon-vpn); box-shadow: 0 0 8px var(--widget-icon-vpn);"></span>
         <span class="widget-title">{{ _('VPN Status') }}</span>
     </div>
-    <div class="widget-body" id="vpn-widget">
+    <div class="widget-body" id="vpn-widget" style="color:var(--card-value-color)">
         <div class="widget-loading">
             <div class="widget-spinner"></div>
             {{ _('Loading...') }}
@@ -206,14 +214,51 @@
 	const el = document.getElementById("vpn-widget");
 	if (!el) return;
 	const call = L.rpc.declare({ object: "foxhound", method: "vpn_status" });
-	const row = (label, value) => {
+	let ipShown = false;
+	const eyeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+	const eyeOffSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+	const row = (label, value, cls) => {
 		const d = document.createElement("div");
-		d.style.cssText = "display:flex;justify-content:space-between;gap:12px;padding:4px 0";
+		d.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0";
 		const a = document.createElement("span");
+		a.className = "fh-vpn-row-label";
 		a.textContent = label;
 		const b = document.createElement("strong");
+		b.className = cls ? "fh-vpn-row-value " + cls : "fh-vpn-row-value";
 		b.textContent = value;
 		d.append(a, b);
+		return d;
+	};
+	const ipRow = (ip) => {
+		const d = document.createElement("div");
+		d.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0";
+		const a = document.createElement("span");
+		a.className = "fh-vpn-row-label";
+		a.textContent = _("IP Address");
+		const wrap = document.createElement("span");
+		wrap.className = "fh-vpn-ip";
+		const b = document.createElement("strong");
+		b.className = "fh-vpn-ip-value fh-vpn-row-value";
+		b.textContent = ip || "-";
+		if (ip) {
+			const btn = document.createElement("button");
+			btn.type = "button";
+			btn.className = "fh-vpn-ip-toggle";
+			const sync = () => {
+				b.classList.toggle("fh-blurred", !ipShown);
+				btn.innerHTML = ipShown ? eyeOffSvg : eyeSvg;
+				btn.setAttribute("aria-pressed", String(ipShown));
+				const label = ipShown ? _("Hide IP address") : _("Show IP address");
+				btn.setAttribute("aria-label", label);
+				btn.title = label;
+			};
+			btn.addEventListener("click", () => { ipShown = !ipShown; sync(); });
+			sync();
+			wrap.append(btn, b);
+		} else {
+			wrap.append(b);
+		}
+		d.append(a, wrap);
 		return d;
 	};
 	const render = () => {
@@ -223,8 +268,8 @@
 			el.textContent = "";
 			el.append(
 				row(_("Package"), r.label || "-"),
-				row(_("Status"), r.active ? _("Active") : _("Inactive")),
-				row(_("IP Address"), r.ip || "-"),
+				row(_("Status"), r.active ? _("Active") : _("Inactive"), r.active ? "fh-vpn-active" : ""),
+				ipRow(r.ip),
 				row(_("Location"), loc || "-")
 			);
 		}).catch(() => {
@@ -235,5 +280,5 @@
 	setInterval(render, 30000);
 });</script>
 {% endif %}
-<script src="{{ media }}/resources/js/widget.js?v=ff66798ad59231c38d9a6903961a23bd"></script>
+<script src="{{ media }}/resources/js/widget.js?v=006047157d060ab0471e87cbee036c9a"></script>
 {% include('footer') %}

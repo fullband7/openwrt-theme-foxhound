@@ -434,18 +434,42 @@ function check_openvpn() {
 	return result;
 }
 
+function cap_utf8(v, max_bytes) {
+	if (type(v) != 'string')
+		return '';
+	if (length(v) <= max_bytes)
+		return v;
+	let out = '';
+	let i = 0;
+	while (i < length(v)) {
+		let b = ord(v, i);
+		let size = 1;
+		if ((b & 0xe0) == 0xc0)
+			size = 2;
+		else if ((b & 0xf0) == 0xe0)
+			size = 3;
+		else if ((b & 0xf8) == 0xf0)
+			size = 4;
+		if (length(out) + size > max_bytes || i + size > length(v))
+			break;
+		out += substr(v, i, size);
+		i += size;
+	}
+	return out;
+}
+
 function sanitize_geo(v) {
 	if (type(v) != 'string')
 		return '';
 	let out = '';
-	for (let i = 0; i < length(v) && length(out) < 64; i++) {
+	for (let i = 0; i < length(v) && length(out) < 256; i++) {
 		let b = ord(v, i);
 		if (b < 32 || b == 127 || b == 92 || b == 60 || b == 62 ||
 		    b == 34 || b == 39)
 			continue;
 		out += substr(v, i, 1);
 	}
-	return out;
+	return cap_utf8(out, 64);
 }
 
 function is_valid_ip(v) {
@@ -605,6 +629,102 @@ function rpc_vpn_status(request) {
 	});
 }
 
+function normalize_mac(v) {
+	if (type(v) != 'string')
+		return null;
+	let mac = uc(v);
+	return match(mac, /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/) != null ? mac : null;
+}
+
+function is_valid_lan_ip(v) {
+	if (type(v) != 'string')
+		return false;
+	let parts = split(v, '.');
+	if (length(parts) != 4)
+		return false;
+	for (let p in parts) {
+		if (!is_digits(p) || length(p) < 1 || length(p) > 3 || int(p) > 255)
+			return false;
+	}
+	return true;
+}
+
+function lan_has_default_route(iface) {
+	for (let route in iface.route ?? []) {
+		if (type(route) == 'object' && route.target == '0.0.0.0' && route.mask == 0)
+			return true;
+	}
+	return false;
+}
+
+function lan_devices(reply) {
+	let devices = [];
+	if (type(reply) == 'object' && type(reply.interface) == 'array') {
+		for (let iface in reply.interface) {
+			if (type(iface) != 'object' || !iface.up)
+				continue;
+			let dev = iface.l3_device ?? iface.device;
+			if (type(dev) != 'string' || dev == '' || dev == 'lo' || index(devices, dev) >= 0)
+				continue;
+			if (iface.interface == 'lan' ||
+			    (length(iface['ipv4-address'] ?? []) > 0 && !lan_has_default_route(iface)))
+				push(devices, dev);
+		}
+	}
+	return length(devices) > 0 ? devices : [ 'br-lan' ];
+}
+
+function static_host_names() {
+	let by_mac = {};
+	let by_ip = {};
+	cursor().foreach('dhcp', 'host', (section) => {
+		let name = cap_utf8(section.name, 64);
+		if (name == '')
+			return;
+		let macs = type(section.mac) == 'array' ? section.mac : split(section.mac ?? '', /[ \t]+/);
+		for (let item in macs) {
+			let mac = normalize_mac(item);
+			if (mac != null)
+				by_mac[mac] = name;
+		}
+		if (type(section.ip) == 'string')
+			by_ip[section.ip] = name;
+	});
+	return { by_mac: by_mac, by_ip: by_ip };
+}
+
+function parse_arp_clients(devices) {
+	let clients = [];
+	let data = readfile('/proc/net/arp', 262144);
+	if (data == null)
+		return clients;
+	let names = static_host_names();
+	let seen = {};
+	for (let line in split(data, '\n')) {
+		let fields = split(trim(line), /[ \t]+/);
+		if (length(fields) < 6 || fields[0] == 'IP')
+			continue;
+		if ((hex(fields[2]) & 2) == 0 || index(devices, fields[5]) < 0)
+			continue;
+		let mac = normalize_mac(fields[3]);
+		if (mac == null || seen[mac] || !is_valid_lan_ip(fields[0]))
+			continue;
+		seen[mac] = true;
+		push(clients, {
+			hostname: names.by_mac[mac] ?? names.by_ip[fields[0]] ?? null,
+			ip: fields[0],
+			mac: mac
+		});
+	}
+	return clients;
+}
+
+function rpc_lan_clients(request) {
+	return ubus.defer('network.interface', 'dump', {}, (code, reply) => {
+		request.reply({ clients: parse_arp_clients(lan_devices(code == 0 ? reply : null)) });
+	}) ?? { clients: parse_arp_clients(lan_devices(null)) };
+}
+
 function sanitize_about(v) {
 	let out = '';
 	for (let i = 0; i < length(v); i++) {
@@ -760,30 +880,6 @@ function get_current_version(pkg_mgr) {
 
 function strip_v(v) {
 	return replace(replace(v, /^[vV]/, ''), /[ \t\r\n]/g, '');
-}
-
-function cap_utf8(v, max_bytes) {
-	if (type(v) != 'string')
-		return '';
-	if (length(v) <= max_bytes)
-		return v;
-	let out = '';
-	let i = 0;
-	while (i < length(v)) {
-		let b = ord(v, i);
-		let size = 1;
-		if ((b & 0xe0) == 0xc0)
-			size = 2;
-		else if ((b & 0xf0) == 0xe0)
-			size = 3;
-		else if ((b & 0xf8) == 0xf0)
-			size = 4;
-		if (length(out) + size > max_bytes || i + size > length(v))
-			break;
-		out += substr(v, i, size);
-		i += size;
-	}
-	return out;
 }
 
 function is_release_url(v) {
@@ -1080,6 +1176,7 @@ return {
 		cpu: { call: (request) => rpc_cpu() },
 		internet: { call: (request) => rpc_internet() },
 		vpn_status: { call: (request) => rpc_vpn_status(request) },
+		lan_clients: { call: (request) => rpc_lan_clients(request) },
 		list_palettes: { call: (request) => rpc_list_palettes() },
 		set_about: {
 			args: { text: '' },

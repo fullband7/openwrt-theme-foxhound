@@ -4,7 +4,7 @@ LUCI_TITLE:=FoxHound Theme
 LUCI_DESCRIPTION:=FoxHound is a dashboard-focused theme for the LuCI web interface.
 LUCI_DEPENDS:=+luci-base +rpcd-mod-ucode +ucode-mod-fs +ucode-mod-uci +ucode-mod-ubus +ucode-mod-uloop
 
-PKG_VERSION:=2.6.1
+PKG_VERSION:=2.6.2
 PKG_RELEASE:=8
 
 PKG_MAINTAINER:=FoxHound Theme
@@ -21,6 +21,9 @@ define Package/luci-theme-foxhound/postinst
 FH_ROOT="$${IPKG_INSTROOT:-$${APK_INSTROOT}}"
 FH_CONF="$$FH_ROOT/etc/config/foxhound"
 FH_DEFAULT="$$FH_ROOT/usr/share/foxhound/fh-default"
+
+[ -f "$$FH_ROOT/usr/share/rpcd/ucode/foxhound.uc" ] && chmod 0644 "$$FH_ROOT/usr/share/rpcd/ucode/foxhound.uc"
+[ -f "$$FH_ROOT/usr/share/rpcd/acl.d/luci-theme-foxhound.json" ] && chmod 0644 "$$FH_ROOT/usr/share/rpcd/acl.d/luci-theme-foxhound.json"
 
 if [ "$${PKG_UPGRADE}" != "1" ] && [ ! -e "$$FH_CONF" ] && [ ! -L "$$FH_CONF" ] && [ -f "$$FH_DEFAULT" ]; then
 	FH_TMP=$$(mktemp "$$FH_ROOT/etc/config/.foxhound.XXXXXX") && {

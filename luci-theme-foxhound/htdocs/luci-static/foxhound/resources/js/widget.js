@@ -11,12 +11,13 @@
         xe = 2e3,
         D = 1e4,
         we = [4, 7, 10, 13],
-        Ce = "color:#999; font-size:14px; padding:6px;",
+        Ce = "color:var(--wifi-client-table-header-color); font-size:14px; padding:6px;",
         Ne = ["Hostname", "IP Address", "MAC", "Signal"],
+        lt = ["Hostname", "IP Address", "MAC"],
         Ee = [/^br-/, /^ifb/, /^gre/, /^tun/, /^wg/, /^phy/, /^sit/, /^gretap/, /^ip6tnl/, /^tunl/, /^mon\./, /^wlan/, /^wifi/, /^hwsim/, /^imq/, /^teql/, /^docker/, /^veth/, /^erspan/],
         Ae = /^[A-Za-z0-9_.:-]{1,32}$/,
         Se = /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/,
-        Me = "padding:20px;text-align:center;color:#999;",
+        Me = "padding:20px;text-align:center;color:var(--wifi-client-empty-color);",
         G = "var(--card-success)",
         V = "var(--card-warning)",
         $ = "var(--card-danger)",
@@ -233,6 +234,10 @@
             internet: e.declare({
                 object: "foxhound",
                 method: "internet"
+            }),
+            lanClients: e.declare({
+                object: "foxhound",
+                method: "lan_clients"
             })
         }
     }
@@ -315,9 +320,12 @@
 
     function ae() {
         var e = b("uptime-value");
-        if (!(!e || C.base === null)) {
-            var r = Pe(C.base + (Q() - C.at) / 1e3);
-            r !== C.text && (C.text = r, e.textContent = r)
+        if (e && C.base !== null) {
+            var t = C.base + (Q() - C.at) / 1e3,
+                r = Pe(t);
+            r !== C.text && (C.text = r, e.textContent = r);
+            clearTimeout(C.timer);
+            C.timer = setTimeout(ae, Math.max(50, Math.ceil((Math.floor(t) + 1 - t) * 1e3)))
         }
     }
 
@@ -813,12 +821,13 @@
     }
 
     function $e() {
-        return Promise.all([g("wirelessStatus", [], null), g("iwinfoDevices", [], null), g("deviceStatus", [], null), g("dhcpLeases", [], null)]).then(function(e) {
+        return Promise.all([g("wirelessStatus", [], null), g("iwinfoDevices", [], null), g("deviceStatus", [], null), g("dhcpLeases", [], null), g("lanClients", [], null)]).then(function(e) {
             var r = je(e[0]),
                 t = u(e[2]),
                 n = Ue(e[3]),
                 a = [],
-                i = new Set;
+                i = new Set,
+                l = e[4];
             return A(u(e[1]).devices).concat(Array.from(r.byName.keys())).forEach(function(s) {
                 I(s) && !i.has(s) && (i.add(s), a.push(s))
             }), Promise.all(a.map(function(s) {
@@ -833,9 +842,11 @@
                     return We(c, u(l[0]), u(l[1]), u(X(t, s)), n)
                 })
             })).then(function(s) {
+                var c = Ye(s);
                 return {
-                    radios: Ye(s),
-                    ports: qe(t, i)
+                    radios: c,
+                    ports: qe(t, i),
+                    lan: ot(l, c, n)
                 }
             })
         })
@@ -859,19 +870,98 @@
         }, t)), n
     }
 
-    function Ze(e) {
+    function Ze(e, t) {
         var r = b("network-widget");
         if (r) {
+            var n = [];
             if (e.length === 0) {
-                x(r, o("div", {
+                n.push(o("div", {
                     style: "color:#999;"
-                }, "No Ethernet ports found"));
-                return
+                }, "No Ethernet ports found"))
+            } else {
+                n.push(o("div", {
+                    style: "display: flex; flex-wrap: wrap; gap: 12px;"
+                }, e.map(Je)))
             }
-            x(r, o("div", {
-                style: "display: flex; flex-wrap: wrap; gap: 12px;"
-            }, e.map(Je)))
+            n.push(ct(t)), x(r, n)
         }
+    }
+
+    function it(e) {
+        var r = String(e).split(".");
+        return r.length === 4 ? ((+r[0] * 256 + +r[1]) * 256 + +r[2]) * 256 + +r[3] : 0
+    }
+
+    function ut(e, r) {
+        if (!!e.hostname != !!r.hostname) return e.hostname ? -1 : 1;
+        return (e.hostname && r.hostname ? e.hostname.localeCompare(r.hostname) : 0) || it(e.ip) - it(r.ip)
+    }
+
+    function ot(e, r, t) {
+        if (e == null) return null;
+        var n = new Set;
+        r.forEach(function(a) {
+            a.clients.forEach(function(i) {
+                i.mac && n.add(i.mac)
+            })
+        });
+        return {
+            clients: A(u(e).clients).map(function(a) {
+                var i = u(a),
+                    s = re(i.mac),
+                    l = s ? t.get(s) : void 0;
+                return {
+                    mac: s,
+                    ip: i.ip || null,
+                    hostname: l && l.name ? l.name : H(i.hostname, 64) || null
+                }
+            }).filter(function(a) {
+                return a.mac && !n.has(a.mac)
+            }).sort(ut)
+        }
+    }
+
+    function rt() {
+        return o("tr", {
+            className: "tr",
+            style: "border-bottom: 1px solid var(--wifi-client-table-header-border);"
+        }, lt.map(function(e) {
+            return o("th", {
+                style: Ce
+            }, e)
+        }))
+    }
+
+    function st(e) {
+        return o("tr", {
+            className: "tr",
+            style: "border-bottom: 1px solid var(--wifi-client-row-border);"
+        }, [o("td", {
+            style: "color:var(--wifi-client-hostname-color); font-size:14px; padding:6px;"
+        }, e.hostname || "Unknown"), o("td", {
+            style: "color:var(--wifi-client-ip-color); font-size:14px; padding:6px;"
+        }, e.ip || "-"), o("td", {
+            style: "color:var(--wifi-client-mac-color); font-size:14px; padding:6px; font-family:monospace;"
+        }, e.mac || "-")])
+    }
+
+    function ct(e) {
+        if (e == null) return K("Failed to load LAN clients");
+        var t = A(u(e).clients);
+        if (t.length === 0) return null;
+        return o("div", {
+            style: "background:var(--wifi-client-group-bg); border-radius: 12px; padding: 16px; margin-top: 16px;"
+        }, [o("div", {
+            style: "display: flex; align-items: center; gap: 12px; margin-bottom: 12px;"
+        }, [o("span", {
+            style: "background: #396264; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;"
+        }, "LAN"), o("span", {
+            style: "color: var(--wifi-client-count-color); font-size: 11px;"
+        }, "\u{1F465} " + t.length + " clients")]), o("div", {
+            style: "overflow-x: auto;text-align:left;"
+        }, o("table", {
+            className: "table"
+        }, [rt()].concat(t.map(st))))])
     }
 
     function Qe(e) {
@@ -922,7 +1012,7 @@
     function nr() {
         return o("tr", {
             className: "tr",
-            style: "border-bottom: 1px solid rgba(255,255,255,0.1);"
+            style: "border-bottom: 1px solid var(--wifi-client-table-header-border);"
         }, Ne.map(function(e) {
             return o("th", {
                 style: Ce
@@ -936,18 +1026,18 @@
             n = tr(r),
             a = we.map(function(i, s) {
                 return o("div", {
-                    style: "width:3px;height:" + i + "px;border-radius:1px;background:" + (s < n ? t : "rgba(255,255,255,0.15)") + ";"
+                    style: "width:3px;height:" + i + "px;border-radius:1px;background:" + (s < n ? t : "var(--wifi-client-row-border)") + ";"
                 })
             });
         return o("tr", {
             className: "tr",
-            style: "border-bottom: 1px solid rgba(255,255,255,0.03);"
+            style: "border-bottom: 1px solid var(--wifi-client-row-border);"
         }, [o("td", {
-            style: "color:#fff; font-size:14px; padding:6px;"
+            style: "color:var(--wifi-client-hostname-color); font-size:14px; padding:6px;"
         }, e.hostname || "-"), o("td", {
-            style: "color:#90CAF9; font-size:14px; padding:6px;"
+            style: "color:var(--wifi-client-ip-color); font-size:14px; padding:6px;"
         }, e.ip || "-"), o("td", {
-            style: "color:#ccc; font-size:14px; padding:6px; font-family:monospace;"
+            style: "color:var(--wifi-client-mac-color); font-size:14px; padding:6px; font-family:monospace;"
         }, e.mac || "-"), o("td", {
             style: "padding-left:16px;"
         }, o("div", {
@@ -962,15 +1052,15 @@
                 className: "table"
             }, [nr()].concat(e.clients.map(ar)));
         return o("div", {
-            style: "background:#24313e; border-radius: 12px; padding: 16px; margin-bottom: 16px;"
+            style: "background:var(--wifi-client-group-bg); border-radius: 12px; padding: 16px; margin-bottom: 16px;"
         }, [o("div", {
             style: "display: flex; align-items: center; gap: 12px; margin-bottom: 12px;"
         }, [o("span", {
-            style: "background: #1f7fd1; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;"
+            style: "background: var(--wifi-client-ssid-bg); color: var(--wifi-client-ssid-color); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;"
         }, e.ssid || e.iface), o("span", {
             style: "background: " + r.bg + "; color: " + r.fg + "; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-right: 4px;"
         }, e.band || "Radio"), o("span", {
-            style: "color: #aaa; font-size: 11px;"
+            style: "color: var(--wifi-client-count-color); font-size: 11px;"
         }, "\u{1F465} " + e.clients.length + " clients")]), o("div", {
             style: "overflow-x: auto;text-align:left;"
         }, t)])
@@ -1060,7 +1150,7 @@
             timeout: be,
             load: $e,
             apply: function(e) {
-                or(e.radios), Ze(e.ports)
+                or(e.radios), Ze(e.ports, e.lan)
             }
         }), T({
             name: "internet",
@@ -1089,7 +1179,7 @@
                 Le(r && typeof r.model == "string" ? H(r.model, 80) : "")
             }), j = lr(), j.forEach(function(r) {
                 r.start()
-            }), setInterval(ae, 1e3), document.addEventListener("visibilitychange", W), W()
+            }), ae(), document.addEventListener("visibilitychange", W), W()
         }, function(e) {
             console.error("Error loading rpc module:", e)
         }))
