@@ -14,4 +14,13 @@
     window.addEventListener("storage", function(e){ if (e.key === STORAGE_KEY) apply(); });
     window.addEventListener("pageshow", function(e){ if (e.persisted) apply(); });
     apply();
+
+    var FOXHOUND_VERSION = "2.6.2";
+    window.foxhoundVersion = FOXHOUND_VERSION;
+    function paintVersion(){
+        var els = document.querySelectorAll("[data-fh-version]");
+        for (var i = 0; i < els.length; i++) els[i].textContent = "v" + FOXHOUND_VERSION;
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paintVersion);
+    else paintVersion();
 })();
