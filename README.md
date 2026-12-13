@@ -87,7 +87,7 @@ Open **System → Theme Settings** in LuCI to :
 - Upload a logo and wallpaper for the dashboard and for the login page
 - Enable, disable and reorder dashboard widgets
 
-Logos support PNG, JPG, GIF and WEBP. Wallpapers support JPG. The maximum upload size is 2 MB.
+Logos support PNG, JPG, GIF and WEBP. Wallpapers support JPG. The maximum upload size is 4MB.
 
 ### Create your own palette
 
