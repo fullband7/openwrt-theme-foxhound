@@ -25,7 +25,7 @@ const UPLOAD_DIR = '/www/luci-static/foxhound/resources/upload';
 const WEB_PREFIX = '/luci-static/foxhound/resources/upload';
 const PALETTE_DIR = '/www/luci-static/foxhound/resources/css/palette';
 const PALETTE_ID_MAX_LEN = 64;
-const MAX_IMAGE_SIZE = 2097152;
+const MAX_IMAGE_SIZE = 4194304;
 const TMP_LOGO = '/tmp/foxhound-logo.tmp';
 const TMP_LOGIN_LOGO = '/tmp/foxhound-login-logo.tmp';
 const TMP_BG_MAIN = '/tmp/foxhound-bg-main.tmp';
@@ -1053,9 +1053,13 @@ function check_upload(path) {
 		unlink(path);
 		return { error: 'no upload received', ext: '', size: 0 };
 	}
-	if (st.size <= 0 || st.size > MAX_IMAGE_SIZE) {
+	if (st.size <= 0) {
 		unlink(path);
 		return { error: 'invalid file size', ext: '', size: 0 };
+	}
+	if (st.size > MAX_IMAGE_SIZE) {
+		unlink(path);
+		return { error: 'Invalid File Size : The Maximum Upload Size is 4 MB', ext: '', size: 0 };
 	}
 	return { error: '', ext: magic_ext(path), size: st.size };
 }
@@ -1135,7 +1139,7 @@ function finalize_upload(tmp, prefix, uci_key, jpg_only) {
 		return err_reply(upload.error);
 	if (!upload.ext || (jpg_only && upload.ext != 'jpg')) {
 		unlink(tmp);
-		return err_reply(jpg_only ? 'file must be a valid JPG/JPEG image' : 'unsupported or invalid image format');
+		return err_reply(jpg_only ? 'Invalid Format : The Wallpaper Must Be JPEG/JPG' : 'Invalid Format : The Logo Must Be PNG, JPG, GIF and WEBP');
 	}
 	if (!ensure_upload_dir()) {
 		unlink(tmp);

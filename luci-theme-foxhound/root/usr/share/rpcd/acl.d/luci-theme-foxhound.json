@@ -16,6 +16,7 @@
 			}
 		},
 		"write": {
+			"cgi-io": [ "upload" ],
 			"file": {
 				"/tmp/foxhound-logo.tmp": [ "write" ],
 				"/tmp/foxhound-login-logo.tmp": [ "write" ],
