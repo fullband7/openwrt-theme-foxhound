@@ -89,6 +89,18 @@ Open **System → Theme Settings** in LuCI to :
 
 Logos support PNG, JPG, GIF and WEBP. Wallpapers support JPG. The maximum upload size is 4MB.
 
+If you wish to raise the limit, edit `MAX_IMAGE_SIZE` in `/usr/share/rpcd/ucode/foxhound.uc`</br>
+The value is in bytes: 4MB is `4194304`, 8MB is `8388608`, and 10MB is `10485760`. The upload dialog checks the size in the browser as well, so `fhMaxUploadSize` in `/usr/share/ucode/luci/template/foxhound/custom.ut` must be changed to the same value, otherwise files over 4MB are still blocked before they are uploaded. For 8MB, run :
+
+```sh
+sed -i 's/const MAX_IMAGE_SIZE = 4194304;/const MAX_IMAGE_SIZE = 8388608;/; s/Maximum Upload Size is 4 MB/Maximum Upload Size is 8 MB/g' /usr/share/rpcd/ucode/foxhound.uc
+sed -i 's/fhMaxUploadSize=4194304/fhMaxUploadSize=8388608/; s/Maximum Upload Size is 4 MB/Maximum Upload Size is 8 MB/g; s/Maximum upload size is 4MB/Maximum upload size is 8MB/' /usr/share/ucode/luci/template/foxhound/custom.ut
+rm -rf /tmp/luci-modulecache
+/etc/init.d/rpcd restart
+```
+
+Then hard-refresh the page in your browser. For another size, replace `8388608` and `8 MB`/`8MB` in the commands above with the byte value and label you want. Theme updates overwrite both files, so repeat this after updating if you still want the higher limit.
+
 ### Create your own palette
 
 Every color, radius and shadow in FoxHound is a CSS custom property, so a palette is just one small CSS file.
