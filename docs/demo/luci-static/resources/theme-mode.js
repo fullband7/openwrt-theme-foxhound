@@ -15,7 +15,7 @@
     window.addEventListener("pageshow", function(e){ if (e.persisted) apply(); });
     apply();
 
-    var FOXHOUND_VERSION = "2.6.2";
+    var FOXHOUND_VERSION = "2.6.3";
     window.foxhoundVersion = FOXHOUND_VERSION;
     function paintVersion(){
         var els = document.querySelectorAll("[data-fh-version]");
