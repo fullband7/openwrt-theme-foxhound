@@ -216,7 +216,7 @@
         var heading = document.createElement("h4");
         heading.textContent = title;
         var text = document.createElement("p");
-        text.className = "cbi-margin-bottom";
+        text.className = cls === "success-upload" ? "cbi-margin-bottom spinning" : "cbi-margin-bottom";
         text.textContent = message;
         modal.appendChild(heading);
         modal.appendChild(text);
