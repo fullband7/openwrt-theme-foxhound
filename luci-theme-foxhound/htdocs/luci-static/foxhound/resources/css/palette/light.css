@@ -61,12 +61,13 @@
     --container-filter: blur(5px);
     --container-border: 1px solid var(--c-black-a08);
     --container-radius: 8px;
-    --color-active-nav: #ff8000;
+    --color-active-nav: #1d4ed8;
     --nav-primary: var(--c-slate-50);
     --taskbar-primary: var(--c-slate-50);
     --nav-a: var(--c-slate-600);
     --nav-a-hover: var(--c-slate-900);
-    --nav-menu-hover: #d96c00;
+    --nav-li-hover: var(--c-slate-200);
+    --nav-menu-hover: var(--nav-a);
     --taskbar-a: var(--c-slate-600);
     --taskbar-a-hover: var(--c-slate-900);
     --color-tabs: var(--c-black);

@@ -45,6 +45,7 @@
     --taskbar-primary: #1b3142;
     --nav-a: var(--color-cotton);
     --nav-a-hover: var(--color-white);
+    --nav-li-hover: #254256;
     --nav-menu-hover: #ffffff;
     --taskbar-a: var(--color-cotton);
     --taskbar-a-hover: var(--color-white);

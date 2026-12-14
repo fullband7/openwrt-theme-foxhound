@@ -680,9 +680,9 @@
             "aria-hidden": "true"
         }), o("div", {
             className: "temp-info"
-        }, [o("span", {
+        }, [e.label = o("span", {
             className: "temp-label"
-        }, "CPU Temp"), o("div", {
+        }), o("div", {
             className: "temp-value"
         }, [e.num, o("span", {
             className: "temp-unit"
@@ -700,8 +700,9 @@
             var n = t < 70 ? "" : t < 90 ? " is-hot" : " is-crit",
                 a = t < 70 ? "Normal" : t < 90 ? "Hot" : "Critical",
                 i = ee(t, 0, 100),
-                l = fhTempY(i);
-            (!fhTemp || fhTemp.root.parentNode !== r) && (fhTemp = fhTempBuild(), x(r, fhTemp.root)), fhTemp.root.className = "temp-card" + n, fhTemp.num.textContent = String(t), fhTemp.fill.setAttribute("y", l), fhTemp.fill.setAttribute("height", 200 - l), fhTemp.mark.setAttribute("y1", l + 8), fhTemp.mark.setAttribute("y2", l + 8), fhTemp.svg.setAttribute("aria-valuenow", i), fhTemp.svg.setAttribute("aria-valuetext", t + "\xB0C, " + a)
+                l = fhTempY(i),
+                s = (H(u(e[0]).label, 32) || "CPU") + " Temp";
+            (!fhTemp || fhTemp.root.parentNode !== r) && (fhTemp = fhTempBuild(), x(r, fhTemp.root)), fhTemp.label.textContent = s, fhTemp.svg.setAttribute("aria-label", s), fhTemp.root.className = "temp-card" + n, fhTemp.num.textContent = String(t), fhTemp.fill.setAttribute("y", l), fhTemp.fill.setAttribute("height", 200 - l), fhTemp.mark.setAttribute("y1", l + 8), fhTemp.mark.setAttribute("y2", l + 8), fhTemp.svg.setAttribute("aria-valuenow", i), fhTemp.svg.setAttribute("aria-valuetext", t + "\xB0C, " + a)
         }
     }
 
@@ -1129,7 +1130,7 @@
             },
             apply: function(e) {
                 if (e) {
-                    var r = A(u(e).sensors);
+                    var r = A(u(e).sensors).slice(0, 1);
                     ve(r), F("temp", r)
                 }
             }

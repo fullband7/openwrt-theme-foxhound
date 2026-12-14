@@ -152,75 +152,120 @@ function read_temp_c(path) {
 	let raw = read_trimmed(path);
 	if (raw == null || !match(raw, /^-?[0-9]+$/))
 		return null;
-	return int(raw) / 1000;
+	let milli = int(raw);
+	if (milli == 0 || milli <= -40000 || milli >= 150000)
+		return null;
+	return milli / 1000;
 }
 
-function collect_cpu(sensors) {
-	for (let name in sorted_names('/sys/class/thermal')) {
-		if (substr(name, 0, 12) != 'thermal_zone')
+function sensor_key(v) {
+	return replace(lc(v), /-/g, '_');
+}
+
+function sensor_category(key, is_wifi) {
+	if (is_wifi || match(key, /^(ath|mt76|mt79|iwlwifi|wcn36|rtw|brcmf)|wifi|wlan|wcss|radio/))
+		return 'WiFi';
+	if (match(key, /^(amdgpu|radeon|nouveau|i915|xe)$|gpu/))
+		return 'GPU';
+	if (match(key, /^(coretemp|k10temp|k8temp|zenpower|via_cputemp|x86_pkg_temp)$|cpu|soc|cluster|armada|bcm2/))
+		return 'CPU';
+	if (index([ 'nvme', 'drivetemp', 'mmc', 'sd' ], key) >= 0)
+		return 'Disk';
+	if (match(key, /phy|sfp|switch|mdio|r8169|^eth|_eth|^ig[bc]/))
+		return 'Network';
+	if (match(key, /^(acpitz|pch_)/))
+		return 'System';
+	if (match(key, /^(it8|nct|w83|f71|lm[0-9]|tmp[0-9]|emc|sch56|adt|dell_smm|thinkpad)/))
+		return 'Board';
+	return 'Sensor';
+}
+
+function read_chip_temps(dir) {
+	let readings = [];
+	for (let file in sorted_names(dir)) {
+		let m = match(file, /^temp([0-9]+)_input$/);
+		if (!m)
 			continue;
-		let zone = '/sys/class/thermal/' + name;
-		if (!is_directory(zone))
-			continue;
-		let ztype = lc(read_trimmed(zone + '/type') || '');
-		if (match(ztype, /(wifi|wlan|ath|rf|phy|radio)/))
-			continue;
-		let value = read_temp_c(zone + '/temp');
+		let value = read_temp_c(dir + '/' + file);
 		if (value != null)
-			push(sensors, { label: 'CPU', value: value });
+			push(readings, { id: int(m[1]), value: value, label: read_trimmed(dir + '/temp' + m[1] + '_label') || '' });
 	}
+	sort(readings, (a, b) => a.id - b.id);
+	return readings;
 }
 
-function collect_hwmon(sensors, skip_wifi) {
-	for (let name in sorted_names('/sys/class/hwmon')) {
-		if (substr(name, 0, 5) != 'hwmon')
+function pick_cpu_temp(readings) {
+	for (let pattern in [ /^Tdie$/, /^Package id/, /^Tctl$/ ])
+		for (let reading in readings)
+			if (match(reading.label, pattern))
+				return reading;
+	let best = readings[0];
+	for (let reading in readings)
+		if (reading.value > best.value)
+			best = reading;
+	return best;
+}
+
+function wifi_hwmon_names() {
+	let names = {};
+	for (let phy in sorted_names('/sys/class/ieee80211'))
+		for (let hwmon in sorted_names('/sys/class/ieee80211/' + phy + '/hwmon'))
+			names[hwmon] = true;
+	return names;
+}
+
+function collect_hwmon() {
+	let chips = [];
+	let wifi = wifi_hwmon_names();
+	for (let entry in sorted_names('/sys/class/hwmon')) {
+		if (substr(entry, 0, 5) != 'hwmon')
 			continue;
-		let hwmon = '/sys/class/hwmon/' + name;
-		if (!is_directory(hwmon))
-			continue;
-		let drv = read_trimmed(hwmon + '/name') || '';
-		let label = '';
-		if (index([ 'nvme', 'drivetemp', 'mmc', 'sd' ], drv) >= 0)
-			label = 'Disk';
-		else if (!skip_wifi && index([ 'ath10k', 'ath10k_hwmon', 'ath9k', 'ath9k_htc', 'ath11k', 'ath12k', 'mt76', 'wcn36xx' ], drv) >= 0)
-			label = 'WiFi';
-		if (!label)
-			continue;
-		for (let i = 1; i <= 4; i++) {
-			let value = read_temp_c(hwmon + '/temp' + i + '_input');
-			if (value != null)
-				push(sensors, { label: label, value: value });
+		let dir = '/sys/class/hwmon/' + entry;
+		let name = read_trimmed(dir + '/name');
+		if (name == null) {
+			dir += '/device';
+			name = read_trimmed(dir + '/name');
 		}
+		let readings = read_chip_temps(dir);
+		if (!length(readings))
+			continue;
+		let key = sensor_key(name || entry);
+		let category = sensor_category(key, wifi[entry] == true);
+		if (category == 'CPU')
+			readings = [ pick_cpu_temp(readings) ];
+		push(chips, { key: key, category: category, readings: readings });
 	}
+	return chips;
+}
+
+function collect_thermal(chips) {
+	let known = {};
+	for (let chip in chips)
+		known[chip.key] = true;
+	for (let entry in sorted_names('/sys/class/thermal')) {
+		if (substr(entry, 0, 12) != 'thermal_zone')
+			continue;
+		let dir = '/sys/class/thermal/' + entry;
+		let key = sensor_key(read_trimmed(dir + '/type') || entry);
+		if (known[key])
+			continue;
+		let value = read_temp_c(dir + '/temp');
+		if (value != null)
+			push(chips, { key: key, category: sensor_category(key, false), readings: [ { value: value, label: '' } ] });
+	}
+	return chips;
 }
 
 function rpc_temp() {
-	let sensors = [];
-	collect_cpu(sensors);
-	let wifi_found = false;
-	for (let phy_name in sorted_names('/sys/class/ieee80211')) {
-		if (substr(phy_name, 0, 3) != 'phy')
-			continue;
-		let phy = '/sys/class/ieee80211/' + phy_name;
-		if (!is_directory(phy))
-			continue;
-		for (let hwmon_name in sorted_names(phy + '/hwmon')) {
-			if (substr(hwmon_name, 0, 5) != 'hwmon')
+	let chips = collect_thermal(collect_hwmon());
+	let has_coretemp = length(filter(chips, (c) => c.key == 'coretemp')) > 0;
+	for (let category in [ 'CPU', 'System', 'Board', 'Sensor', 'GPU', 'Disk', 'Network', 'WiFi' ])
+		for (let chip in chips) {
+			if (chip.category != category || (has_coretemp && chip.key == 'x86_pkg_temp') || !length(chip.readings))
 				continue;
-			let hwmon = phy + '/hwmon/' + hwmon_name;
-			if (!is_directory(hwmon))
-				continue;
-			for (let i = 1; i <= 4; i++) {
-				let value = read_temp_c(hwmon + '/temp' + i + '_input');
-				if (value != null) {
-					push(sensors, { label: 'WiFi', value: value });
-					wifi_found = true;
-				}
-			}
+			return { sensors: [ { label: category, value: chip.readings[0].value } ] };
 		}
-	}
-	collect_hwmon(sensors, wifi_found);
-	return { sensors: sensors };
+	return { sensors: [] };
 }
 
 function df_entry(path, cmd) {

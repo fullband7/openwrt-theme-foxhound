@@ -53,7 +53,7 @@
 .temp-tick.crit{stroke:var(--card-danger);stroke-opacity:1}
 .temp-mark{stroke:var(--tc);stroke-width:3;stroke-linecap:round}
 .widget:has(#temp-widget){display:flex;flex-direction:column}
-#temp-widget{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
+#temp-widget{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
 .temp-sep{flex:none;align-self:stretch;width:2px;margin:6px 0;border-radius:2px;background:var(--card-label-color);opacity:.3}
 .temp-info{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
 .temp-label{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ctemp-color,var(--card-label-color))}
@@ -280,5 +280,5 @@
 	setInterval(render, 30000);
 });</script>
 {% endif %}
-<script src="{{ media }}/resources/js/widget.js?v=cb4fddee474b30e9060af8d330221f40"></script>
+<script src="{{ media }}/resources/js/widget.js?v=0ab20846ff84c560c53ad693ebe32572"></script>
 {% include('footer') %}
