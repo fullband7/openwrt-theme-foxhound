@@ -33,6 +33,7 @@
     --toolbar-bg: var(--card-bg);
     --fh-search: #0f172a;
     --fh-search-border: #334155;
+    --fh-search-focus-border: #3b82f6;
     --sw-bg: var(--cbi-h3-bg);
     --sw-end: var(--textarea-gradient-end);
     --main-border: 5px solid #1e293b;

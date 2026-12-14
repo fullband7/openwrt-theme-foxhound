@@ -31,6 +31,7 @@
 	--sw-end:var(--textarea-gradient-end);
     --fh-search: #1a2025;
     --fh-search-border: #1e272d;
+    --fh-search-focus-border: #4da1c0;
     --main-border: 5px solid #182738;
     --footer-primary: linear-gradient(to left, #2a405b, #1a2839);
     --footer-shadow: 0 4px 12px #16161659;

@@ -314,6 +314,8 @@
     --search-item-active-bg: #7f7f7f29;
     --toolbar-bg: rgba(17, 17, 17, 0.8);
     --fh-search: #d3d3d3;
+    --fh-search-border: transparent;
+    --fh-search-focus-border: var(--upload-note-color);
     --dash-online-color: #4caf50;
     --dash-online-glow: #4caf5099;
     --dash-online-pulse-start: #4caf5080;

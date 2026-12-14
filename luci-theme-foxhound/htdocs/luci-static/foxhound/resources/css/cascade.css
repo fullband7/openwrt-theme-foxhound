@@ -778,7 +778,7 @@ textarea {
 .cbi-select.focus,
 .item:hover:after,
 button:hover,
-input:focus,
+input:not(.fh-search-input):focus,
 input[type=radio]:focus:before,
 select:focus,
 textarea:focus {
@@ -3565,14 +3565,15 @@ body ._now_use_bg {
     height: 36px;
     margin: 0;
     background: var(--fh-search);
-    border: 1px solid var(--fh-search-border);
+    border: 1px solid var(--fh-search-border, transparent);
     border-radius: 12px;
     padding: 0 34px;
     font-size: 13px;
     line-height: normal;
     color: var(--reverse-color);
     outline: 0;
-    transition: border-color .2s ease, box-shadow .2s ease
+    box-shadow: none;
+    transition: none
 }
 
 .fh-search-input::placeholder {
@@ -3580,8 +3581,7 @@ body ._now_use_bg {
 }
 
 .fh-search-input:focus {
-    border-color: var(--primary-color-high, var(--border-color-high));
-    box-shadow: 0 0 0 3px rgba(var(--focus-color-high-rgb, 128, 128, 128), .25)
+    border-color: var(--fh-search-focus-border, var(--primary-color-high))
 }
 
 .fh-search-clear {
