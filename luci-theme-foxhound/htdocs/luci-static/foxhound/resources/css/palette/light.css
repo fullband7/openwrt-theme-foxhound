@@ -1,4 +1,5 @@
 :root {
+	color-scheme: light;
     --fixed-gradient: rgba(34, 34, 34, 0.18);
     --glow-gradient: 34, 34, 34;
     --c-white: #ffffff;
@@ -109,7 +110,7 @@
     --button-negative: var(--c-red-500);
     --button-positive: var(--c-blue-500);
     --button-positive-color: var(--c-white);
-    --button-remove: var(--c-red-500);
+    --button-remove: #c62828;
     --button-reset: var(--c-slate-500);
     --button-neutral: var(--c-slate-100);
     --button-neutral-border: var(--c-slate-300);
@@ -258,23 +259,25 @@
     --card-label-color: #222222;
     --card-value-color: var(--c-black);
     --card-title-color: var(--c-black);
-    --widget-spin: var(--c-black);
+    --card-color: var(--c-slate-700);
+    --widget-spin: var(--c-slate-300);
+	--widget-spin-top:#d97757;
     --widget-loading: var(--c-black);
     --widget-ft-color: var(--c-black);
-    --value-header-bg: rgba(187, 187, 187, .8);
     --fh-update-bg: rgba(35, 140, 0, .26);
     --fhup-head: #666666;
     --fhup-body: var(--c-slate-300);
     --fhup-status: rgba(0, 179, 45, 0.4);
     --fhup-color: var(--c-black);
     --dash-tr-border: rgba(170, 170, 170, .8);
+    --fh-client-row-border: rgba(152, 152, 152, .82);
     --logout-bg: #4d0f10;
     --card-primary: #90caf9;
     --card-success: #81c784;
     --card-warning: #ffb74d;
     --card-danger: #e57373;
     --card-shadow: 0 2px 12px #11111159;
-    --card-border-bottom: 1px solid rgba(255, 255, 255, .1);
+    --card-border-bottom: 1px solid rgba(187,187,187,0.5);
     --shadow-inset-low: inset 0 2px 4px #11111159;
     --shadow-inset-med: inset 0 4px 12px #11111159;
     --shadow-outset-low: 0 2px 4px #11111159;
@@ -346,7 +349,7 @@
     --passwall-acl-link-color: #ff8000;
     --passwall-link-accent: #d96c00;
     --passwall-arrow-shadow: #0000001a;
-    --upload-card-border: rgba(255, 255, 255, 0.08);
+    --upload-card-border: var(--card-border);
     --upload-card-shadow: rgba(0, 0, 0, 0.15);
     --upload-card-border-hover: rgba(255, 255, 255, 0.15);
     --upload-card-shadow-hover: rgba(0, 0, 0, 0.2);
@@ -355,7 +358,7 @@
     --widget-icon-vpn: #26C6DA;
     --widget-icon-wireless: #AB47BC;
     --widget-icon-network: #FF5722;
-    --dashboard-text-color: #e0e0e0;
+    --dashboard-text-color: var(--c-black);
     --dashboard-progress-track: rgba(187, 187, 187, 0.8);
     --update-badge-bg: rgba(38, 198, 218, 0.2);
     --skip-button-border: rgba(255, 255, 255, 0.2);
@@ -372,8 +375,8 @@
     --update-status-pending-border: rgba(255, 152, 0, .25);
     --update-status-error-bg: rgba(244, 67, 54, .06);
     --update-status-error-border: rgba(244, 67, 54, .25);
-    --update-muted-text: #aaa;
-    --update-dim-text: #888;
+    --update-muted-text: var(--c-slate-600);
+    --update-dim-text: var(--c-slate-500);
     --update-row-bg: rgba(187, 187, 187, 0.2);
     --update-row-border: rgba(204, 204, 204, 0.44);
     --update-badge-gray-bg: rgba(136, 136, 136, 0.2);
@@ -449,18 +452,6 @@ body#cbi-passwall2 * {
     color: var(--c-black) !important
 }
 
-.nav-reboot a:before {
-    filter: invert(1)
-}
-
-#wireless-widget div:nth-child(2) {
-    color: var(--c-black) !important
-}
-
-#network-widget div:nth-child(2) {
-    color: var(--c-black) !important
-}
-
 .cbi-button-neutral {
     color: var(--c-black) !important
 }
@@ -506,4 +497,46 @@ body:before {
     pointer-events: none;
     background-color: var(--body-bg);
     background-image: radial-gradient(circle at 90% 70%, var(--fixed-gradient), transparent 40%);
+}
+
+body .dashboard {
+    color: var(--c-slate-700)
+}
+
+body .fh-radio-band,
+body .fh-port-name {
+    color: var(--card-title-color)
+}
+
+body .fh-port,
+body .fh-radio {
+    background: var(--net-port-inactive-bg);
+    border-color: var(--net-port-inactive-border)
+}
+
+body .fh-port-kind,
+body .fh-radio-kind {
+    color: var(--c-slate-600)
+}
+
+body .fh-port-state,
+body .fh-radio-state,
+body .fh-port-speed {
+    color: var(--c-slate-500)
+}
+
+body .modal.success-upload,
+body .modal.error-upload,
+body .modal.success-upload > h4,
+body .modal.error-upload > h4,
+body .modal.success-upload p,
+body .modal.error-upload p {
+    color: var(--c-black)
+}
+
+body .cbi-button-remove,
+body .cbi-button-reset {
+    --fh-btn-bg: rgba(var(--error-color-high-rgb), .70);
+    --fh-btn-bd: rgba(var(--error-color-high-rgb), .65);
+    color: var(--c-white) !important
 }

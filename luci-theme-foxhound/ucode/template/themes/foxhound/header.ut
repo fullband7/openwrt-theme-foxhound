@@ -89,11 +89,11 @@
 		<meta charset="utf-8">
 		<title>{{ striptags(`${boardinfo.hostname ?? '?'}${node ? ` - ${node.title}` : ''}`) }} - LuCI</title>
 		<meta name="viewport" content="initial-scale=1.0">
-		<link rel="stylesheet" href="{{ media }}/resources/css/{{ entityencode(theme_css, true) }}?v=76">
-		<link rel="stylesheet" href="{{ media }}/resources/css/cascade.css?v=61726d4ffd8a015008186ee5963a72f4">
-		<link rel="stylesheet" href="{{ media }}/resources/css/mobile.css?v=61726d4ffd8a015008186ee5963a72f4">
-		<link rel="stylesheet" href="{{ media }}/resources/css/icons.css?v=61726d4ffd8a015008186ee5963a72f4">
-		<link rel="stylesheet" href="{{ media }}/resources/css/passwall.css?v=61726d4ffd8a015008186ee5963a72f4">
+		<link rel="stylesheet" href="{{ media }}/resources/css/{{ entityencode(theme_css, true) }}?v=77">
+		<link rel="stylesheet" href="{{ media }}/resources/css/cascade.css?v=38815627e45dff3a6f0de7e031de34e5">
+		<link rel="stylesheet" href="{{ media }}/resources/css/mobile.css?v=e3348a0b7fd9bdcc5531bf1e7115142d">
+		<link rel="stylesheet" href="{{ media }}/resources/css/icons.css?v=e721d769469124018ac851c259125020">
+		<link rel="stylesheet" href="{{ media }}/resources/css/passwall.css?v=e721d769469124018ac851c259125020">
 		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
 		{% if (node?.css): %}
@@ -106,9 +106,9 @@
 		<style>body:before{background-image:url("{{ entityencode(blank_page ? bg_login_url : bg_main_url, true) }}") !important}</style>
 		{% endif %}
 		<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
-		<script src="{{ resource }}/cbi.js?v=61726d4ffd8a015008186ee5963a72f4"></script>
-		<script src="{{ media }}/resources/js/backbone.js?v=61726d4ffd8a015008186ee5963a72f4"></script>
-		<script src="{{ media }}/resources/js/search.js?v=61726d4ffd8a015008186ee5963a72f4" defer></script>
+		<script src="{{ resource }}/cbi.js?v=e721d769469124018ac851c259125020"></script>
+		<script src="{{ media }}/resources/js/backbone.js?v=16a2570ba3f9bab1f1969422ce180b68"></script>
+		<script src="{{ media }}/resources/js/search.js?v=e721d769469124018ac851c259125020" defer></script>
 	</head>
 
 	<body class="lang_{{ entityencode(dispatcher.lang, true) }} {{ entityencode(striptags(node?.title ?? ''), true) }}" data-page="{{ entityencode(page_key, true) }}">
@@ -149,7 +149,7 @@
 		</div>
 		<script>(()=>{const e=document.querySelector(".indi");if(!e)return;const r=()=>e.querySelector("span")&&(e.style.display="flex");r()||new MutationObserver((s,t)=>r()&&t.disconnect()).observe(e,{childList:!0,subtree:!0})})();</script>
 		<div class="menu-toggle">
-			<button id="menuToggle">{{ _('Menu') }}</button>
+			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="{{ _('Menu') }}">{{ _('Menu') }}</button>
 		</div>
 		<div class="menu-overlay" id="menuOverlay"></div>
 		<div class="main-wrapper">
@@ -157,21 +157,23 @@
 				<div class="sticky-nav">
 					<ul class="nav fh-menu" id="topmenu" style="display:none"></ul>
 					{% if (length(taskbar_items) > 0): %}
-					<ul class="taskbar">
-						<li>{{ _('Taskbar') }}</li>
+					<div class="taskbar-heading">{{ _('Taskbar') }}</div>
+					<ul class="taskbar" aria-label="{{ entityencode(_('Taskbar'), true) }}">
 						{% for (let item in taskbar_items): %}
-						<li class="{{ entityencode(item.icon, true) }}" data-menu-path="{{ entityencode(item.path, true) }}">
+						<li class="taskbar-item {{ entityencode(item.icon, true) }}" data-menu-path="{{ entityencode(item.path, true) }}">
 							<a href="{{ entityencode(item.url, true) }}">{{ entityencode(item.title, true) }}</a>
 						</li>
 						{% endfor %}
 					</ul>
 					{% endif %}
-					<span class="nav-reboot">
-						<a href="{{ dispatcher.build_url("admin/system/reboot") }}">{{ _('Reboot') }}</a>
-					</span>
-					<span class="logout">
-						<a href="{{ dispatcher.build_url("admin/logout") }}">{{ _('Log Out') }}</a>
-					</span>
+					<div class="nav-actions">
+						<span class="nav-reboot">
+							<a href="{{ dispatcher.build_url("admin/system/reboot") }}">{{ _('Reboot') }}</a>
+						</span>
+						<span class="logout">
+							<a href="{{ dispatcher.build_url("admin/logout") }}">{{ _('Log Out') }}</a>
+						</span>
+					</div>
 				</div>
 			</div>
 			<div id="maincontent" class="container">

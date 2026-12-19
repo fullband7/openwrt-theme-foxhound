@@ -24,10 +24,12 @@
 %}
 <style>
 .cbi-map,.cbi-section{display:flow-root !important;clear:both !important;width:100% !important;}
-.cbi-map .cbi-section-node{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(320px,1fr)) !important;gap:20px !important;background:transparent !important;border:none !important;padding:10px 0 30px 0 !important;width:100% !important;clear:both !important;}
-.cbi-value{background:var(--card-bg) !important;border:1px solid var(--upload-card-border) !important;transition: 0.25s ease !important;border-radius:12px !important;padding:0 !important;margin:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;box-shadow:0 4px 12px var(--upload-card-shadow) !important;transition:transform 0.2s ease,box-shadow 0.2s ease;}
-.cbi-value:hover{border-color:var(--upload-card-border-hover) !important;box-shadow:0 6px 16px var(--upload-card-shadow-hover) !important;}
-.cbi-value-header{background:var(--value-header-bg);border-bottom:1px solid var(--upload-card-border) !important;padding:14px 20px !important;font-size:15px !important;font-weight:600 !important;color:var(--value-header-color);margin:0 !important;width:100% !important;box-sizing:border-box !important;}
+.cbi-map:not(.fh-tb) .cbi-section-node{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:20px !important;background:transparent !important;border:none !important;padding:10px 0 30px 0 !important;width:100% !important;clear:both !important;}
+.fh-tb .cbi-section-node{display:block !important;background:transparent !important;border:none !important;padding:10px 0 30px 0 !important;width:100% !important;clear:both !important;}
+.fh-tb-card{width:100% !important;box-sizing:border-box !important;}
+@media (max-width:700px){.cbi-map:not(.fh-tb) .cbi-section-node{grid-template-columns:minmax(0,1fr) !important;}}
+.cbi-value{background:var(--card-bg) !important;border:1px solid var(--upload-card-border) !important;border-radius:var(--fh-r-lg) !important;padding:0 !important;margin:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;box-shadow:0 4px 12px var(--upload-card-shadow) !important;transition:border-color var(--fh-dur) var(--fh-ease),box-shadow var(--fh-dur) var(--fh-ease) !important;}
+.cbi-value-header{border-bottom: 1px solid transparent;background-repeat: no-repeat;background-position: bottom;background-size: 100% 1px;background-image: linear-gradient(90deg,transparent,var(--fh-line) 12%,var(--fh-line) 88%,transparent);padding:14px 20px !important;font-size:15px !important;font-weight:600 !important;color:var(--value-header-color);margin:0 !important;width:100% !important;box-sizing:border-box !important;}
 .cbi-value-field{padding:20px !important;margin:0 !important;display:flex !important;flex-direction:column !important;gap:12px !important;flex-grow:1 !important;box-sizing:border-box !important;}
 #about_text_input + div,#theme_mode_select + div{margin-top:auto !important;}
 .fh-tb-card .cbi-value-field{gap:16px !important}
@@ -73,7 +75,9 @@
 .fh-tb-modal button{min-height:40px}
 .fh-tb-modal-btn-primary{background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)}
 .fh-tb-modal-btn-primary[disabled]{opacity:.5;cursor:not-allowed}
+.cbi-value-field
 #fh-tb-count {font-size:15px}
+select {width:50%}
 html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
 @media (max-width:480px){.fh-tb-path{display:none}.fh-tb-actions{flex-direction:column-reverse;align-items:stretch;width:100%}.fh-tb-actions button{width:100%}}
 </style>
@@ -88,10 +92,12 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
             <div class="cbi-value">
             <div class="cbi-value-header">Header Bio</div>
             <div class="cbi-value-field">
-                <textarea id="about_text_input"
-                          rows="1"
-                          maxlength="30"
-                          style="width:70%;height:70px;padding:5px; resize:none; background:var(--upload-textarea-bg); color:inherit;border-radius:3px;">{{ entityencode(about_text ?? "", true) }}</textarea>
+       <input type="text"
+       id="about_text_input"
+       class="cbi-input-text"
+       maxlength="30"
+       style="width:100%;color:inherit"
+       value="{{ entityencode(about_text ?? "", true) }}">
                 <div style="margin-top: 8px;">
                     <button type="button" id="save_about_btn"
                             style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)"

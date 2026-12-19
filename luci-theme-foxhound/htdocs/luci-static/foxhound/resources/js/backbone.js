@@ -18,9 +18,16 @@
     }
     const l = new WeakSet;
 
+    function g(i, r) {
+        const a = i.querySelector(":scope > a.menu"),
+            u = i.querySelector(":scope > .dropdown-menu");
+        if (u && r && u.scrollHeight > 0) u.style.setProperty("--fh-sub-h", u.scrollHeight + "px");
+        i.classList.toggle("open", r), a && a.setAttribute("aria-expanded", r ? "true" : "false")
+    }
+
     function f(i, r) {
         r.querySelectorAll("li.dropdown.open").forEach(a => {
-            a !== i && a.classList.remove("open")
+            a !== i && g(a, !1)
         })
     }
 
@@ -33,12 +40,17 @@
             if (!u) return;
             r.preventDefault();
             const w = u.classList.contains("open");
-            f(u, i), u.classList.toggle("open", !w)
-        }, !0), document.addEventListener("click", r => {
-            i.contains(r.target) || f(null, i)
-        }), document.addEventListener("keydown", r => {
-            r.key === "Escape" && f(null, i)
-        }))
+            f(u, i), g(u, !w)
+        }, !0))
+    }
+
+    function h() {
+        const i = document.getElementById("topmenu");
+        if (!i || i.dataset.fhReady || !i.children.length) return;
+        i.dataset.fhReady = "1";
+        i.querySelectorAll("li.dropdown.open").forEach(r => g(r, !1));
+        i.querySelectorAll(":scope > li.dropdown > a.menu").forEach(r => r.setAttribute("aria-expanded", "false"));
+        requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add("fh-menu-ready")))
     }
 
     function v() {
@@ -47,13 +59,27 @@
             a = document.getElementById("menuOverlay"),
             u = document.getElementById("closeMenu");
         if (!r || !a) return;
-        const w = () => {
-                r.classList.toggle("active"), a.classList.toggle("active")
-            },
-            g = () => {
-                r.classList.remove("active"), a.classList.remove("active")
-            };
-        i && (i.onclick = w), a.onclick = g, u && (u.onclick = g)
+        const w = x => {
+            r.classList.toggle("active", x), a.classList.toggle("active", x), document.body.classList.toggle("fh-nav-open", x), i && i.setAttribute("aria-expanded", x ? "true" : "false")
+        };
+        const closeMenus = () => {
+            const x = document.getElementById("topmenu");
+            x && x.querySelectorAll("li.dropdown.open").forEach(y => g(y, !1))
+        };
+        w(!1);
+        i && (i.onclick = () => w(!r.classList.contains("active"))), a.onclick = () => w(!1), u && (u.onclick = () => w(!1));
+        document.addEventListener("click", x => {
+            r.classList.contains("active") && !r.contains(x.target) && !(i && i.contains(x.target)) && w(!1);
+            const y = document.getElementById("topmenu");
+            y && !y.contains(x.target) && closeMenus()
+        });
+        window.addEventListener("pageshow", () => {
+            w(!1);
+            closeMenus()
+        });
+        document.addEventListener("keydown", x => {
+            x.key === "Escape" && r.classList.contains("active") && (w(!1), i && i.focus())
+        })
     }
     const e = `${d}, #topmenu, #sideMenu`;
 
@@ -65,7 +91,7 @@
 
     function o() {
         const i = new MutationObserver(u => {
-                u.some(t) && (m(document), c())
+                u.some(t) && (m(document), c(), h())
             }),
             r = document.getElementById("topmenu"),
             a = document.getElementById("sideMenu");
@@ -83,7 +109,7 @@
     let s = !1;
 
     function p() {
-        s || (s = !0, m(document), c(), v(), o())
+        s || (s = !0, m(document), c(), h(), v(), o())
     }
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", p) : p()
 })(), (function() {

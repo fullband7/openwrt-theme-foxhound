@@ -10,14 +10,10 @@
         Y = "fh_dash_snapshot_v1",
         xe = 2e3,
         D = 1e4,
-        we = [4, 7, 10, 13],
-        Ce = "color:var(--wifi-client-table-header-color); font-size:14px; padding:6px;",
         Ne = ["Hostname", "IP Address", "MAC", "Signal"],
-        lt = ["Hostname", "IP Address", "MAC"],
         Ee = [/^br-/, /^ifb/, /^gre/, /^tun/, /^wg/, /^phy/, /^sit/, /^gretap/, /^ip6tnl/, /^tunl/, /^mon\./, /^wlan/, /^wifi/, /^hwsim/, /^imq/, /^teql/, /^docker/, /^veth/, /^erspan/],
         Ae = /^[A-Za-z0-9_.:-]{1,32}$/,
         Se = /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/,
-        Me = "padding:20px;text-align:center;color:var(--wifi-client-empty-color);",
         G = "var(--card-success)",
         V = "var(--card-warning)",
         $ = "var(--card-danger)",
@@ -29,6 +25,9 @@
         h = null,
         p = null,
         fhTemp = null,
+        storageUI = null,
+        networkUI = null,
+        wirelessUI = null,
         Z = !1,
         C = {
             base: null,
@@ -149,9 +148,27 @@
         ke(e), U(e, r)
     }
 
-    function K(e, r) {
+    function setText(e, r) {
+        var t = String(w(r) ? "" : r);
+        e && e.textContent !== t && (e.textContent = t)
+    }
+
+    function syncOrder(e, r) {
+        for (var t = 0; t < r.length; t++) {
+            var n = e.children[t];
+            n !== r[t] && e.insertBefore(r[t], n || null)
+        }
+    }
+
+    function pruneMap(e, r) {
+        e.forEach(function(t, n) {
+            r.has(n) || (t.root.parentNode && t.root.parentNode.removeChild(t.root), e.delete(n))
+        })
+    }
+
+    function K(e) {
         return o("div", {
-            style: r || Me
+            className: "fh-empty"
         }, e)
     }
 
@@ -245,7 +262,15 @@
     function T(e) {
         var r = null,
             t = !1,
-            n = !1;
+            n = !1,
+            firstRun = !0,
+            initialCallback = null;
+
+        function finishInitialRun() {
+            if (!firstRun) return;
+            firstRun = !1;
+            typeof initialCallback == "function" && initialCallback()
+        }
 
         function a(l) {
             clearTimeout(r), r = null, n && (r = setTimeout(s, l))
@@ -270,7 +295,11 @@
                     return e.apply(f)
                 }).catch(function(f) {
                     console.error("Error loading " + e.name + ":", f)
-                }).then(i, function() {
+                }).then(function() {
+                    finishInitialRun();
+                    i()
+                }, function() {
+                    finishInitialRun();
                     i()
                 })
             }
@@ -284,6 +313,9 @@
             },
             resume: function() {
                 n || (n = !0, a(0))
+            },
+            onInitialComplete: function(callback) {
+                initialCallback = callback
             }
         }
     }
@@ -577,32 +609,65 @@
         }
     }
 
-    function de(e, r, t) {
-        var n = m(r.total, 0),
-            a = m(r.used, 0),
-            i = n > 0 ? Math.floor(a / n * 100) : 0;
-        return o("tr", {
-            className: "tr"
-        }, [o("td", {
-            className: "td left",
-            width: "33%"
-        }, e), o("td", {
-            className: "td left"
-        }, [o("div", {
-            className: "cbi-progressbar",
-            title: i + "%"
-        }, [o("div", {
-            style: "width:" + i + "%; background: " + t + ";"
-        }, i + "%")]), o("small", null, S(a) + " / " + S(n))])])
+    function createStorageRow(e, r) {
+        var t = o("tr", {
+                className: "tr"
+            }),
+            n = o("td", {
+                className: "td left",
+                width: "33%"
+            }, e),
+            a = o("td", {
+                className: "td left"
+            }),
+            i = o("div", {
+                className: "cbi-progressbar"
+            }),
+            s = o("div"),
+            l = o("small");
+        return i.appendChild(s), a.append(i, l), t.append(n, a), {
+            root: t,
+            progress: i,
+            bar: s,
+            details: l,
+            color: r
+        }
+    }
+
+    function updateStorageRow(e, r) {
+        if (!E(r)) {
+            e.root.style.display = "none";
+            return
+        }
+        var t = m(r.total, 0),
+            n = m(r.used, 0),
+            a = t > 0 ? ee(Math.floor(n / t * 100), 0, 100) : 0;
+        e.root.style.display = "",
+        e.progress.title = a + "%",
+        e.bar.style.width = a + "%",
+        e.bar.style.background = e.color,
+        setText(e.bar, a + "%"),
+        setText(e.details, S(n) + " / " + S(t))
     }
 
     function pe(e) {
         var r = b("storage-widget");
         if (r) {
-            var t = [];
-            E(e.root) && t.push(de("Disk space", e.root, "linear-gradient(90deg, #FF9800, #FFC107)")), E(e.tmp) && t.push(de("Temp space", e.tmp, "linear-gradient(90deg, #2196F3, #64B5F6)")), x(r, o("table", {
-                className: "table"
-            }, t))
+            (!storageUI || storageUI.root.parentNode !== r) && (storageUI = function() {
+                var t = createStorageRow("Disk space", "linear-gradient(90deg, #FF9800, #FFC107)"),
+                    n = createStorageRow("Temp space", "linear-gradient(90deg, #2196F3, #64B5F6)"),
+                    a = o("tbody", null, [t.root, n.root]),
+                    i = o("table", {
+                        className: "table"
+                    }, a);
+                return {
+                    root: i,
+                    disk: t,
+                    temp: n
+                }
+            }(), x(r, storageUI.root)),
+            updateStorageRow(storageUI.disk, u(e).root),
+            updateStorageRow(storageUI.temp, u(e).tmp)
         }
     }
 
@@ -853,38 +918,156 @@
         })
     }
 
-    function Je(e) {
-        var r = e.carrier,
-            t = "";
-        r && e.speed && (t = e.speed >= 1e3 ? (e.speed / 1e3).toFixed(1) + " Gbps" : e.speed + " Mbps");
-        var n = o("div", {
-            style: "background: " + (r ? "rgba(76, 175, 80, 0.12)" : "rgba(255, 255, 255, 0.03)") + "; border: 1px solid " + (r ? "rgba(76, 175, 80, 0.5)" : "rgba(255, 255, 255, 0.08)") + "; border-radius: 12px; padding: 16px; text-align: center; min-width: 100px; flex: 1;"
-        }, [o("div", {
-            style: "font-size: 10px; text-transform: uppercase; color: #999; letter-spacing: 0.5px; margin-bottom: 6px;"
-        }, /wan/i.test(e.name) ? "WAN" : "LAN"), o("div", {
-            style: "font-size: 16px; color: #fff; font-weight: 700; margin-bottom: 6px;"
-        }, e.name), o("div", {
-            style: "font-size: 12px; color: " + (r ? "#4CAF50" : "#888") + "; font-weight: 500;"
-        }, (r ? "\u25CF" : "\u25CB") + " " + (r ? "Online" : "No Link"))]);
-        return t && n.appendChild(o("div", {
-            style: "font-size: 11px; color: #aaa; margin-top: 4px;"
-        }, t)), n
+    function createPortEntry() {
+        var e = o("div", {
+                className: "fh-port"
+            }),
+            r = o("div", {
+                className: "fh-port-kind"
+            }),
+            t = o("div", {
+                className: "fh-port-name"
+            }),
+            n = o("div", {
+                className: "fh-port-state"
+            }),
+            a = o("div", {
+                className: "fh-port-speed"
+            });
+        return e.append(r, t, n, a), {
+            root: e,
+            kind: r,
+            name: t,
+            state: n,
+            speed: a
+        }
+    }
+
+    function updatePortEntry(e, r) {
+        var t = I(r.name) ? r.name : "",
+            n = !!r.carrier,
+            a = m(r.speed, 0),
+            i = a > 0 ? a >= 1e3 ? (a / 1e3).toFixed(1) + " Gbps" : a + " Mbps" : "";
+        e.root.className = "fh-port" + (n ? " is-up" : ""),
+        setText(e.kind, /wan/i.test(t) ? "WAN" : "LAN"),
+        setText(e.name, t),
+        setText(e.state, (n ? "●" : "○") + " " + (n ? "Online" : "No Link")),
+        setText(e.speed, i),
+        e.speed.style.display = i ? "" : "none"
+    }
+
+    function createLanEntry() {
+        var e = o("tr", {
+                className: "tr"
+            }),
+            r = o("td", {
+                className: "td fh-c-host"
+            }),
+            t = o("td", {
+                className: "td fh-c-ip"
+            }),
+            n = o("td", {
+                className: "td fh-c-mac"
+            });
+        return e.append(r, t, n), {
+            root: e,
+            hostname: r,
+            ip: t,
+            mac: n
+        }
+    }
+
+    function updateLanEntry(e, r) {
+        setText(e.hostname, r.hostname || "Unknown"),
+        setText(e.ip, r.ip || "-"),
+        setText(e.mac, r.mac || "-")
+    }
+
+    function createNetworkUI() {
+        var e = o("div", {
+                className: "fh-tiles"
+            }),
+            r = K("No Ethernet ports found"),
+            t = o("span", {
+                className: "fh-chip fh-chip-lan"
+            }, "LAN"),
+            n = o("span", {
+                className: "fh-clients-count"
+            }),
+            a = o("div", {
+                className: "fh-clients-head"
+            }, [t, n]),
+            i = o("tr", {
+                className: "tr"
+            }, ["Hostname", "IP Address", "MAC"].map(function(d) {
+                return o("th", {
+                    className: "th"
+                }, d)
+            })),
+            s = o("thead", null, i),
+            l = o("tbody"),
+            c = o("table", {
+                className: "table fh-clients-table"
+            }, [s, l]),
+            f = o("div", {
+                className: "fh-clients-scroll"
+            }, c),
+            d = o("div", {
+                className: "fh-clients fh-clients-lan"
+            }, [a, f]),
+            k = K("Failed to load LAN clients"),
+            h = o("div", {
+                className: "fh-network-content"
+            }, [r, e, d, k]);
+        return {
+            root: h,
+            portsRoot: e,
+            noPorts: r,
+            ports: new Map,
+            lanRoot: d,
+            lanCount: n,
+            lanBody: l,
+            lanRows: new Map,
+            lanError: k
+        }
     }
 
     function Ze(e, t) {
         var r = b("network-widget");
         if (r) {
-            var n = [];
-            if (e.length === 0) {
-                n.push(o("div", {
-                    style: "color:#999;"
-                }, "No Ethernet ports found"))
+            (!networkUI || networkUI.root.parentNode !== r) && (networkUI = createNetworkUI(), x(r, networkUI.root));
+            var n = A(e),
+                a = new Map,
+                i = [];
+            n.forEach(function(s) {
+                if (I(u(s).name)) {
+                    var l = s.name,
+                        c = networkUI.ports.get(l) || createPortEntry();
+                    a.set(l, !0), updatePortEntry(c, s), networkUI.ports.set(l, c), i.push(c.root)
+                }
+            }),
+            pruneMap(networkUI.ports, a),
+            syncOrder(networkUI.portsRoot, i),
+            networkUI.portsRoot.style.display = i.length ? "" : "none",
+            networkUI.noPorts.style.display = i.length ? "none" : "",
+            networkUI.lanError.style.display = "none";
+            if (t == null) {
+                networkUI.lanRoot.style.display = "none",
+                networkUI.lanError.style.display = ""
             } else {
-                n.push(o("div", {
-                    style: "display: flex; flex-wrap: wrap; gap: 12px;"
-                }, e.map(Je)))
+                var s = A(u(t).clients),
+                    l = new Map,
+                    c = [];
+                s.forEach(function(f, d) {
+                    var k = typeof u(f).mac == "string" && f.mac ? f.mac : "unknown-" + d,
+                        h = networkUI.lanRows.get(k) || createLanEntry();
+                    l.set(k, !0), updateLanEntry(h, f), networkUI.lanRows.set(k, h), c.push(h.root)
+                }),
+                pruneMap(networkUI.lanRows, l),
+                syncOrder(networkUI.lanBody, c),
+                networkUI.lanRoot.style.display = c.length ? "" : "none",
+                setText(networkUI.lanCount, c.length + " clients")
             }
-            n.push(ct(t)), x(r, n)
         }
     }
 
@@ -922,76 +1105,8 @@
         }
     }
 
-    function rt() {
-        return o("tr", {
-            className: "tr",
-            style: "border-bottom: 1px solid var(--wifi-client-table-header-border);"
-        }, lt.map(function(e) {
-            return o("th", {
-                style: Ce
-            }, e)
-        }))
-    }
-
-    function st(e) {
-        return o("tr", {
-            className: "tr",
-            style: "border-bottom: 1px solid var(--wifi-client-row-border);"
-        }, [o("td", {
-            style: "color:var(--wifi-client-hostname-color); font-size:14px; padding:6px;"
-        }, e.hostname || "Unknown"), o("td", {
-            style: "color:var(--wifi-client-ip-color); font-size:14px; padding:6px;"
-        }, e.ip || "-"), o("td", {
-            style: "color:var(--wifi-client-mac-color); font-size:14px; padding:6px; font-family:monospace;"
-        }, e.mac || "-")])
-    }
-
-    function ct(e) {
-        if (e == null) return K("Failed to load LAN clients");
-        var t = A(u(e).clients);
-        if (t.length === 0) return null;
-        return o("div", {
-            style: "background:var(--wifi-client-group-bg); border-radius: 12px; padding: 16px; margin-top: 16px;"
-        }, [o("div", {
-            style: "display: flex; align-items: center; gap: 12px; margin-bottom: 12px;"
-        }, [o("span", {
-            style: "background: #396264; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;"
-        }, "LAN"), o("span", {
-            style: "color: var(--wifi-client-count-color); font-size: 11px;"
-        }, "\u{1F465} " + t.length + " clients")]), o("div", {
-            style: "overflow-x: auto;text-align:left;"
-        }, o("table", {
-            className: "table"
-        }, [rt()].concat(t.map(st))))])
-    }
-
-    function Qe(e) {
-        var r = e.carrier;
-        return o("div", {
-            style: "background: " + (r ? "rgba(33, 150, 243, 0.12)" : "rgba(255, 255, 255, 0.03)") + "; border: 1px solid " + (r ? "rgba(33, 150, 243, 0.5)" : "rgba(255, 255, 255, 0.08)") + "; border-radius: 10px; line-height:1.5; padding: 14px 18px; text-align: center; min-width: 120px; flex: 1;"
-        }, [o("div", {
-            style: "font-size: 16px; text-transform: uppercase; color: #999; letter-spacing: 0.5px; margin-bottom: 6px;"
-        }, "WiFi"), o("div", {
-            style: "font-size: 25px; color: #fff; font-weight: 700; margin-bottom: 6px;"
-        }, e.band || "Radio"), o("div", {
-            style: "font-size: 17px; color: " + (r ? "#42A5F5" : "#888") + "; font-weight: 500;"
-        }, (r ? "\u25CF" : "\u25CB") + " " + (r ? "Active" : "Down"))])
-    }
-
     function Xe(e) {
-        return e === "2.4GHz" ? {
-            bg: "#edf0f1",
-            fg: "#000"
-        } : e === "5GHz" ? {
-            bg: "#c62828",
-            fg: "#fff"
-        } : e === "6GHz" ? {
-            bg: "#8000ff",
-            fg: "#fff"
-        } : {
-            bg: "#546e7a",
-            fg: "#fff"
-        }
+        return e === "2.4GHz" ? "fh-band-24" : e === "5GHz" ? "fh-band-5" : e === "6GHz" ? "fh-band-6" : "fh-band-x"
     }
 
     function rr(e) {
@@ -1010,77 +1125,192 @@
         return e === null ? 0 : e >= -60 ? 4 : e >= -70 ? 3 : e >= -80 ? 2 : e >= -90 ? 1 : 0
     }
 
-    function nr() {
-        return o("tr", {
-            className: "tr",
-            style: "border-bottom: 1px solid var(--wifi-client-table-header-border);"
-        }, Ne.map(function(e) {
-            return o("th", {
-                style: Ce
-            }, e)
-        }))
-    }
-
-    function ar(e) {
-        var r = e.signal,
-            t = rr(r),
-            n = tr(r),
-            a = we.map(function(i, s) {
-                return o("div", {
-                    style: "width:3px;height:" + i + "px;border-radius:1px;background:" + (s < n ? t : "var(--wifi-client-row-border)") + ";"
-                })
+    function createRadioEntry() {
+        var e = o("div", {
+                className: "fh-radio"
+            }),
+            r = o("div", {
+                className: "fh-radio-kind"
+            }, "WiFi"),
+            t = o("div", {
+                className: "fh-radio-band"
+            }),
+            n = o("div", {
+                className: "fh-radio-state"
             });
-        return o("tr", {
-            className: "tr",
-            style: "border-bottom: 1px solid var(--wifi-client-row-border);"
-        }, [o("td", {
-            style: "color:var(--wifi-client-hostname-color); font-size:14px; padding:6px;"
-        }, e.hostname || "-"), o("td", {
-            style: "color:var(--wifi-client-ip-color); font-size:14px; padding:6px;"
-        }, e.ip || "-"), o("td", {
-            style: "color:var(--wifi-client-mac-color); font-size:14px; padding:6px; font-family:monospace;"
-        }, e.mac || "-"), o("td", {
-            style: "padding-left:16px;"
-        }, o("div", {
-            style: "display:inline-flex;align-items:flex-end;gap:2px;height:14px;",
-            title: (w(e.signal) ? "?" : e.signal) + " dBm"
-        }, a))])
+        return e.append(r, t, n), {
+            root: e,
+            band: t,
+            state: n
+        }
     }
 
-    function ir(e) {
-        var r = Xe(e.band),
-            t = o("table", {
-                className: "table"
-            }, [nr()].concat(e.clients.map(ar)));
-        return o("div", {
-            style: "background:var(--wifi-client-group-bg); border-radius: 12px; padding: 16px; margin-bottom: 16px;"
-        }, [o("div", {
-            style: "display: flex; align-items: center; gap: 12px; margin-bottom: 12px;"
-        }, [o("span", {
-            style: "background: var(--wifi-client-ssid-bg); color: var(--wifi-client-ssid-color); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;"
-        }, e.ssid || e.iface), o("span", {
-            style: "background: " + r.bg + "; color: " + r.fg + "; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-right: 4px;"
-        }, e.band || "Radio"), o("span", {
-            style: "color: var(--wifi-client-count-color); font-size: 11px;"
-        }, "\u{1F465} " + e.clients.length + " clients")]), o("div", {
-            style: "overflow-x: auto;text-align:left;"
-        }, t)])
+    function updateRadioEntry(e, r) {
+        var t = !!r.carrier;
+        e.root.className = "fh-radio" + (t ? " is-up" : ""),
+        setText(e.band, r.band || "Radio"),
+        setText(e.state, (t ? "●" : "○") + " " + (t ? "Active" : "Down"))
+    }
+
+    function createWirelessClientRow() {
+        var e = o("tr", {
+                className: "tr"
+            }),
+            r = o("td", {
+                className: "td fh-c-host"
+            }),
+            t = o("td", {
+                className: "td fh-c-ip"
+            }),
+            n = o("td", {
+                className: "td fh-c-mac"
+            }),
+            a = o("td", {
+                className: "td fh-c-sig"
+            }),
+            i = o("div", {
+                className: "fh-signal"
+            }),
+            s = [];
+        for (var l = 0; l < 4; l++) {
+            var c = o("div");
+            i.appendChild(c), s.push(c)
+        }
+        return a.appendChild(i), e.append(r, t, n, a), {
+            root: e,
+            hostname: r,
+            ip: t,
+            mac: n,
+            signal: i,
+            bars: s
+        }
+    }
+
+    function updateWirelessClientRow(e, r) {
+        var t = m(r.signal, null),
+            n = rr(t),
+            a = tr(t);
+        setText(e.hostname, r.hostname || "-"),
+        setText(e.ip, r.ip || "-"),
+        setText(e.mac, r.mac || "-"),
+        e.signal.style.setProperty("--fh-sig", n),
+        e.signal.title = (w(t) ? "?" : t) + " dBm",
+        e.bars.forEach(function(i, s) {
+            i.classList.toggle("is-on", s < a)
+        })
+    }
+
+    function createWirelessGroup() {
+        var e = o("span", {
+                className: "fh-chip fh-chip-ssid"
+            }),
+            r = o("span", {
+                className: "fh-chip"
+            }),
+            t = o("span", {
+                className: "fh-clients-count"
+            }),
+            n = o("div", {
+                className: "fh-clients-head"
+            }, [e, r, t]),
+            a = o("tr", {
+                className: "tr"
+            }, Ne.map(function(i) {
+                return o("th", {
+                    className: "th"
+                }, i)
+            })),
+            s = o("tbody"),
+            l = o("table", {
+                className: "table fh-clients-table"
+            }, [o("thead", null, a), s]),
+            c = o("div", {
+                className: "fh-clients-scroll"
+            }, l),
+            f = o("div", {
+                className: "fh-clients"
+            }, [n, c]);
+        return {
+            root: f,
+            ssid: e,
+            band: r,
+            count: t,
+            body: s,
+            rows: new Map
+        }
+    }
+
+    function updateWirelessGroup(e, r) {
+        var t = A(r.clients),
+            n = new Map,
+            a = [];
+        e.band.className = "fh-chip " + Xe(r.band),
+        setText(e.ssid, r.ssid || r.iface),
+        setText(e.band, r.band || "Radio"),
+        setText(e.count, t.length + " clients"),
+        t.forEach(function(i, s) {
+            var l = typeof u(i).mac == "string" && i.mac ? i.mac : "unknown-" + s,
+                c = e.rows.get(l) || createWirelessClientRow();
+            n.set(l, !0), updateWirelessClientRow(c, i), e.rows.set(l, c), a.push(c.root)
+        }),
+        pruneMap(e.rows, n),
+        syncOrder(e.body, a)
+    }
+
+    function createWirelessUI() {
+        var e = o("div", {
+                className: "fh-tiles fh-tiles-radios"
+            }),
+            r = K("No wireless radios found"),
+            t = o("div", {
+                className: "fh-wireless-clients"
+            }),
+            n = K("No connected clients"),
+            a = o("div", {
+                className: "fh-wireless-content"
+            }, [r, e, n, t]);
+        return {
+            root: a,
+            noRadios: r,
+            radiosRoot: e,
+            radios: new Map,
+            noClients: n,
+            clientsRoot: t,
+            groups: new Map
+        }
     }
 
     function or(e) {
         var r = b("wireless-widget");
         if (r) {
-            if (e.length === 0) {
-                x(r, K("No wireless radios found"));
-                return
-            }
-            var t = e.filter(function(a) {
-                    return a.clients.length > 0
-                }).map(ir),
-                n = [o("div", {
-                    style: "display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;"
-                }, e.map(Qe))];
-            t.length > 0 ? n.push(t) : n.push(K("No connected clients")), x(r, n)
+            (!wirelessUI || wirelessUI.root.parentNode !== r) && (wirelessUI = createWirelessUI(), x(r, wirelessUI.root));
+            var t = A(e),
+                n = new Map,
+                a = [];
+            t.forEach(function(i) {
+                if (I(u(i).iface)) {
+                    var s = i.iface,
+                        l = wirelessUI.radios.get(s) || createRadioEntry();
+                    n.set(s, !0), updateRadioEntry(l, i), wirelessUI.radios.set(s, l), a.push(l.root)
+                }
+            }),
+            pruneMap(wirelessUI.radios, n),
+            syncOrder(wirelessUI.radiosRoot, a),
+            wirelessUI.noRadios.style.display = a.length ? "none" : "",
+            wirelessUI.radiosRoot.style.display = a.length ? "" : "none";
+            var i = new Map,
+                s = [];
+            t.forEach(function(l) {
+                if (I(u(l).iface) && A(u(l).clients).length > 0) {
+                    var c = l.iface,
+                        f = wirelessUI.groups.get(c) || createWirelessGroup();
+                    i.set(c, !0), updateWirelessGroup(f, l), wirelessUI.groups.set(c, f), s.push(f.root)
+                }
+            }),
+            pruneMap(wirelessUI.groups, i),
+            syncOrder(wirelessUI.clientsRoot, s),
+            wirelessUI.noClients.style.display = a.length && !s.length ? "" : "none",
+            wirelessUI.clientsRoot.style.display = s.length ? "" : "none"
         }
     }
 
@@ -1088,7 +1318,7 @@
         var r = b("internet-value");
         if (!r) return D;
         var t = u(e).status || "Checking...";
-        return r.textContent = t, r.style.color = t === "Online" ? "#00b386" : t === "Offline" ? "#F44336" : "#2693ff", t === "Online" || t === "Offline" ? D : xe
+        return r.textContent = t, r.dataset.state = t === "Online" ? "online" : t === "Offline" ? "offline" : "checking", t === "Online" || t === "Offline" ? D : xe
     }
 
     function lr() {
@@ -1178,10 +1408,25 @@
         Z || !window.L || typeof L.require != "function" || (Z = !0, L.require("rpc").then(function(e) {
             J = Fe(e), ze(), ur(), g("board", [], null).then(function(r) {
                 Le(r && typeof r.model == "string" ? H(r.model, 80) : "")
-            }), j = lr(), j.forEach(function(r) {
+            });
+            j = lr();
+            var pendingInitialRuns = j.length;
+            var dashboard = document.querySelector(".dashboard");
+            var onInitialRunComplete = function() {
+                pendingInitialRuns--;
+                if (pendingInitialRuns <= 0 && dashboard)
+                    dashboard.classList.remove("fh-dashboard-initializing");
+            };
+            j.forEach(function(r) {
+                r.onInitialComplete(onInitialRunComplete);
                 r.start()
-            }), ae(), document.addEventListener("visibilitychange", W), W()
+            });
+            ae();
+            document.addEventListener("visibilitychange", W);
+            W()
         }, function(e) {
+            var dashboard = document.querySelector(".dashboard");
+            dashboard && dashboard.classList.remove("fh-dashboard-initializing");
             console.error("Error loading rpc module:", e)
         }))
     }

@@ -18,7 +18,7 @@ body[data-page=admin-services-passwall2-node_list] {
 
 #cbi-passwall2 .ping a,
 #cbi-passwall2 .ping a:hover {
-    color: var(--pw-text) !important;
+    color: var(--color-reverse) !important;
     text-decoration: none
 }
 
@@ -115,10 +115,8 @@ body .block h4 {
 #cbi-passwall2-global textarea.cbi-input-textarea {
     width: 100%;
     max-width: 320px;
-    padding: 5px;
     font-size: .9rem;
     color: var(--pw-text);
-    background: var(--pw-input);
     border: 0;
     border-bottom: 1px solid var(--passwall-input-underline-border);
     border-radius: 0;
@@ -129,7 +127,6 @@ body .block h4 {
 #cbi-passwall2-global input.cbi-input-text:focus,
 #cbi-passwall2-global select.cbi-input-select:focus,
 #cbi-passwall2-global textarea:focus {
-    background: var(--pw-input);
     border-bottom-color: var(--pw-primary)
 }
 
@@ -154,15 +151,10 @@ body .block h4 {
     font-size: .8rem;
     font-weight: 500;
     color: var(--pw-text);
-    background: var(--passwall-button-bg);
     border: 0;
     border-radius: 40px;
     cursor: pointer;
     transition: background .2s ease
-}
-
-#cbi-passwall2-global .cbi-button:hover {
-    background: var(--passwall-button-hover-bg)
 }
 
 #cbi-passwall2-global .cbi-button-apply {
@@ -424,16 +416,6 @@ body[data-page=admin-services-passwall2-node_list] .cbi-tabmenu li {
     border: 0;
     border-radius: 40px;
     transition: var(--pw-transition)
-}
-
-body[data-page=admin-services-passwall2-node_list] .cbi-tabmenu li:hover {
-    color: var(--pw-text);
-    background: var(--passwall-tab-hover-bg)
-}
-
-body[data-page=admin-services-passwall2-node_list] .cbi-tabmenu li.cbi-tab {
-    color: #fff;
-    background: var(--pw-li-bg)
 }
 
 body[data-page=admin-services-passwall2-node_list] .cbi-tabmenu li.cbi-tab a {
