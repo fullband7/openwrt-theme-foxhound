@@ -90,10 +90,10 @@
 		<title>{{ striptags(`${boardinfo.hostname ?? '?'}${node ? ` - ${node.title}` : ''}`) }} - LuCI</title>
 		<meta name="viewport" content="initial-scale=1.0">
 		<link rel="stylesheet" href="{{ media }}/resources/css/{{ entityencode(theme_css, true) }}?v=77">
-		<link rel="stylesheet" href="{{ media }}/resources/css/cascade.css?v=38815627e45dff3a6f0de7e031de34e5">
-		<link rel="stylesheet" href="{{ media }}/resources/css/mobile.css?v=e3348a0b7fd9bdcc5531bf1e7115142d">
-		<link rel="stylesheet" href="{{ media }}/resources/css/icons.css?v=e721d769469124018ac851c259125020">
-		<link rel="stylesheet" href="{{ media }}/resources/css/passwall.css?v=e721d769469124018ac851c259125020">
+		<link rel="stylesheet" href="{{ media }}/resources/css/cascade.css?v=d13e0ffa7ad2c4bfd898c6ab833b6132">
+		<link rel="stylesheet" href="{{ media }}/resources/css/mobile.css?v=d13e0ffa7ad2c4bfd898c6ab833b6132">
+		<link rel="stylesheet" href="{{ media }}/resources/css/icons.css?v=d13e0ffa7ad2c4bfd898c6ab833b6132">
+		<link rel="stylesheet" href="{{ media }}/resources/css/passwall.css?v=d13e0ffa7ad2c4bfd898c6ab833b6132">
 		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
 		{% if (node?.css): %}
@@ -106,9 +106,9 @@
 		<style>body:before{background-image:url("{{ entityencode(blank_page ? bg_login_url : bg_main_url, true) }}") !important}</style>
 		{% endif %}
 		<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
-		<script src="{{ resource }}/cbi.js?v=e721d769469124018ac851c259125020"></script>
-		<script src="{{ media }}/resources/js/backbone.js?v=16a2570ba3f9bab1f1969422ce180b68"></script>
-		<script src="{{ media }}/resources/js/search.js?v=e721d769469124018ac851c259125020" defer></script>
+		<script src="{{ resource }}/cbi.js?v=d13e0ffa7ad2c4bfd898c6ab833b6132"></script>
+		<script src="{{ media }}/resources/js/backbone.js?v=d13e0ffa7ad2c4bfd898c6ab833b6132"></script>
+		<script src="{{ media }}/resources/js/search.js?v=d13e0ffa7ad2c4bfd898c6ab833b6132" defer></script>
 	</head>
 
 	<body class="lang_{{ entityencode(dispatcher.lang, true) }} {{ entityencode(striptags(node?.title ?? ''), true) }}" data-page="{{ entityencode(page_key, true) }}">
