@@ -151,7 +151,7 @@
 @media (prefers-reduced-motion:reduce){.temp-fill{transition:none}}
 .fh-vpn-ip{display:inline-flex;align-items:center;gap:8px;min-width:0}
 .fh-vpn-ip-value{transition:filter .35s ease;font-variant-numeric:tabular-nums}
-.fh-vpn-ip-value.fh-blurred{filter:blur(5px);user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);mask-composite:intersect}
+.fh-vpn-ip-value.fh-blurred{filter:blur(4px);user-select:none;-webkit-user-select:none}
 .fh-vpn-ip-toggle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;background:transparent;border:0;border-radius:6px;color:var(--card-label-color);cursor:pointer;flex:none}
 .fh-vpn-ip-toggle:focus-visible{outline:2px solid var(--primary-color-high);outline-offset:1px}
 .fh-vpn-ip-toggle svg{width:15px;height:15px;display:block}
