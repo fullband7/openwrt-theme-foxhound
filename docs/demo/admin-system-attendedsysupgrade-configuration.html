@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-system-attendedsysupgrade-configuration">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,23 +69,14 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-overview fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-system-attendedsysupgrade-overview.html">Overview</a></li><li class="tabmenu-item-configuration fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-system-attendedsysupgrade-configuration.html">Configuration</a></li></ul></div>
-
-
-
 <div id="view"><div id="cbi-attendedsysupgrade" class="cbi-map" data-idref="5278ee67"><h2 name="content">Attended Sysupgrade</h2><div class="cbi-map-descr">Attendedsysupgrade Configuration.</div><div id="cbi-attendedsysupgrade-server" class="cbi-section" data-idref="4a04c0"><h3>Server</h3><div id="cbi-attendedsysupgrade-server" class="cbi-section-node" data-section-id="server"><div class="cbi-value" id="cbi-attendedsysupgrade-server-url" data-index="0" data-depends="[]" data-field="cbid.attendedsysupgrade.server.url" data-name="url" data-widget="CBI.Value" data-idref="93e9498d"><label class="cbi-value-title" for="widget.cbid.attendedsysupgrade.server.url">Address</label><div class="cbi-value-field"><div id="cbid.attendedsysupgrade.server.url" data-idref="633a55c6"><input id="widget.cbid.attendedsysupgrade.server.url" type="text" class="cbi-input-text" value="https://sysupgrade.openwrt.org"></div><div class="cbi-value-description">Address of the sysupgrade server</div></div></div><div class="cbi-value" id="cbi-attendedsysupgrade-server-rebuilder" data-index="1" data-depends="[]" data-field="cbid.attendedsysupgrade.server.rebuilder" data-name="rebuilder" data-widget="CBI.DynamicList" data-idref="ab41d8de"><label class="cbi-value-title" for="widget.cbid.attendedsysupgrade.server.rebuilder">Rebuilders</label><div class="cbi-value-field"><div id="cbid.attendedsysupgrade.server.rebuilder" class="cbi-dynlist" data-idref="24c324cd"><div class="add-item control-group"><input id="widget.cbid.attendedsysupgrade.server.rebuilder" type="text" class="cbi-input-text"><div class="btn cbi-button cbi-button-add">+</div></div></div><div class="cbi-value-description">Other ASU server instances that rebuild a requested image. Allows to compare checksums and verify that the results are the same.</div></div></div></div></div><div id="cbi-attendedsysupgrade-client" class="cbi-section" data-idref="7b29f0b0"><h3>Client</h3><div id="cbi-attendedsysupgrade-client" class="cbi-section-node" data-section-id="client"><div class="cbi-value" id="cbi-attendedsysupgrade-client-login_check_for_upgrades" data-index="0" data-depends="[]" data-field="cbid.attendedsysupgrade.client.login_check_for_upgrades" data-name="login_check_for_upgrades" data-widget="CBI.FlagValue" data-idref="d00cadb6"><label class="cbi-value-title" for="widget.cbid.attendedsysupgrade.client.login_check_for_upgrades">Check for upgrades</label><div class="cbi-value-field"><div id="cbid.attendedsysupgrade.client.login_check_for_upgrades" class="cbi-checkbox" data-idref="8ea833e3"><input id="cb1c7c8ebe" type="checkbox" value="1" data-widget-id="widget.cbid.attendedsysupgrade.client.login_check_for_upgrades"><label for="cb1c7c8ebe"></label></div><div class="cbi-value-description">Check for upgrades whenever the Status -&gt; Overview page is loaded.</div></div></div><div class="cbi-value" id="cbi-attendedsysupgrade-client-auto_search" data-index="1" data-depends="[]" data-field="cbid.attendedsysupgrade.client.auto_search" data-name="auto_search" data-widget="CBI.FlagValue" data-idref="947b6915"><label class="cbi-value-title" for="widget.cbid.attendedsysupgrade.client.auto_search">Search on opening</label><div class="cbi-value-field"><div id="cbid.attendedsysupgrade.client.auto_search" class="cbi-checkbox" data-idref="ac3166f6"><input id="cb10dfbc86" type="checkbox" value="1" data-widget-id="widget.cbid.attendedsysupgrade.client.auto_search"><label for="cb10dfbc86"></label></div><div class="cbi-value-description">Search for upgrades when opening the Attended Sysupgrade tab</div></div></div><div class="cbi-value" id="cbi-attendedsysupgrade-client-advanced_mode" data-index="2" data-depends="[]" data-field="cbid.attendedsysupgrade.client.advanced_mode" data-name="advanced_mode" data-widget="CBI.FlagValue" data-idref="1fe6d6cb"><label class="cbi-value-title" for="widget.cbid.attendedsysupgrade.client.advanced_mode">Advanced Mode</label><div class="cbi-value-field"><div id="cbid.attendedsysupgrade.client.advanced_mode" class="cbi-checkbox" data-idref="37121ce2"><input id="cb5ee9b787" type="checkbox" value="1" data-widget-id="widget.cbid.attendedsysupgrade.client.advanced_mode"><label for="cb5ee9b787"></label></div><div class="cbi-value-description">Show advanced options like package list modification</div></div></div></div></div></div><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0" data-idref="1afae2fe"><ul tabindex="-1"><li data-value="0" selected="" display="0">Save &amp; Apply</li><li data-value="1">Apply unchecked</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" value="0"></div></div> <button class="cbi-button cbi-button-save">Save</button> <button class="cbi-button cbi-button-reset">Reset</button></div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -103,9 +90,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

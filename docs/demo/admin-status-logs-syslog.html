@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-status-logs-syslog">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi" style="display: flex;">
 				<span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,19 +69,13 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-syslog fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-status-logs-syslog.html">System Log</a></li><li class="tabmenu-item-dmesg fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-logs-dmesg.html">Kernel Log</a></li></ul></div>
-
-
-
 <div id="view"><h2>System Log</h2><div id="content_syslog"><div class="cbi-section-descr"></div><div style="margin-bottom:10px"><label for="invertLogFacilitySearch" style="margin-right:5px">Not</label><input id="invertLogFacilitySearch" type="checkbox" class="cbi-input-checkbox"><label for="logFacilitySelect" style="margin: 0 5px">facility:</label><select id="logFacilitySelect" class="cbi-input-select" style="margin-bottom:10px"><option value="any" selected="">Any</option><option value="kern">Kernel</option><option value="user">User</option><option value="mail">Mail</option><option value="daemon">Daemon</option><option value="auth">Auth</option><option value="syslog">Syslog</option><option value="lpr">LPR</option><option value="news">News</option><option value="uucp">UUCP</option><option value="cron">Cron</option><option value="authpriv">Auth Priv</option><option value="ftp">FTP</option><option value="ntp">NTP</option><option value="security">Log audit</option><option value="console">Log alert</option><option value="cron">Scheduling daemon</option><option value="local0">Local 0</option><option value="local1">Local 1</option><option value="local2">Local 2</option><option value="local3">Local 3</option><option value="local4">Local 4</option><option value="local5">Local 5</option><option value="local6">Local 6</option><option value="local7">Local 7</option></select><label for="invertLogSeveritySearch" style="margin: 0 5px">Not</label><input id="invertLogSeveritySearch" type="checkbox" class="cbi-input-checkbox"><label for="logSeveritySelect" style="margin: 0 5px">severity:</label><select id="logSeveritySelect" class="cbi-input-select"><option value="any" selected="">Any</option><option value="emerg">Emergency</option><option value="alert">Alert</option><option value="crit">Critical</option><option value="err">Error</option><option value="warn">Warning</option><option value="notice">Notice</option><option value="info">Info</option><option value="debug">Debug</option></select></div><div style="margin-bottom:10px"><label for="invertLogTextSearch" style="margin-right:5px">Not</label><input id="invertLogTextSearch" type="checkbox" class="cbi-input-checkbox"><label for="logTextFilter" style="margin: 0 5px">including:</label><input id="logTextFilter" class="cbi-input-text"><label for="logMaxRows" style="margin: 0 5px">Max rows:</label><input id="logMaxRows" type="number" class="cbi-input"></div><div style="padding-bottom: 20px"><button id="scrollDownButton" class="cbi-button cbi-button-neutral">Scroll to tail</button></div><textarea id="syslog" style="font-size:12px" readonly="readonly" wrap="off" rows="1001">[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.128217] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
 [Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.141931] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
 [Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.158850] pci_bus 0000:00: resource 7 [mem 0x40000000-0xfebfffff window]
@@ -1086,9 +1076,6 @@
 [Dec 19, 2026, 11:30:00 PM UTC] cron.err: crond[1099]: USER root pid 24866 cmd /usr/sbin/datausage cron
 [Dec 19, 2026, 11:33:20 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
 [Dec 19, 2026, 11:35:00 PM UTC] cron.err: crond[1099]: USER root pid 25043 cmd /usr/sbin/datausage cron</textarea><div style="padding-bottom: 20px"><button id="scrollUpButton" class="cbi-button cbi-button-neutral">Scroll to head</button></div></div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -1102,9 +1089,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

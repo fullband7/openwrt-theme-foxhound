@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-status-routesj">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,23 +69,14 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
-
-
-
 <div id="view"><h2>Routing</h2><p>The following rules are currently active on this system.</p><ul class="cbi-tabmenu"><li class="cbi-tab" data-tab="ipv4routing"><a href="#">IPv4 Routing</a></li><li class="cbi-tab-disabled" data-tab="ipv6routing"><a href="#">IPv6 Routing</a></li></ul><div data-initialized="true"><div class="cbi-section" data-tab="ipv4routing" data-tab-title="IPv4 Routing" data-tab-active="true"><h3>IPv4 Neighbours</h3><table class="table" data-idref="d366c41a"><tbody><tr class="tr table-titles"><th class="th">Entry</th><th class="th">IP address</th><th class="th">MAC address</th><th class="th">Interface</th></tr><tr class="tr placeholder"><td class="td"><em>No entries available</em></td></tr></tbody></table><h3>Active IPv4 Routes</h3><table class="table" data-idref="e7c1a6a7"><tbody><tr class="tr table-titles"><th class="th" title="Which is used to access this Target">Device</th><th class="th" title="Network and its mask that define the size of the destination">Target</th><th class="th" title="The address through which this Target is reachable">Gateway</th><th class="th" title="Network and its mask that define which source addresses use this route">Source</th><th class="th" title="Quantifies the cost or distance to a destination in a way that allows routers to make informed decisions about the optimal path to forward data packets">Metric</th><th class="th" title="Common name or numeric ID of the Table in which this route is found">Table</th><th class="th" title="The routing protocol identifier of this route">Protocol</th></tr><tr class="tr placeholder"><td class="td"><em>No entries available</em></td></tr></tbody></table><h3>Active IPv4 Rules</h3><table class="table" data-idref="26104f0b"><tbody><tr class="tr table-titles"><th class="th">Rule</th><th class="th">Priority</th><th class="th">Ingress</th><th class="th">Source</th><th class="th">Src Port</th><th class="th">Action</th><th class="th">IP Protocol</th><th class="th">Egress</th><th class="th">Destination</th><th class="th">Dest Port</th><th class="th">Table</th></tr><tr class="tr placeholder"><td class="td"><em>No entries available</em></td></tr></tbody></table></div><div class="cbi-section" data-tab="ipv6routing" data-tab-title="IPv6 Routing"><h3>IPv6 Neighbours</h3><table class="table" data-idref="9a4d765a"><tbody><tr class="tr table-titles"><th class="th">Entry</th><th class="th">IP address</th><th class="th">MAC address</th><th class="th">Interface</th></tr><tr class="tr placeholder"><td class="td"><em>No entries available</em></td></tr></tbody></table><h3>Active IPv6 Routes</h3><table class="table" data-idref="1a250492"><tbody><tr class="tr table-titles"><th class="th" title="Which is used to access this Target">Device</th><th class="th" title="Network and its mask that define the size of the destination">Target</th><th class="th" title="The address through which this Target is reachable">Gateway</th><th class="th" title="Network and its mask that define which source addresses use this route">Source</th><th class="th" title="Quantifies the cost or distance to a destination in a way that allows routers to make informed decisions about the optimal path to forward data packets">Metric</th><th class="th" title="Common name or numeric ID of the Table in which this route is found">Table</th><th class="th" title="The routing protocol identifier of this route">Protocol</th></tr><tr class="tr placeholder"><td class="td"><em>No entries available</em></td></tr></tbody></table><h3>Active IPv6 Rules</h3><table class="table" data-idref="cd701f3f"><tbody><tr class="tr table-titles"><th class="th">Rule</th><th class="th">Priority</th><th class="th">Ingress</th><th class="th">Source</th><th class="th">Src Port</th><th class="th">Action</th><th class="th">IP Protocol</th><th class="th">Egress</th><th class="th">Destination</th><th class="th">Dest Port</th><th class="th">Table</th></tr><tr class="tr placeholder"><td class="td"><em>No entries available</em></td></tr></tbody></table></div></div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -103,9 +90,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

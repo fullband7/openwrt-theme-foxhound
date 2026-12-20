@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		</head>
-
 	<body class="lang_en " data-page="admin-services-passwall2-rule">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,7 +34,6 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
@@ -72,26 +69,20 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-settings fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-settings.html">Basic Settings</a></li><li class="tabmenu-item-node_list fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-list.html">Node List</a></li><li class="tabmenu-item-node_subscribe fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-subscribe.html">Node Subscribe</a></li><li class="tabmenu-item-proxy_server fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-server.html">Proxy Server</a></li><li class="tabmenu-item-other fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-other.html">Other Settings</a></li><li class="tabmenu-item-rule fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-services-passwall2-rule.html">Rule Manage</a></li><li class="tabmenu-item-acl fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-acl.html">Access control</a></li><li class="tabmenu-item-log fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-log.html">Watch Logs</a></li></ul></div>
 <form method="post" name="cbi" action="#" enctype="multipart/form-data" onreset="return cbi_validate_reset(this)" onsubmit="return cbi_validate_form(this, 'Some fields are invalid, cannot save values!')" data-strings="{&quot;path&quot;:{&quot;resource&quot;:&quot;\/luci-static\/resources&quot;,&quot;browser&quot;:&quot;\/cgi-bin\/luci\/admin\/filebrowser&quot;},&quot;label&quot;:{&quot;choose&quot;:&quot;-- Please choose --&quot;,&quot;custom&quot;:&quot;-- custom --&quot;}}">
 	<div>
 		<input type="hidden" name="cbi.submit" value="1">
 		<input type="submit" value="Save" class="hidden">
 	</div>
-
 <div class="cbi-map" id="cbi-passwall2">
-	
-	
 	<div id="modal-mask"></div>
-
 <div id="pw-confirm-modal" class="pw-modal">
 	<div class="pw-modal-container">
 		<p class="pw-modal-message" id="pw-confirm-message"></p>
@@ -101,7 +92,6 @@
 		</div>
 	</div>
 </div>
-
 <div id="pw-alert-modal" class="pw-modal">
 	<div class="pw-modal-container">
 		<p class="pw-modal-message" id="pw-alert-message"></p>
@@ -110,7 +100,6 @@
 		</div>
 	</div>
 </div>
-
 <style>
 #cbi-passwall2-rules {
 	--pw-cols: 1fr 100px 100px 150px auto;
@@ -119,7 +108,6 @@
 	grid-template-columns: var(--pw-cols);
 	gap: 14px;
 }
-
 .pw-rule-remark {
 	display: flex;
 	align-items: center;
@@ -127,7 +115,6 @@
 	text-align: left;
 	min-width: 0;
 }
-
 .pw-rule-remark .drag-handle {
 	cursor: grab;
 	font-size: 20px;
@@ -136,72 +123,60 @@
 	user-select: none;
 	flex: 0 0 auto;
 }
-
 .pw-rule-remark .pw-remark-text {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .pw-badge-row {
 	display: flex;
 	gap: 6px;
 	flex-wrap: wrap;
 	justify-content: center;
 }
-
 .pw-rule-actions {
 	display: flex;
 	gap: 4px;
 	justify-content: flex-end;
 }
-
 .sortable-chosen {
 	background-color: var(--pw-row-bg-hover) !important;
 	opacity: 0.7;
 }
-
 .sortable-ghost {
 	background: var(--pw-accent-bg) !important;
 	height: 3px !important;
 }
-
 .dragging-row {
 	background-color: var(--pw-accent-bg) !important;
 	box-shadow: 0 4px 6px rgba(0,0,0,0.15);
 }
-
 @media screen and (max-width: 1152px) {
 	#cbi-passwall2-rules {
 		--pw-cols: 1fr;
 	}
-
 	.pw-rule-row {
 		grid-template-columns: 1fr;
 		row-gap: 8px;
 	}
-
 	.pw-rule-actions {
 		justify-content: flex-start;
 		padding-top: 6px;
 		border-top: 1px dashed var(--pw-border);
 	}
 }
-
 .pw-geodata-grid {
 	display: grid;
 	grid-template-columns: 1fr;
 	gap: 14px;
 	margin-bottom: 12px;
 }
-
 .pw-geodata-field label {
 	display: block;
 	font-weight: 600;
 	margin-bottom: 6px;
 	text-align: left;
 }
-
 .pw-geodata-field input {
 	width: 90%;
 	box-sizing: border-box;
@@ -212,7 +187,6 @@
 	background: var(--pw-row-bg);
 	color: inherit;
 }
-
 .pw-geodata-file {
 	margin-top: 5px;
 	font-size: 0.85em;
@@ -220,22 +194,18 @@
 	text-align: left;
 	overflow-wrap: anywhere;
 }
-
 .pw-geodata-status {
 	margin-top: 10px;
 	font-weight: 600;
 	text-align: left;
 	white-space: pre-line;
 }
-
 .pw-geodata-status.pw-status-error {
 	color: #d2282d;
 }
-
 .pw-geodata-status.pw-status-ok {
 	color: #2dbf6b;
 }
-
 .pw-geodata-files {
 	margin-top: 14px;
 	padding: 12px;
@@ -244,7 +214,6 @@
 	background: var(--pw-row-bg);
 	text-align: left;
 }
-
 .pw-geodata-files-head {
 	display: flex;
 	align-items: center;
@@ -253,32 +222,27 @@
 	flex-wrap: wrap;
 	padding-right: calc(var(--pw-pad-x) + 1px);
 }
-
 #pw-geodata-refresh {
 	margin: 0;
 }
-
 .pw-geodata-files-title {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	font-weight: 600;
 }
-
 .pw-geodata-files-path {
 	font-family: monospace;
 	font-size: 0.85em;
 	opacity: 0.7;
 	overflow-wrap: anywhere;
 }
-
 .pw-geodata-files-list {
 	display: flex;
 	flex-direction: column;
 	gap: var(--pw-gap);
 	margin-top: 10px;
 }
-
 .pw-geodata-file-row {
 	display: grid;
 	grid-template-columns: minmax(180px, 1fr) auto 90px auto;
@@ -289,17 +253,14 @@
 	border-radius: var(--pw-radius);
 	background: var(--pw-row-bg);
 }
-
 .pw-geodata-file-row:hover {
 	background: var(--pw-row-bg-hover);
 }
-
 .pw-geodata-file-name {
 	font-family: monospace;
 	font-weight: 600;
 	overflow-wrap: anywhere;
 }
-
 .pw-geodata-file-ref {
 	display: block;
 	margin-top: 2px;
@@ -308,26 +269,21 @@
 	opacity: 0.7;
 	overflow-wrap: anywhere;
 }
-
 .pw-geodata-file-ref.pw-copyable {
 	cursor: pointer;
 }
-
 .pw-geodata-file-ref.pw-copyable:hover {
 	opacity: 1;
 	color: var(--pw-accent);
 }
-
 .pw-geodata-file-size {
 	font-size: 0.9em;
 	opacity: 0.85;
 	white-space: nowrap;
 }
-
 .pw-badge.pw-badge-invalid {
 	color: #d2282d;
 }
-
 .pw-geodata-files-empty {
 	padding: 16px 12px;
 	border: 1px dashed var(--pw-border);
@@ -335,21 +291,16 @@
 	text-align: center;
 	opacity: 0.65;
 }
-
 @media screen and (max-width: 1152px) {
 	.pw-geodata-file-row {
 		grid-template-columns: 1fr auto;
 		row-gap: 6px;
 	}
-
 }
-
 #pw-geodata-refresh.spinning:before {
 	background: currentColor;
 }
-
 </style>
-
 <fieldset class="cbi-section" id="cbi-passwall2-geodata">
 	<div class="cbi-section-descr pw-rule-note" id="pw-geodata-descr-dat">
 		Download GeoIP and GeoSite databases to /usr/share/v2ray/. Use geofile:name in a rule to load an external .dat file, for example geofile:geoiran.
@@ -401,7 +352,6 @@
 		<div class="pw-geodata-files-list" id="pw-geodata-files-list"><div class="pw-geodata-files-empty">No .dat files found in /usr/share/v2ray/.</div></div>
 	</div>
 </fieldset>
-
 <fieldset class="cbi-section" id="cbi-passwall2-rules">
 	<div class="cbi-section-descr pw-rule-note">
 		<strong>Note :</strong>
@@ -432,13 +382,9 @@
 		<input class="cbi-button cbi-button-apply" style="display:none" type="button" id="pw-rule-save-order" value="Save Order" onclick="pwRuleSaveOrder()">
 	</div>
 </fieldset>
-
 </div>
-
 <div class="cbi-page-actions"><input class="btn cbi-button cbi-button-apply" type="button" value="Save &amp; Apply" onclick="cbi_submit(this, 'cbi.apply')"> <input class="btn cbi-button cbi-button-save" type="submit" value="Save"> <input class="btn cbi-button cbi-button-reset" type="button" value="Reset" onclick="return false;"> </div>
-
 </form>
-
 </div>
 		</div>
 		<footer>

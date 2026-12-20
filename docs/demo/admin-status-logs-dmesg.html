@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-status-logs-dmesg">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi" style="display: flex;">
 				<span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,23 +69,14 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<div class="alert-message fade-in" style="display:flex"><div style="flex:10"><p>Unable to load log data: XHR request aborted by browser</p></div><div style="flex:1 1 auto; display:flex"><button class="btn" style="margin-left:auto; margin-top:auto">Dismiss</button></div></div><noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-syslog fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-logs-syslog.html">System Log</a></li><li class="tabmenu-item-dmesg fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-status-logs-dmesg.html">Kernel Log</a></li></ul></div>
-
-
-
 <div id="view"><h2>Kernel Log</h2><div id="content_syslog"><div style="margin-bottom:10px"><label for="invertLogFacilitySearch" style="margin-right:5px">Not</label><input id="invertLogRangeTime" type="checkbox" class="cbi-input-checkbox"><label for="logFacilitySelect" style="margin: 0 5px">between:</label><input id="logFromTime" class="cbi-input-text" style="margin-bottom:10px" type="number" min="0" step="0.1" placeholder="0.000000"><label for="logSeveritySelect" style="margin: 0 5px">and:</label><input id="logToTime" class="cbi-input-text" style="margin-bottom:10px" type="number" min="0" step="0.1" placeholder="0.000000"></div><div style="margin-bottom:10px"><label for="invertLogSeveritySearch" style="margin-right:5px">Not</label><input id="invertSeverity" type="checkbox" class="cbi-input-checkbox">&nbsp;<select id="logSeveritySelect" class="cbi-input-select"><option value="">Default</option><option value="1">Alert</option><option value="2">Critical</option><option value="3">Error</option><option value="4">Warning</option><option value="5">Notice</option><option value="6">Info</option><option value="7">Debug</option></select><label for="logSeveritySelect" style="margin: 0 5px">and above</label></div><div style="margin-bottom:10px"><label for="invertAscendingSort" style="margin-right:5px">Reverse sort</label><input id="invertAscendingSort" type="checkbox" class="cbi-input-checkbox"></div><div style="margin-bottom:10px"><label for="invertLogTextSearch" style="margin-right:5px">Not</label><input id="invertLogTextSearch" type="checkbox" class="cbi-input-checkbox"><label for="logTextFilter" style="margin: 0 5px">including:</label><input id="logTextFilter" class="cbi-input-text"></div><div style="padding-bottom: 20px"><button id="scrollDownButton" class="cbi-button cbi-button-neutral">Scroll to tail</button></div><textarea id="syslog" style="font-size:12px" readonly="readonly" wrap="off">undefined</textarea><div style="padding-bottom: 20px"><button id="scrollUpButton" class="cbi-button cbi-button-neutral">Scroll to head</button></div></div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -103,9 +90,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

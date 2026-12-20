@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		</head>
-
 	<body class="lang_en " data-page="admin-services-passwall2-node_list">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,7 +34,6 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
@@ -72,54 +69,34 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-settings fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-settings.html">Basic Settings</a></li><li class="tabmenu-item-node_list fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-list.html">Node List</a></li><li class="tabmenu-item-node_subscribe fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-subscribe.html">Node Subscribe</a></li><li class="tabmenu-item-proxy_server fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-server.html">Proxy Server</a></li><li class="tabmenu-item-other fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-other.html">Other Settings</a></li><li class="tabmenu-item-rule fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-rule.html">Rule Manage</a></li><li class="tabmenu-item-acl fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-acl.html">Access control</a></li><li class="tabmenu-item-log fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-log.html">Watch Logs</a></li></ul></div>
 <form method="post" name="cbi" action="#" enctype="multipart/form-data" onreset="return cbi_validate_reset(this)" onsubmit="return cbi_validate_form(this, 'Some fields are invalid, cannot save values!')" data-strings="{&quot;path&quot;:{&quot;resource&quot;:&quot;\/luci-static\/resources&quot;,&quot;browser&quot;:&quot;\/cgi-bin\/luci\/admin\/filebrowser&quot;},&quot;label&quot;:{&quot;choose&quot;:&quot;-- Please choose --&quot;,&quot;custom&quot;:&quot;-- custom --&quot;}}">
 	<div>
 		<input type="hidden" name="cbi.submit" value="1">
 		<input type="submit" value="Save" class="hidden">
 	</div>
-
 <div class="cbi-map" id="cbi-passwall2">
-	
-	
 	<div class="cbi-section" id="cbi-passwall2-global_other">
-	
-	
-	
-	
-
 		<div class="cbi-section-node" id="cbi-passwall2-cfg065fd7">
-			
-
 	<div class="cbi-value" id="cbi-passwall2-cfg065fd7-auto_detection_time" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg065fd7.auto_detection_time">Automatic detection delay</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg065fd7.auto_detection_time" data-idref="70c46b78"><select id="widget.cbid.passwall2.cfg065fd7.auto_detection_time" name="cbid.passwall2.cfg065fd7.auto_detection_time" size="1" class="cbi-input-select"><option value="0">Close</option><option value="icmp">Ping</option><option value="tcping" selected="">TCP Ping</option></select></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg065fd7-show_node_info" data-index="2" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg065fd7.show_node_info">Show server address and port</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg065fd7.show_node_info" class="cbi-checkbox" data-idref="33453fa5"><input type="hidden" name="cbi.cbe.passwall2.cfg065fd7.show_node_info" value="1"><input id="cbdf4e3b40" name="cbid.passwall2.cfg065fd7.show_node_info" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg065fd7.show_node_info"><label for="cbdf4e3b40"></label></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg065fd7-url_test_url" data-index="3" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg065fd7.url_test_url">URL Test Address</label>
 		<div class="cbi-value-field">
-
 	<div id="cbid.passwall2.cfg065fd7.url_test_url" class="cbi-dropdown" optional="" tabindex="0" data-idref="f4b8e8ed"><ul tabindex="-1"><li placeholder="">-- Please choose --</li><li data-value="https://cp.cloudflare.com/">Cloudflare</li><li data-value="https://www.gstatic.com/generate_204">Gstatic</li><li data-value="https://www.google.com/generate_204" selected="" display="0">Google</li><li data-value="https://www.youtube.com/generate_204">YouTube</li><li data-value="https://connect.rom.miui.com/generate_204">MIUI (CN)</li><li data-value="https://connectivitycheck.platform.hicloud.com/generate_204">HiCloud (CN)</li><li data-value="-" unselectable=""><input type="text" class="create-item-input" placeholder="-- custom --" inputmode="text" enterkeyhint="done"></li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" name="cbid.passwall2.cfg065fd7.url_test_url" value="https://www.google.com/generate_204"></div></div>
-
 		</div></div>
-
 <div id="modal-mask"></div>
-
 <div id="pw-confirm-modal" class="pw-modal">
 	<div class="pw-modal-container">
 		<p class="pw-modal-message" id="pw-confirm-message"></p>
@@ -129,7 +106,6 @@
 		</div>
 	</div>
 </div>
-
 <div id="pw-alert-modal" class="pw-modal">
 	<div class="pw-modal-container">
 		<p class="pw-modal-message" id="pw-alert-message"></p>
@@ -138,7 +114,6 @@
 		</div>
 	</div>
 </div>
-
 <div id="add_link_div" class="pw-modal">
 	<div class="pw-modal-container">
 		<h3>Import Config</h3>
@@ -170,7 +145,6 @@
 		</div>
 	</div>
 </div>
-
 <div id="reassign_group_div" class="pw-modal">
 	<div class="pw-modal-container">
 		<h3>Reassign Node Group</h3>
@@ -198,7 +172,6 @@
 		</div>
 	</div>
 </div>
-
 <div class="pw-toolbar">
 	<div class="pw-toolbar-field">
 		<input class="btn cbi-button cbi-button-add" type="button" onclick="to_add_node()" value="Add">
@@ -210,13 +183,11 @@
 		<input class="btn cbi-button cbi-button-apply" type="submit" name="cbi.apply" value="Save &amp; Apply">
 	</div>
 </div>
-
 <style>
 	.pw-toolbar {
 		width: 100%;
 		margin-bottom: 12px;
 	}
-
 	.pw-toolbar-field {
 		width: 100%;
 		display: flex;
@@ -224,40 +195,33 @@
 		align-items: center;
 		gap: 8px;
 	}
-
 	.pw-toolbar-field .cbi-button {
 		margin: 0 !important;
 		padding: 6px 15px;
 		border-radius: 8px;
 		font-weight: 600;
 	}
-
 	.pw-toolbar-field input[name="cbi.apply"] {
 		margin-inline-start: auto !important;
 		padding-inline: 20px;
 	}
-
 	.pw-toolbar-field .cbi-button:focus-visible {
 		outline: 2px solid var(--pw-accent);
 		outline-offset: 2px;
 	}
-
 	@media screen and (max-width: 700px) {
 		.pw-toolbar-field {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 		}
-
 		.pw-toolbar-field .cbi-button {
 			width: 100%;
 		}
-
 		.pw-toolbar-field input[name="cbi.apply"] {
 			grid-column: 1 / -1;
 			margin-inline-start: 0 !important;
 		}
 	}
-
 	#nodes_link {
 		width: 100%;
 		height: 180px;
@@ -270,7 +234,6 @@
 		border-radius: 16px;
 		box-sizing: border-box;
 	}
-
 	#nodes_link_text {
 		color: #fb9a05;
 		font-weight: 700;
@@ -279,7 +242,6 @@
 		text-align: center;
 		width: 100%;
 	}
-
 	.custom-dropdown {
 		position: relative;
 		border: 1px solid var(--pw-border);
@@ -294,12 +256,10 @@
 		align-items: center;
 		transition: .5s ease;
 	}
-
 	#addlink_group_custom,
 	#reassign_group_custom {
 		border-radius: 4px !important;
 	}
-
 	.selected-display {
 		display: flex;
 		justify-content: space-between;
@@ -311,11 +271,9 @@
 		font-size: 12px;
 		color: var(--pw-text);
 	}
-
 	.selected-display:hover {
 		background: transparent;
 	}
-
 	.dropdown-list {
 		position: absolute;
 		top: calc(100% + 3px);
@@ -335,7 +293,6 @@
 		z-index: 100;
 		box-sizing: border-box;
 	}
-
 	.dropdown-item {
 		padding: 4px 8px;
 		line-height: 20px;
@@ -344,16 +301,13 @@
 		margin-top: 10px;
 		border-radius: 2px;
 	}
-
 	.dropdown-item.selected {
 		background-color: var(--pw-primary);
 		color: #fff;
 	}
-
 	.create-item-input::placeholder {
 		text-align: center;
 	}
-
 	.dropdown-item.custom-input input {
 		width: 100%;
 		box-sizing: border-box;
@@ -366,7 +320,6 @@
 		color: var(--pw-text);
 		text-align: left;
 	}
-
 	.arrow-down-small {
 		width: 0;
 		height: 0;
@@ -377,50 +330,38 @@
 		vertical-align: middle;
 	}
 </style>
-
 		</div>
-
-	
-
-	
 </div><style>
 #cbi-passwall2-nodes {
 	--pw-cols: 40px minmax(10px,1fr) auto auto;
 	--pw-ping-cols: 100px 100px 100px 100px;
 }
-
 .pw-node-row {
 	grid-template-columns: var(--pw-cols);
 }
-
 .pw-ping-group {
 	display: grid;
 	grid-template-columns: var(--pw-ping-cols);
 	gap: 16px;
 }
-
 .pw-checkbox {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
-
 .pw-remark {
 	text-align: left;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 ._now_use_bg {
 	background: var(--pw-accent-bg) !important;
 	border-color: var(--pw-accent) !important;
 }
-
 .ping a:hover{
 	text-decoration : underline;
 }
-
 .node-wrapper {
 	align-items: center;
 	display: inline-flex !important;
@@ -429,15 +370,12 @@
 	flex-wrap: wrap;
 	width: 100%;
 }
-
 .cbi-tabmenu > li {
 	margin-right: 2px !important;
 }
-
 .cbi-tabmenu > li:last-child {
 	margin-right: 0 !important;
 }
-
 .node-wrapper .drag-handle {
 	cursor: grab !important;
 	display: inline-flex;
@@ -450,32 +388,26 @@
 	user-select: none;
 	align-self: stretch;
 }
-
 body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-wrapper .btn,
 body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-wrapper .cbi-button {
 	margin-top: 0 !important;
 	border-radius: 3px !important;
 }
-
 @media screen and (max-width: 1240px) {
 	body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-wrapper .drag-handle {
 		margin-top: 0 !important;
 	}
 }
-
 #select_all_btn {
 	display: none;
 }
-
 @media screen and (max-width: 1152px) {
 	#cbi-passwall2-nodes {
 		--pw-cols: 40px 1fr;
 	}
-
 	#cbi-passwall2-nodes-default-fieldset {
 		margin: 0;
 	}
-
 	.pw-node-row {
 		grid-template-columns: 40px 1fr;
 		grid-template-areas:
@@ -484,11 +416,9 @@ body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-
 			"actions actions";
 		row-gap: 6px;
 	}
-
 	.pw-checkbox { grid-area: check; }
 	.pw-remark { grid-area: remark; }
 	.pw-actions { grid-area: actions; }
-
 	.pw-ping-group {
 		grid-area: ping;
 		display: flex;
@@ -496,54 +426,44 @@ body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-
 		justify-content: flex-start;
 		font-size: 0.9em;
 	}
-
 	.pw-ping-group .pw-cell {
 		text-align: left;
 	}
-
 	.pw-ping-group .pw-cell[data-label]::before {
 		content: attr(data-label) " : ";
 		opacity: 0.6;
 		font-size: 0.85em;
 	}
-
 	.pw-actions {
 		padding-top: 6px;
 		border-top: 1px dashed var(--pw-border);
 	}
-
 	#select_all_btn {
 		display: inline-block !important;
 	}
 }
-
 @media screen and (max-width: 500px) {
 	.node-wrapper {
 		gap: 0;
 	}
-
 	.cbi-button {
 		margin-left: 0 !important;
 		margin-right: 1px !important;
 	}
 }
-
 .sortable-chosen {
 	background-color: var(--pw-row-bg-hover) !important;
 	opacity: 0.7;
 }
-
 .sortable-ghost {
 	background: var(--pw-accent-bg) !important;
 	height: 3px !important;
 }
-
 .dragging-row {
 	background-color: var(--pw-accent-bg) !important;
 	box-shadow: 0 4px 6px rgba(0,0,0,0.15);
 }
 </style>
-
 <fieldset class="cbi-section" id="node_list"><ul class="cbi-tabmenu"><li group_name="default" id="tab.passwall2.nodes.default" class="cbi-tab"><a onclick="this.blur(); return cbi_t_switch('passwall2.nodes', this.getAttribute('data-group'))" data-group="default" href="#">default | <font style="color: red">2</font></a></li></ul><fieldset class="cbi-section-node cbi-section-node-tabbed" id="cbi-passwall2-nodes"><div class="cbi-tabcontainer" id="container.passwall2.nodes.default" style="display: block;">
 	<fieldset class="cbi-section" id="cbi-passwall2-nodes-default-fieldset">
 		<div class="pw-node-grid" id="cbi-passwall2-nodes-default-table">
@@ -559,7 +479,6 @@ body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-
 				</div>
 				<div class="pw-cell pw-actions"></div>
 			</div>
-			
 	<div class="pw-node-row cbi-section-table-row" id="cbi-passwall2-examplenode">
 		<input class="hidden" id="cbid.passwall2.examplenode.remarks" value="Example">
 		<input class="hidden" id="cbid.passwall2.examplenode.address" value="passwall2.github">
@@ -583,7 +502,6 @@ body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-
 			</div>
 		</div>
 	</div>
-
 	<div class="pw-node-row cbi-section-table-row _now_use_bg" id="cbi-passwall2-rulenode" title="Using...">
 		<input class="hidden" id="cbid.passwall2.rulenode.remarks" value="rulenode">
 		<input class="hidden" id="cbid.passwall2.rulenode.address" value="">
@@ -607,7 +525,6 @@ body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-
 			</div>
 		</div>
 	</div>
-
 		</div>
 		<div class="cbi-section-create cbi-tblsection-create">
 			<input class="cbi-button cbi-button-add" type="button" value="Add" onclick="to_add_node()">
@@ -615,13 +532,9 @@ body[data-page="admin-services-passwall2-node_list"] #cbi-passwall2-nodes .node-
 		</div>
 	</fieldset>
 </div></fieldset></fieldset>
-
 </div>
-
 <div class="cbi-page-actions"><input class="btn cbi-button cbi-button-apply" type="button" value="Save &amp; Apply" onclick="cbi_submit(this, 'cbi.apply')"> <input class="btn cbi-button cbi-button-save" type="submit" value="Save"> <input class="btn cbi-button cbi-button-reset" type="button" value="Reset" onclick="return false;"> </div>
-
 </form>
-
 </div>
 		</div>
 		<footer>

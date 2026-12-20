@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-network-routes">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,23 +69,14 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
-
-
-
 <div id="view"><div id="cbi-network" class="cbi-map" data-idref="815a4f0e"><h2 name="content">Routing</h2><div class="cbi-map-descr">Routing defines over which interface and gateway a certain host or network can be reached.<br>Routes go in routing tables and define the specific path to reach destinations.<br>Rules determine which routing table to use, based on conditions like source address or interface.</div><ul class="cbi-tabmenu"><li class="cbi-tab" data-tab="route"><a href="#">Static IPv4 Routes</a></li><li class="cbi-tab-disabled" data-tab="route6"><a href="#">Static IPv6 Routes</a></li><li class="cbi-tab-disabled" data-tab="rule"><a href="#">IPv4 Rules</a></li><li class="cbi-tab-disabled" data-tab="rule6"><a href="#">IPv6 Rules</a></li></ul><div class="cbi-map-tabbed" data-initialized="true"><div id="cbi-network-route" class="cbi-section cbi-tblsection" data-tab="route" data-tab-title="Static IPv4 Routes" data-idref="7e0adee8" data-tab-active="true"><h3>Static IPv4 Routes</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Target</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Gateway</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Metric</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Table</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Disable</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr class="tr cbi-section-table-row placeholder"><td class="td"><em>This section contains no values yet</em></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div><div id="cbi-network-route6" class="cbi-section cbi-tblsection" data-tab="route6" data-tab-title="Static IPv6 Routes" data-idref="750a5aca"><h3>Static IPv6 Routes</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Target</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Gateway</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Metric</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Table</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Disable</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr class="tr cbi-section-table-row placeholder"><td class="td"><em>This section contains no values yet</em></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div><div id="cbi-network-rule" class="cbi-section cbi-tblsection" data-tab="rule" data-tab-title="IPv4 Rules" data-idref="78631e44"><h3>IPv4 Rules</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Priority</th><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Incoming interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Source</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">IP Protocol</th><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Outgoing interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Destination</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Table</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Disable</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr class="tr cbi-section-table-row placeholder"><td class="td"><em>This section contains no values yet</em></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div><div id="cbi-network-rule6" class="cbi-section cbi-tblsection" data-tab="rule6" data-tab-title="IPv6 Rules" data-idref="6e506f1b"><h3>IPv6 Rules</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Priority</th><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Incoming interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Source</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">IP Protocol</th><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Outgoing interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Destination</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Table</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Disable</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr class="tr cbi-section-table-row placeholder"><td class="td"><em>This section contains no values yet</em></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div></div></div><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0" data-idref="d8183a9c"><ul tabindex="-1"><li data-value="0" selected="" display="0">Save &amp; Apply</li><li data-value="1">Apply unchecked</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" value="0"></div></div> <button class="cbi-button cbi-button-save">Save</button> <button class="cbi-button cbi-button-reset">Reset</button></div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -103,9 +90,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-status-realtime-load">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi" style="display: flex;">
 				<span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,36 +69,24 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-load fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-status-realtime-load.html">Load</a></li><li class="tabmenu-item-bandwidth fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-realtime-bandwidth.html">Bandwidth</a></li><li class="tabmenu-item-wireless fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-realtime-wireless.html">Wireless</a></li><li class="tabmenu-item-connections fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-realtime-connections.html">Connections</a></li></ul></div>
-
-
-
 <div id="view"><div class="cbi-map" id="map"><h2>System load</h2><div class="cbi-map-descr">Load Average is a metric that is used by Linux to keep track of system resources.</div><div class="cbi-section"><div style="width:100%;height:300px;border:1px solid #000;background:#fff"><svg width="100%" height="100%" version="1.1" xmlns="http://www.w3.org/2000/svg">
 	<polyline id="load01" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,120 750,135 755,135 760,135 765,135 770,135 775,30 780,30 785,30 790,30 795,30 800,30 805,45 810,45 815,45 820,45 825,45 830,60 835,60 840,298 845,298 850,298 855,298 860,298 865,298 870,298 875,298 880,298 885,298 890,298 895,224 900,224 905,224 910,224 915,224 920,224 925,224 930,224 935,224 940,224 945,239 950,239 955,239 960,239 965,239 970,239 975,239 980,239 985,60 990,60 995,60 1000,60 1005,60 1010,75 1015,75 1020,75 1025,75 1030,75 1035,105 1040,105 1040,298" style="fill:#ff0000;fill-opacity:0.4;stroke:#ff0000;stroke-width:1"></polyline>
 	<polyline id="load05" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,239 750,239 755,239 760,239 765,239 770,239 775,224 780,224 785,224 790,224 795,224 800,224 805,224 810,224 815,224 820,224 825,224 830,224 835,224 840,298 845,298 850,298 855,298 860,298 865,298 870,298 875,298 880,298 885,298 890,298 895,284 900,284 905,284 910,284 915,284 920,284 925,284 930,284 935,284 940,284 945,284 950,284 955,284 960,284 965,284 970,284 975,284 980,284 985,254 990,254 995,254 1000,254 1005,254 1010,254 1015,254 1020,254 1025,254 1030,254 1035,254 1040,254 1040,298" style="fill:#ff6600;fill-opacity:0.4;stroke:#ff6600;stroke-width:1"></polyline>
 	<polyline id="load15" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,284 750,284 755,284 760,284 765,284 770,284 775,284 780,284 785,284 790,284 795,284 800,284 805,284 810,284 815,284 820,284 825,284 830,284 835,284 840,298 845,298 850,298 855,298 860,298 865,298 870,298 875,298 880,298 885,298 890,298 895,298 900,298 905,298 910,298 915,298 920,298 925,298 930,298 935,298 940,298 945,298 950,298 955,298 960,298 965,298 970,298 975,298 980,298 985,284 990,284 995,284 1000,284 1005,284 1010,284 1015,284 1020,284 1025,284 1030,284 1035,284 1040,284 1040,298" style="fill:#ffaa00;fill-opacity:0.4;stroke:#ffaa00;stroke-width:1"></polyline>
-
 	<line x1="0" y1="25%" x2="100%" y2="25%" style="stroke:black;stroke-width:0.1"></line>
 	<text id="label_75" x="20" y="24%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.15</text>
-
 	<line x1="0" y1="50%" x2="100%" y2="50%" style="stroke:black;stroke-width:0.1"></line>
 	<text id="label_50" x="20" y="49%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.10</text>
-
 	<line x1="0" y1="75%" x2="100%" y2="75%" style="stroke:black;stroke-width:0.1"></line>
 	<text id="label_25" x="20" y="74%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.05</text>
 <line x1="140" y1="0" x2="140" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="145" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">3m</text><line x1="440" y1="0" x2="440" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="445" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">2m</text><line x1="740" y1="0" x2="740" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="745" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">1m</text></svg></div><div class="right"><small id="scale">(3 minute window, 3 second interval)</small></div><br><table class="table" style="width:100%;table-layout:fixed"><tbody><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #f00">1 Minute Load:</strong></td><td class="td" id="lb_load01_cur">0.13</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load01_avg">0.09</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load01_peak">0.18</td></tr><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #f60">5 Minute Load:</strong></td><td class="td" id="lb_load05_cur">0.03</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load05_avg">0.02</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load05_peak">0.05</td></tr><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #fa0">15 Minute Load:</strong></td><td class="td" id="lb_load15_cur">0.01</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load15_avg">0.01</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load15_peak">0.01</td></tr></tbody></table></div></div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -116,9 +100,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

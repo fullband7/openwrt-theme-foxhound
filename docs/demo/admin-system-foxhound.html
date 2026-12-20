@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-system-foxhound">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,31 +69,23 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
-
-
-
 <ul class="cbi-tabmenu">
     <li id="tab_logo" class="cbi-tab"><a href="#" data-fh-tab="logo">Customization</a></li>
     <li id="tab_update" class="cbi-tab-disabled"><a href="#" data-fh-tab="update">Theme Update</a></li>
 </ul>
-
 <div id="container_logo" class="cbi-tabcontainer" style="display: block;">
     <ul class="cbi-tabmenu">
         <li id="subtab_theme" class="cbi-tab"><a href="#" data-fh-subtab="theme">Look &amp; Feel</a></li>
         <li id="subtab_widget" class="cbi-tab-disabled"><a href="#" data-fh-subtab="widget">Widgets</a></li>
     </ul>
     <div id="subcontainer_theme" style="display: block;">
-
 <style>
 .cbi-map,.cbi-section{display:flow-root !important;clear:both !important;width:100% !important;}
 .cbi-map:not(.fh-tb) .cbi-section-node{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:20px !important;background:transparent !important;border:none !important;padding:10px 0 30px 0 !important;width:100% !important;clear:both !important;}
@@ -161,10 +149,8 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
     <div class="cbi-map-descr">
 	<span style="color:var(--upload-note-color);">Note :</span> Logos support PNG, JPG/JPEG, GIF and WEBP. Backgrounds support only JPG/JPEG.
 	</div>
-
     <div class="cbi-section">
         <div class="cbi-section-node">
-
             <div class="cbi-value">
             <div class="cbi-value-header">Header Bio</div>
             <div class="cbi-value-field">
@@ -174,7 +160,6 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
                 </div>
             </div>
             </div>
-
             <div class="cbi-value">
             <div class="cbi-value-header">Color Mode</div>
             <div class="cbi-value-field">
@@ -184,7 +169,6 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
                 </div>
             </div>
             </div>
-
             <div class="cbi-value">
                 <div class="cbi-value-header">Header Logo</div>
                 <div class="cbi-value-field">
@@ -194,7 +178,6 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
                     </div>
                 </div>
             </div>
-
             <div class="cbi-value">
                 <div class="cbi-value-header">Login Page Logo</div>
                 <div class="cbi-value-field">
@@ -204,7 +187,6 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
                     </div>
                 </div>
             </div>
-
             <div class="cbi-value">
                 <div class="cbi-value-header">Dashboard Wallpaper</div>
                 <div class="cbi-value-field">
@@ -214,7 +196,6 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
                     </div>
                 </div>
             </div>
-
             <div class="cbi-value">
                 <div class="cbi-value-header">Login Wallpaper</div>
                 <div class="cbi-value-field">
@@ -224,10 +205,8 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
-
 </div>
 <div class="cbi-map fh-tb" id="fh-tb" data-items="admin/status/logs admin/system/package-manager admin/services/passwall2" data-max="16">
     <div class="cbi-section">
@@ -254,10 +233,8 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
         </div>
     </div>
 </div>
-
     </div>
     <div id="subcontainer_widget" style="display:none;">
-
 <style>
 .fh-widgets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:20px}
 .fh-widgets-grid .widget{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--fh-r-lg);box-shadow:var(--fh-shadow-1);overflow:visible;transition:opacity var(--fh-dur) var(--fh-ease),box-shadow var(--fh-dur) var(--fh-ease)}
@@ -283,7 +260,6 @@ html.fh-drag-cursor,html.fh-drag-cursor *{cursor:grabbing!important}
 </style>
 <div class="cbi-map">
     <div class="cbi-map-descr">Choose which dashboard widgets are shown, and drag the handle to reorder them.</div>
-
     <div class="fh-widgets-grid" id="fh-widget-settings-grid">
         <div class="widget fh-widget-card" data-widget="cpu">
             <div class="widget-header">
@@ -370,18 +346,13 @@ html.fh-drag-cursor,html.fh-drag-cursor *{cursor:grabbing!important}
             </div>
         </div>
     </div>
-
     <div class="fh-widgets-savebar">
         <button type="button" id="fh-widgets-save-btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Save &amp; Apply</button>
     </div>
 </div>
-
-
     </div>
 </div>
-
 <div id="container_update" class="cbi-tabcontainer" style="display:none;">
-
 <style>
 .fh-patch-body code {background:none; color:var(--color-white)}
 .cbi-section svg > text {fill:var(--update-svg-text-color) !important; text-shadow:none !important;}
@@ -469,7 +440,6 @@ html.fh-drag-cursor,html.fh-drag-cursor *{cursor:grabbing!important}
       <div class="fh-divider"></div>
       <div id="fh-status-area"></div>
       <div id="fh-install-area" style="margin-top:20px"></div>
-
       <div id="fh-ssh-box" style="display:none; position: relative; margin-top: 12px; border-radius: 6px; overflow: hidden;" data-copy-container="">
         <div class="fhup-head">
           <span style="font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px;display: flex; color:var(--fhup-color); align-items: center; gap: 6px;">
@@ -481,18 +451,10 @@ html.fh-drag-cursor,html.fh-drag-cursor *{cursor:grabbing!important}
         </div>
         <pre class="fh-patch-body" style="margin: 0; padding: 16px;color: var(--update-md-pre-code-color); font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; border-radius: 0; border: none;"><code data-copy-target="">wget -qO /tmp/foxhound-installer.sh https://raw.githubusercontent.com/fullband7/openwrt-theme-foxhound/main/installer.sh &amp;&amp; sh /tmp/foxhound-installer.sh; rm -f /tmp/foxhound-installer.sh</code></pre>
       </div>
-
     </div>
   </div>
 </div>
-
-
 </div>
-
-
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -506,11 +468,6 @@ html.fh-drag-cursor,html.fh-drag-cursor *{cursor:grabbing!important}
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
 (function(){
     "use strict";

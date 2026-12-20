@@ -13,7 +13,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-status-dashboard">
 		<header>
 			<div class="left-head">
@@ -23,7 +22,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -37,7 +35,6 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				<div type="button" class="fh-dash-indicator" id="fhDashToggle" aria-pressed="false">
 					<div class="fh-dash-dot" id="fhDashDot" aria-hidden="true"></div>
@@ -77,14 +74,12 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
 <style>
 @property --glow{syntax:'<number>';inherits:false;initial-value:0}body:before{background-image:radial-gradient(circle at 90% 70%,rgba(var(--glow-gradient),var(--glow)),transparent 70%);animation:softGlow 4s ease-out forwards!important}@keyframes softGlow{to{--glow:.2}}
@@ -239,7 +234,6 @@
         <div class="stat-value" id="model-value">Banana Pi BPI-R3</div>
     </div>
 </div>
-
 <div class="stat-card">
     <div class="stat-icon uptime">
 	<svg height="64" width="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511.996 511.996" xml:space="preserve"><circle style="fill:#f2ca7f" cx="255.998" cy="255.998" r="255.998"></circle><circle style="fill:#fff" cx="255.998" cy="255.998" r="197.977"></circle><path style="fill:#e0b76e" d="M256.001 464.134c-114.766 0-208.134-93.368-208.134-208.134S141.235 47.866 256.001 47.866 464.134 141.234 464.134 256s-93.368 208.134-208.133 208.134m0-395.943c-103.559 0-187.81 84.25-187.81 187.81s84.25 187.81 187.81 187.81 187.808-84.25 187.808-187.81-84.251-187.81-187.808-187.81"></path><path style="fill:#898686" d="M303.55 266.163h-57.712V147.614h20.325v98.224h37.387z"></path><path style="fill:#79b1d6" d="M256.001 111.728c-5.612 0-10.162-4.55-10.162-10.162V91.322c0-5.612 4.55-10.162 10.162-10.162 5.614 0 10.162 4.55 10.162 10.162v10.244c0 5.612-4.55 10.162-10.162 10.162m0 319.112c-5.612 0-10.162-4.55-10.162-10.162v-10.244c0-5.612 4.55-10.162 10.162-10.162 5.614 0 10.162 4.55 10.162 10.162v10.244c0 5.612-4.55 10.162-10.162 10.162m166.312-164.677h-11.879c-5.614 0-10.162-4.55-10.162-10.162s4.549-10.162 10.162-10.162h11.879c5.614 0 10.162 4.55 10.162 10.162.001 5.612-4.548 10.162-10.162 10.162m-320.747 0H89.687c-5.612 0-10.162-4.55-10.162-10.162s4.55-10.162 10.162-10.162h11.879c5.612 0 10.162 4.55 10.162 10.162s-4.55 10.162-10.162 10.162"></path><circle style="fill:#79b1d6" cx="339.262" cy="111.773" r="10.162"></circle><circle style="fill:#79b1d6" cx="400.209" cy="172.734" r="10.162"></circle><circle style="fill:#79b1d6" cx="400.209" cy="339.262" r="10.162"></circle><circle style="fill:#79b1d6" cx="339.262" cy="400.223" r="10.162"></circle><circle style="fill:#79b1d6" cx="172.734" cy="400.223" r="10.162"></circle><circle style="fill:#79b1d6" cx="111.787" cy="339.262" r="10.162"></circle><circle style="fill:#79b1d6" cx="111.787" cy="172.734" r="10.162"></circle><circle style="fill:#79b1d6" cx="172.734" cy="111.773" r="10.162"></circle></svg>
@@ -249,7 +243,6 @@
         <div class="stat-value" id="uptime-value">17h 19m 11s</div>
     </div>
 </div>
-
   <div class="stat-card">
         <div class="stat-icon internet">
             <span>
@@ -261,7 +254,6 @@
             <div class="stat-value" id="internet-value" data-state="online">Online</div>
         </div>
     </div>
-
     </div>
     <div class="widgets-grid">
         <div class="widget" style="order:0">
@@ -306,10 +298,8 @@
     </div>
     <div class="widget-body" id="network-widget"><div class="fh-network-content"><div class="fh-empty" style="display: none;">No Ethernet ports found</div><div class="fh-tiles"><div class="fh-port is-up"><div class="fh-port-kind">LAN</div><div class="fh-port-name">eth0</div><div class="fh-port-state">● Online</div><div class="fh-port-speed">2.5 Gbps</div></div><div class="fh-port is-up"><div class="fh-port-kind">LAN</div><div class="fh-port-name">lan2</div><div class="fh-port-state">● Online</div><div class="fh-port-speed">1.0 Gbps</div></div><div class="fh-port"><div class="fh-port-kind">LAN</div><div class="fh-port-name">lan3</div><div class="fh-port-state">○ No Link</div><div class="fh-port-speed" style="display: none;"></div></div><div class="fh-port"><div class="fh-port-kind">LAN</div><div class="fh-port-name">lan4</div><div class="fh-port-state">○ No Link</div><div class="fh-port-speed" style="display: none;"></div></div><div class="fh-port is-up"><div class="fh-port-kind">WAN</div><div class="fh-port-name">wan</div><div class="fh-port-state">● Online</div><div class="fh-port-speed">1.0 Gbps</div></div></div><div class="fh-clients fh-clients-lan"><div class="fh-clients-head"><span class="fh-chip fh-chip-lan">LAN</span><span class="fh-clients-count">2 clients</span></div><div class="fh-clients-scroll"><table class="table fh-clients-table"><thead><tr class="tr"><th class="th">Hostname</th><th class="th">IP Address</th><th class="th">MAC</th></tr></thead><tbody><tr class="tr"><td class="td fh-c-host">Client-03</td><td class="td fh-c-ip">192.168.88.31</td><td class="td fh-c-mac">8C:3B:AD:41:9E:2F</td></tr><tr class="tr"><td class="td fh-c-host">Client-04</td><td class="td fh-c-ip">192.168.88.45</td><td class="td fh-c-mac">42:7C:1D:90:3B:66</td></tr></tbody></table></div></div><div class="fh-empty" style="display: none;">Failed to load LAN clients</div></div></div>
 </div>
-
     </div>
 </div>
-
 		</div>
 		</div>
 		<script>
@@ -575,5 +565,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		</head>
-
 	<body class="lang_en " data-page="admin-services-passwall2-proxy_server">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,7 +34,6 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
@@ -72,26 +69,20 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-settings fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-settings.html">Basic Settings</a></li><li class="tabmenu-item-node_list fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-list.html">Node List</a></li><li class="tabmenu-item-node_subscribe fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-subscribe.html">Node Subscribe</a></li><li class="tabmenu-item-proxy_server fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-services-passwall2-server.html">Proxy Server</a></li><li class="tabmenu-item-other fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-other.html">Other Settings</a></li><li class="tabmenu-item-rule fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-rule.html">Rule Manage</a></li><li class="tabmenu-item-acl fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-acl.html">Access control</a></li><li class="tabmenu-item-log fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-log.html">Watch Logs</a></li></ul></div>
 <form method="post" name="cbi" action="#" enctype="multipart/form-data" onreset="return cbi_validate_reset(this)" onsubmit="return cbi_validate_form(this, 'Some fields are invalid, cannot save values!')" data-strings="{&quot;path&quot;:{&quot;resource&quot;:&quot;\/luci-static\/resources&quot;,&quot;browser&quot;:&quot;\/cgi-bin\/luci\/admin\/filebrowser&quot;},&quot;label&quot;:{&quot;choose&quot;:&quot;-- Please choose --&quot;,&quot;custom&quot;:&quot;-- custom --&quot;}}">
 	<div>
 		<input type="hidden" name="cbi.submit" value="1">
 		<input type="submit" value="Save" class="hidden">
 	</div>
-
 <div class="cbi-map" id="cbi-passwall2">
-	
-	
 	<div id="modal-mask"></div>
-
 <div id="pw-confirm-modal" class="pw-modal">
 	<div class="pw-modal-container">
 		<p class="pw-modal-message" id="pw-confirm-message"></p>
@@ -101,7 +92,6 @@
 		</div>
 	</div>
 </div>
-
 <div id="pw-alert-modal" class="pw-modal">
 	<div class="pw-modal-container">
 		<p class="pw-modal-message" id="pw-alert-message"></p>
@@ -110,60 +100,49 @@
 		</div>
 	</div>
 </div>
-
 <style>
 #cbi-passwall2-proxy {
 	--pw-cols: 40px minmax(140px,1fr) 220px 200px;
 	--pw-proxy-meta-cols: 100px 100px;
 }
-
 .pw-proxy-row {
 	grid-template-columns: var(--pw-cols);
 }
-
 .pw-proxy-meta {
 	display: grid;
 	grid-template-columns: var(--pw-proxy-meta-cols);
 	gap: 16px;
 }
-
 .pw-checkbox {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
-
 .pw-proxy-node {
 	text-align: left;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .pw-proxy-node .pw-proxy-current {
 	display: block;
 	font-size: 0.82em;
 	opacity: 0.7;
 }
-
 .pw-proxy-status {
 	font-weight: bold;
 }
-
 .pw-proxy-status .ok { color: #2dbf6b; }
 .pw-proxy-status .bad { color: #e0445b; }
-
 .pw-proxy-actions {
 	display: flex;
 	gap: 4px;
 	justify-content: flex-end;
 }
-
 @media screen and (max-width: 1152px) {
 	#cbi-passwall2-proxy {
 		--pw-cols: 40px 1fr;
 	}
-
 	.pw-proxy-row {
 		grid-template-columns: 40px 1fr;
 		grid-template-areas:
@@ -172,11 +151,9 @@
 			"actions actions";
 		row-gap: 6px;
 	}
-
 	.pw-checkbox { grid-area: check; }
 	.pw-proxy-node { grid-area: node; }
 	.pw-proxy-actions { grid-area: actions; }
-
 	.pw-proxy-meta {
 		display: flex;
 		grid-area: meta;
@@ -184,24 +161,20 @@
 		justify-content: flex-start;
 		font-size: 0.9em;
 	}
-
 	.pw-proxy-meta .pw-cell {
 		text-align: left;
 	}
-
 	.pw-proxy-meta .pw-cell[data-label]::before {
 		content: attr(data-label) " : ";
 		opacity: 0.6;
 		font-size: 0.85em;
 	}
-
 	.pw-proxy-actions {
 		padding-top: 6px;
 		border-top: 1px dashed var(--pw-border);
 	}
 }
 </style>
-
 <fieldset class="cbi-section" id="cbi-passwall2-proxy">
 	<div class="pw-proxy-grid" id="pw-proxy-grid">
 		<div class="pw-proxy-row pw-row-header">
@@ -218,13 +191,9 @@
 		<input class="cbi-button cbi-button-add" type="button" value="Add" onclick="pwProxyAdd()">
 	</div>
 </fieldset>
-
 </div>
-
 <div class="cbi-page-actions"><input class="btn cbi-button cbi-button-apply" type="button" value="Save &amp; Apply" onclick="cbi_submit(this, 'cbi.apply')"> <input class="btn cbi-button cbi-button-save" type="submit" value="Save"> <input class="btn cbi-button cbi-button-reset" type="button" value="Reset" onclick="return false;"> </div>
-
 </form>
-
 </div>
 		</div>
 		<footer>

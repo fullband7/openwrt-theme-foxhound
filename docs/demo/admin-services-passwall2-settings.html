@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		</head>
-
 	<body class="lang_en " data-page="admin-services-passwall2-settings">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,7 +34,6 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
@@ -72,24 +69,19 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-settings fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-services-passwall2-settings.html">Basic Settings</a></li><li class="tabmenu-item-node_list fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-list.html">Node List</a></li><li class="tabmenu-item-node_subscribe fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-subscribe.html">Node Subscribe</a></li><li class="tabmenu-item-proxy_server fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-server.html">Proxy Server</a></li><li class="tabmenu-item-other fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-other.html">Other Settings</a></li><li class="tabmenu-item-rule fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-rule.html">Rule Manage</a></li><li class="tabmenu-item-acl fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-acl.html">Access control</a></li><li class="tabmenu-item-log fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-log.html">Watch Logs</a></li></ul></div>
 <form method="post" name="cbi" action="#" enctype="multipart/form-data" onreset="return cbi_validate_reset(this)" onsubmit="return cbi_validate_form(this, 'Some fields are invalid, cannot save values!')" data-strings="{&quot;path&quot;:{&quot;resource&quot;:&quot;\/luci-static\/resources&quot;,&quot;browser&quot;:&quot;\/cgi-bin\/luci\/admin\/filebrowser&quot;},&quot;label&quot;:{&quot;choose&quot;:&quot;-- Please choose --&quot;,&quot;custom&quot;:&quot;-- custom --&quot;}}">
 	<div>
 		<input type="hidden" name="cbi.submit" value="1">
 		<input type="submit" value="Save" class="hidden">
 	</div>
-
 <div class="cbi-map" id="cbi-passwall2">
-	
-	
 	<style>
 :root {color-scheme: light dark}
 .pure-g{letter-spacing:-.31em;text-rendering:optimizespeed;font-family:FreeSans,Arimo,"Droid Sans",Helvetica,Arial,sans-serif;display:flex;flex-flow:row wrap;align-items:center;align-content:flex-start}
@@ -182,252 +174,153 @@
 	</div>
 	</fieldset>
 <div class="cbi-section" id="cbi-passwall2-global">
-	
-	
-	
-	
-
 		<ul class="cbi-tabmenu"><li class="cbi-tab" data-tab="Main"><a href="#">Main</a></li><li class="cbi-tab-disabled" data-tab="Shunt"><a href="#">Shunt Rule</a></li><li class="cbi-tab-disabled" data-tab="DNS"><a href="#">DNS</a></li><li class="cbi-tab-disabled" data-tab="log"><a href="#">Log</a></li><li class="cbi-tab-disabled" data-tab="faq"><a href="#">FAQ</a></li><li class="cbi-tab-disabled" data-tab="maintain"><a href="#">Maintain</a></li></ul><div class="cbi-section-node cbi-section-node-tabbed" id="cbi-passwall2-cfg013fd6" data-tab-group="0" data-initialized="true">
-			
-
-	
 	<div class="cbi-tabcontainer" id="container.passwall2.cfg013fd6.Main" data-tab="Main" data-tab-title="Main" data-tab-active="true">
-		
-
 		<div class="cbi-value" id="cbi-passwall2-cfg013fd6-enabled" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.enabled">Main Switch</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.enabled" class="cbi-checkbox" data-idref="bf6b5d83"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.enabled" value="1"><input id="cbff8d34e5" name="cbid.passwall2.cfg013fd6.enabled" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.passwall2.cfg013fd6.enabled"><label for="cbff8d34e5"></label></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-node" data-index="2" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.node"><a style="color: #fb9a05;text-decoration: none;cursor: default">Node</a></label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.node.main" style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%;">
 	<select class="cbi-input-select" id="cbid.passwall2.cfg013fd6.node" name="cbid.passwall2.cfg013fd6.node" data-update="change" style="max-width:100%;">
-
 			<option value="">Close</option>
-
 		<optgroup label="default">
-
 			<option value="examplenode">Xray Socks：[Example]</option>
-
 			<option value="rulenode" selected="selected">Xray _shunt：[rulenode] </option>
-
 		</optgroup>
-
 	</select>
 <div class="node-actions" style="display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: 4px;"><a href="#">Edit</a><a href="#">Log</a></div></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-localhost_proxy" data-index="3" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.localhost_proxy">Allow Lan Access</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.localhost_proxy" class="cbi-checkbox" data-idref="51eb8416"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.localhost_proxy" value="1"><input id="cbcb50ab20" name="cbid.passwall2.cfg013fd6.localhost_proxy" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.passwall2.cfg013fd6.localhost_proxy"><label for="cbcb50ab20"></label></div>
-		
 			<div class="cbi-value-description">
 				Allow access to localhost services
 			</div></div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-client_proxy" data-index="4" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.client_proxy">Client Proxy</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.client_proxy" class="cbi-checkbox" data-idref="53222109"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.client_proxy" value="1"><input id="cb91b767bc" name="cbid.passwall2.cfg013fd6.client_proxy" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.passwall2.cfg013fd6.client_proxy"><label for="cb91b767bc"></label></div>
-		
 			<div class="cbi-value-description">
 				When selected, devices in LAN can transparent proxy. Otherwise, it will not be proxy. But you can still use access control to allow the designated device to proxy.
 			</div></div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-node_socks_port" data-index="5" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.node_socks_port">Node Socks Listen Port</label>
 		<div class="cbi-value-field">
-
 	<div id="cbid.passwall2.cfg013fd6.node_socks_port" data-idref="a0ec2492"><input id="widget.cbid.passwall2.cfg013fd6.node_socks_port" name="cbid.passwall2.cfg013fd6.node_socks_port" type="text" class="cbi-input-text" value="1070"></div>
-
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-node_socks_bind_local" data-index="6" data-depends="[{&quot;cbid.passwall2.cfg013fd6.node&quot;:&quot;&quot;,&quot;!reverse&quot;:true}]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.node_socks_bind_local">Node Socks Bind Local</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.node_socks_bind_local" class="cbi-checkbox" data-idref="72910156"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.node_socks_bind_local" value="1"><input id="cbcb16ba86" name="cbid.passwall2.cfg013fd6.node_socks_bind_local" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.passwall2.cfg013fd6.node_socks_bind_local"><label for="cbcb16ba86"></label></div>
-		
 			<div class="cbi-value-description">
 				When selected, it can only be accessed localhost.
 			</div></div></div>
-
 <div class="cbi-value cbi-value-last" id="cbi-passwall2-cfg013fd6-socks_enabled" data-index="7" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.socks_enabled">Socks Main Switch</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.socks_enabled" class="cbi-checkbox" data-idref="438b67c9"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.socks_enabled" value="1"><input id="cbeab836f5" name="cbid.passwall2.cfg013fd6.socks_enabled" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg013fd6.socks_enabled"><label for="cbeab836f5"></label></div>
 		</div></div>
-
 	</div>
-
 	<div class="cbi-tabcontainer" id="container.passwall2.cfg013fd6.Shunt" data-tab="Shunt" data-tab-title="Shunt Rule" data-tab-active="false">
-		
-
 		<div class="cbi-value" id="cbi-passwall2-cfg013fd6-rulenode-preproxy_enabled" data-index="1" data-depends="[{&quot;cbid.passwall2.cfg013fd6.node&quot;:&quot;rulenode&quot;}]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.rulenode-preproxy_enabled">Preproxy</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.rulenode-preproxy_enabled" class="cbi-checkbox" data-idref="39efb5a"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.rulenode-preproxy_enabled" value="1"><input id="cbdc6b95ca" name="cbid.passwall2.cfg013fd6.rulenode-preproxy_enabled" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg013fd6.rulenode-preproxy_enabled"><label for="cbdc6b95ca"></label></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-rulenode-fakedns" data-index="3" data-depends="[{&quot;cbid.passwall2.cfg013fd6.node&quot;:&quot;rulenode&quot;}]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.rulenode-fakedns">FakeDNS</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.rulenode-fakedns" class="cbi-checkbox" data-idref="8bdcc4a7"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.rulenode-fakedns" value="1"><input id="cb42c125a9" name="cbid.passwall2.cfg013fd6.rulenode-fakedns" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg013fd6.rulenode-fakedns"><label for="cb42c125a9"></label></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-rulenode-DirectFront_node" data-index="4" data-depends="[{&quot;cbid.passwall2.cfg013fd6.node&quot;:&quot;rulenode&quot;}]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.rulenode-DirectFront_node">* <a href="#" target="_blank">DirectFront</a></label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.rulenode-DirectFront_node.main" style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%;">
 	<select class="cbi-input-select" id="cbid.passwall2.cfg013fd6.rulenode-DirectFront_node" name="cbid.passwall2.cfg013fd6.rulenode-DirectFront_node" data-update="change" style="max-width:100%;">
-
 			<option value="" selected="selected">Close (Not use)</option>
-
 			<option value="_default">Use default node</option>
-
 			<option value="_direct">Direct Connection</option>
-
 			<option value="_blackhole">Blackhole (Block)</option>
-
 		<optgroup label="default">
-
 			<option value="examplenode">Xray Socks：[Example]</option>
-
 		</optgroup>
-
 	</select>
 </div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-rulenode-default_node" data-index="7" data-depends="[{&quot;cbid.passwall2.cfg013fd6.node&quot;:&quot;rulenode&quot;}]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.rulenode-default_node">* <a style="color:#cc0033">Default</a></label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.rulenode-default_node.main" style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%;">
 	<select class="cbi-input-select" id="cbid.passwall2.cfg013fd6.rulenode-default_node" name="cbid.passwall2.cfg013fd6.rulenode-default_node" data-update="change" style="max-width:100%;">
-
 			<option value="_direct">Direct Connection</option>
-
 			<option value="_blackhole">Blackhole (Block)</option>
-
 		<optgroup label="default">
-
 			<option value="examplenode" selected="selected">Xray Socks：[Example]</option>
-
 		</optgroup>
-
 	</select>
 <div class="node-actions" style="display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: 4px;"><a href="#">Edit</a></div></div>
 		</div></div>
-
 	</div>
-
 	<div class="cbi-tabcontainer" id="container.passwall2.cfg013fd6.DNS" data-tab="DNS" data-tab-title="DNS" data-tab-active="false">
-		
-
 		<div class="cbi-value" id="cbi-passwall2-cfg013fd6-direct_dns_query_strategy" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.direct_dns_query_strategy">Direct Query Strategy</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.direct_dns_query_strategy" data-idref="fa04386f"><select id="widget.cbid.passwall2.cfg013fd6.direct_dns_query_strategy" name="cbid.passwall2.cfg013fd6.direct_dns_query_strategy" size="1" class="cbi-input-select"><option value="UseIP" selected="">UseIP</option><option value="UseIPv4">UseIPv4</option><option value="UseIPv6">UseIPv6</option></select></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-write_ipset_direct" data-index="2" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.write_ipset_direct">Direct DNS result write to IPSet</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.write_ipset_direct" class="cbi-checkbox" data-idref="41e6d7b7"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.write_ipset_direct" value="1"><input id="cb93c46195" name="cbid.passwall2.cfg013fd6.write_ipset_direct" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.passwall2.cfg013fd6.write_ipset_direct"><label for="cb93c46195"></label></div>
-		
 			<div class="cbi-value-description">
 				Perform the matching direct domain name rules into IP to IPSet/NFTSet, and then connect directly (not entering the core). Maybe conflict with some special circumstances.
 			</div></div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-remote_dns_protocol" data-index="3" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.remote_dns_protocol">Remote DNS Protocol</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.remote_dns_protocol" data-idref="6acdc8b5"><select id="widget.cbid.passwall2.cfg013fd6.remote_dns_protocol" name="cbid.passwall2.cfg013fd6.remote_dns_protocol" size="1" class="cbi-input-select"><option value="tcp" selected="">TCP</option><option value="doh">DoH</option><option value="udp">UDP</option><option value="tls">TLS(DoT)</option><option value="quic">QUIC(DoQ)</option><option value="http3">HTTP3(DoH3)</option></select></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-remote_dns" data-index="4" data-depends="[{&quot;cbid.passwall2.cfg013fd6.remote_dns_protocol&quot;:&quot;tcp&quot;},{&quot;cbid.passwall2.cfg013fd6.remote_dns_protocol&quot;:&quot;udp&quot;},{&quot;cbid.passwall2.cfg013fd6.remote_dns_protocol&quot;:&quot;tls&quot;},{&quot;cbid.passwall2.cfg013fd6.remote_dns_protocol&quot;:&quot;quic&quot;}]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.remote_dns">Remote DNS</label>
 		<div class="cbi-value-field">
-
 	<div id="cbid.passwall2.cfg013fd6.remote_dns" class="cbi-dropdown" optional="" tabindex="0" data-idref="85887dc7"><ul tabindex="-1"><li placeholder="">-- Please choose --</li><li data-value="1.1.1.1" selected="" display="0">1.1.1.1 (CloudFlare)</li><li data-value="1.1.1.2">1.1.1.2 (CloudFlare-Security)</li><li data-value="8.8.4.4">8.8.4.4 (Google)</li><li data-value="8.8.8.8">8.8.8.8 (Google)</li><li data-value="9.9.9.9">9.9.9.9 (Quad9-Recommended)</li><li data-value="149.112.112.112">149.112.112.112 (Quad9-Recommended)</li><li data-value="208.67.220.220">208.67.220.220 (OpenDNS)</li><li data-value="208.67.222.222">208.67.222.222 (OpenDNS)</li><li data-value="-" unselectable=""><input type="text" class="create-item-input" placeholder="-- custom --" inputmode="text" enterkeyhint="done"></li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" name="cbid.passwall2.cfg013fd6.remote_dns" value="1.1.1.1"></div></div>
-
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-remote_dns_client_ip" data-index="6" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.remote_dns_client_ip">Remote DNS EDNS Client Subnet</label>
 		<div class="cbi-value-field">
-
 	<div id="cbid.passwall2.cfg013fd6.remote_dns_client_ip" data-idref="d8372fe6"><input id="widget.cbid.passwall2.cfg013fd6.remote_dns_client_ip" name="cbid.passwall2.cfg013fd6.remote_dns_client_ip" type="text" class="cbi-input-text"></div>
-
-		
 			<div class="cbi-value-description">
 				Notify the DNS server when the DNS query is notified, the location of the client (cannot be a private IP address).<br>This feature requires the DNS server to support the Edns Client Subnet (RFC7871).
 			</div></div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-remote_dns_detour" data-index="7" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.remote_dns_detour">Remote DNS Outbound</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.remote_dns_detour" data-idref="2a8b9bc0"><select id="widget.cbid.passwall2.cfg013fd6.remote_dns_detour" name="cbid.passwall2.cfg013fd6.remote_dns_detour" size="1" class="cbi-input-select"><option value="remote" selected="">Remote</option><option value="direct">Direct</option></select></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-remote_dns_query_strategy" data-index="9" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.remote_dns_query_strategy">Remote Query Strategy</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.remote_dns_query_strategy" data-idref="b5c82615"><select id="widget.cbid.passwall2.cfg013fd6.remote_dns_query_strategy" name="cbid.passwall2.cfg013fd6.remote_dns_query_strategy" size="1" class="cbi-input-select"><option value="UseIP">UseIP</option><option value="UseIPv4" selected="">UseIPv4</option><option value="UseIPv6">UseIPv6</option></select></div>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-dns_hosts" data-index="11" data-depends="[{&quot;cbid.passwall2.cfg013fd6.__hide&quot;:true},{&quot;cbid.passwall2.cfg013fd6._xray_node&quot;:&quot;1&quot;},{&quot;cbid.passwall2.cfg013fd6._singbox_node&quot;:&quot;1&quot;}]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.dns_hosts">Domain Override</label>
 		<div class="cbi-value-field">
-
 	<textarea class="cbi-input-textarea" style="width: 100%" data-update="change" name="cbid.passwall2.cfg013fd6.dns_hosts" id="cbid.passwall2.cfg013fd6.dns_hosts" rows="5" wrap="off">cloudflare-dns.com 1.1.1.1
 dns.google.com 8.8.8.8</textarea>
 		</div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-dns_redirect" data-index="12" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.dns_redirect">DNS Redirect</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.dns_redirect" class="cbi-checkbox" data-idref="91d558f1"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.dns_redirect" value="1"><input id="cb8ec9e725" name="cbid.passwall2.cfg013fd6.dns_redirect" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.passwall2.cfg013fd6.dns_redirect"><label for="cb8ec9e725"></label></div>
-		
 			<div class="cbi-value-description">
 				Force special DNS server to need proxy devices.
 			</div></div></div>
-
 <div class="cbi-value" id="cbi-passwall2-cfg013fd6-clear_ipset" data-index="13" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.clear_ipset">Clear NFTSET</label>
 		<div class="cbi-value-field">
-
 <button type="button" class="cbi-button cbi-button-remove" onclick="return false;">Clear NFTSET</button>
 <input type="hidden" id="cbid.passwall2.cfg013fd6.clear_ipset" value="&lt;button type=&quot;button&quot; class=&quot;cbi-button cbi-button-remove&quot; onclick=&quot;location.href='/cgi-bin/luci/admin/services/passwall2/flush_set?redirect=1&amp;reload=1'&quot;&gt;Clear NFTSET&lt;/button&gt;">
-		
 			<div class="cbi-value-description">
 				Try this feature if the rule modification does not take effect.
 			</div></div></div>
-
 <div id="cbi-passwall2-cfg013fd6-_xray_node" data-index="14" data-depends="[{&quot;cbid.passwall2.cfg013fd6.__hide&quot;:true},{&quot;cbid.passwall2.cfg013fd6.node&quot;:&quot;examplenode&quot;},{&quot;cbid.passwall2.cfg013fd6.node&quot;:&quot;rulenode&quot;}]" style="display: none !important">
 	<input type="hidden" id="cbid.passwall2.cfg013fd6._xray_node" value="1">
 </div>
-
 	</div>
-
 	<div class="cbi-tabcontainer" id="container.passwall2.cfg013fd6.log" data-tab="log" data-tab-title="Log" data-tab-active="false">
-		
-
 		<div class="cbi-value" id="cbi-passwall2-cfg013fd6-log_node" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.log_node">Enable Node Log</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.log_node" class="cbi-checkbox" data-idref="aaa07c8e"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.log_node" value="1"><input id="cb874111b9" name="cbid.passwall2.cfg013fd6.log_node" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.passwall2.cfg013fd6.log_node"><label for="cb874111b9"></label></div>
 		</div></div>
-
 <div class="cbi-value cbi-value-last" id="cbi-passwall2-cfg013fd6-loglevel" data-index="2" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.loglevel">Log Level</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.loglevel" data-idref="6c2b9267"><select id="widget.cbid.passwall2.cfg013fd6.loglevel" name="cbid.passwall2.cfg013fd6.loglevel" size="1" class="cbi-input-select"><option value="debug">debug</option><option value="info">info</option><option value="warning">warning</option><option value="error" selected="">error</option></select></div>
 		</div></div>
-
 	</div>
-
 	<div class="cbi-tabcontainer" id="container.passwall2.cfg013fd6.faq" data-tab="faq" data-tab-title="FAQ" data-tab-active="false">
-		
-
 		<style>
     .dns-con {
       padding: 1rem;
@@ -456,19 +349,15 @@ dns.google.com 8.8.8.8</textarea>
 		<p>This is a modified version of Passwall2 with changes includin Lightweight and faster code execution.
 		<br>The main goal of this version is to make it suitable and performant for routers with Limited Flash Storage.
 		the modifications include a noticeable reduction in the unnecessary dependencies as well as optimizations in the Lua codes.
-		</p>	
+		</p>
 		<p style="color:#fb9a05">Please Note : Upgrading the Passwall2 will remove all the custom changes and revert everything back to the stock version.</p>
 	</div>
 	<div id="faq_reset"></div>
 	<p>App Version : 12.14-R10</p>
 	<p><a href="https://github.com/fullband7/openwrt-passwall2-lt" target="_blank" rel="noopener noreferrer">GitHub Page<svg class="pw-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 15L16 8"></path><path d="M10 8h6v6"></path></svg></a></p>
 </div>
-
 	</div>
-
 	<div class="cbi-tabcontainer" id="container.passwall2.cfg013fd6.maintain" data-tab="maintain" data-tab-title="Maintain" data-tab-active="false">
-		
-
 		<div class="cbi-section pw-maintain">
 	<h3>Backup and Restore</h3>
 	<div class="cbi-section-descr">
@@ -483,7 +372,6 @@ dns.google.com 8.8.8.8</textarea>
 		</div>
 	</div>
 </div>
-
 <div id="upload-modal" class="up-modal" style="display:none;">
 	<div class="up-modal-content">
 		<h3>Restore Backup File</h3>
@@ -496,32 +384,25 @@ dns.google.com 8.8.8.8</textarea>
 		</div>
 	</div>
 </div>
-
 <style>
-
 	.pw-maintain .cbi-section-descr {
 		margin-top: 10px;
 	}
-
 	.pw-maintain .cbi-section-descr p {
 		font-size: 15px;
 		font-weight: 600;
 		padding: 0;
 	}
-
 	.pw-maintain .cbi-section-descr font {
 		font-size: 14px;
 	}
-
 	.pw-maintain .cbi-button,
 	.up-modal .cbi-button {
 		border-radius: 4px !important;
 	}
-
 	.pw-maintain .cbi-value {
 		margin-top: 20px;
 	}
-
 	.pw-maintain-toolbar {
 		display: flex;
 		flex-direction: column;
@@ -530,13 +411,11 @@ dns.google.com 8.8.8.8</textarea>
 		width: 100%;
 		max-width: 260px;
 	}
-
 	.pw-maintain-toolbar .cbi-button {
 		width: 100%;
 		margin: 0;
 		text-align: center;
 	}
-
 	.up-modal {
 		--pw-text: light-dark(#131313, #eef4ff);
 		--pw-panel-bg: light-dark(#f4f4f4, #1a232b);
@@ -559,12 +438,10 @@ dns.google.com 8.8.8.8</textarea>
 		overflow-y: auto;
 		box-sizing: border-box;
 	}
-
 	.up-modal h3 {
 		margin-top: 0;
 		font-weight: 600;
 	}
-
 	.up-modal-content {
 		width: 100%;
 		max-width: 400px;
@@ -574,19 +451,16 @@ dns.google.com 8.8.8.8</textarea>
 		justify-content: center;
 		align-items: center;
 	}
-
 	.up-modal .cbi-input-file {
 		max-width: 100%;
 		color: var(--pw-text);
 	}
-
 	.up-button-container {
 		display: flex;
 		justify-content: space-between;
 		width: 100%;
 		max-width: 250px;
 	}
-
 	.up-cbi-value-field {
 		display: flex;
 		flex-direction: column;
@@ -595,16 +469,9 @@ dns.google.com 8.8.8.8</textarea>
 		margin-top: 15px;
 		margin-bottom: 30px;
 	}
-	
 </style>
-
 </div>
-
 		</div>
-
-	
-
-	
 </div><style>
  #cbi-passwall2-socks .td.cbi-value-field > div {
 	white-space: nowrap;
@@ -616,11 +483,8 @@ dns.google.com 8.8.8.8</textarea>
 }
 </style>
 </div>
-
 <div class="cbi-page-actions"><input class="btn cbi-button cbi-button-apply" type="button" value="Save &amp; Apply" onclick="cbi_submit(this, 'cbi.apply')"> <input class="btn cbi-button cbi-button-save" type="submit" value="Save"> <input class="btn cbi-button cbi-button-reset" type="button" value="Reset" onclick="return false;"> </div>
-
 </form>
-
 </div>
 		</div>
 		<footer>

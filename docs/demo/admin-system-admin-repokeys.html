@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-system-admin-repokeys">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,23 +69,14 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-password fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-system-admin-password.html">Router Password</a></li><li class="tabmenu-item-dropbear fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-system-admin-dropbear.html">SSH Access</a></li><li class="tabmenu-item-sshkeys fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-system-admin-sshkeys.html">SSH-Keys</a></li><li class="tabmenu-item-uhttpd fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-system-admin-uhttpd.html">HTTP(S) Access</a></li><li class="tabmenu-item-repokeys fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-system-admin-repokeys.html">Repo Public Keys</a></li></ul></div>
-
-
-
 <div id="view"><div id="cbi-json" class="cbi-map" data-idref="31b7ab1d"><h2 name="content">Repository Public Keys</h2><div class="cbi-map-descr">Each software repository public key (from official or third party repositories) allows packages in lists signed by it to be installed by the package manager.<br>Each key is stored as a file in <code>/etc/apk/keys/</code>.</div><div id="cbi-json-keys" class="cbi-section cbi-tblsection" data-idref="3ff5b871"><table class="table cbi-section-table" data-action-col-width="73"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.DummyValue" style="">Name</th><th class="th cbi-section-table-cell" data-widget="CBI.TextValue">Key</th></tr></thead><tbody class="tbody cbi-section-tbody"><tr id="cbi-json-keys0" class="tr cbi-section-table-row" data-sid="keys0" data-section-id="keys0"><td class="td cbi-value-field" data-title="Name" data-description="" data-name="filename" data-widget="CBI.DummyValue" data-idref="9cf4bad6"><div id="cbi-json-keys0-filename" data-index="0" data-depends="[]" data-field="cbid.json.keys0.filename"><output for="cbid.json.keys0.filename">openwrt-25.12.pem</output><input id="cbid.json.keys0.filename" type="hidden" value="32036089106493299" data-idref="13e4ff7d"></div></td><td class="td cbi-value-field" data-title="Key" data-description="" data-name="key" data-widget="CBI.TextValue" data-idref="67100be0"><div id="cbi-json-keys0-key" data-index="1" data-depends="[]" data-field="cbid.json.keys0.key"><div id="cbid.json.keys0.key" data-idref="72f2f349"><textarea id="widget.cbid.json.keys0.key" class="cbi-input-textarea" readonly="" cols="85" rows="5" wrap="off" style="font-family: monospace;">2235094292769042748076237945578612890487491850777193895407266337020675691300496343989328720367376075534311589691861087181316971646568540904431437363998393503868719147086893781050</textarea></div></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-negative remove" disabled="true">Delete</button></div></td></tr><tr id="cbi-json-keys1" class="tr cbi-section-table-row" data-sid="keys1" data-section-id="keys1"><td class="td cbi-value-field" data-title="Name" data-description="" data-name="filename" data-widget="CBI.DummyValue" data-idref="1e84433a"><div id="cbi-json-keys1-filename" data-index="0" data-depends="[]" data-field="cbid.json.keys1.filename"><output for="cbid.json.keys1.filename">capmon.pem</output><input id="cbid.json.keys1.filename" type="hidden" value="7807938581" data-idref="a1c275b3"></div></td><td class="td cbi-value-field" data-title="Key" data-description="" data-name="key" data-widget="CBI.TextValue" data-idref="c1f5a553"><div id="cbi-json-keys1-key" data-index="1" data-depends="[]" data-field="cbid.json.keys1.key"><div id="cbid.json.keys1.key" data-idref="49ee9835"><textarea id="widget.cbid.json.keys1.key" class="cbi-input-textarea" readonly="" cols="85" rows="5" wrap="off" style="font-family: monospace;">4382804866309084131169398249748237988177866529782279166876257207983181402808848342507926492693289275152620217899632009583950386192144471081578149197849210199003465261262603844157</textarea></div></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-negative remove">Delete</button></div></td></tr><tr id="cbi-json-keys2" class="tr cbi-section-table-row" data-sid="keys2" data-section-id="keys2"><td class="td cbi-value-field" data-title="Name" data-description="" data-name="filename" data-widget="CBI.DummyValue" data-idref="820bccd6"><div id="cbi-json-keys2-filename" data-index="0" data-depends="[]" data-field="cbid.json.keys2.filename"><output for="cbid.json.keys2.filename">key_1795555828360.pem</output><input id="cbid.json.keys2.filename" type="hidden" value="376195290043177315515" data-idref="c1edbb36"></div></td><td class="td cbi-value-field" data-title="Key" data-description="" data-name="key" data-widget="CBI.TextValue" data-idref="194efaf7"><div id="cbi-json-keys2-key" data-index="1" data-depends="[]" data-field="cbid.json.keys2.key"><div id="cbid.json.keys2.key" data-idref="e128ca06"><textarea id="widget.cbid.json.keys2.key" class="cbi-input-textarea" readonly="" cols="85" rows="5" wrap="off" style="font-family: monospace;">625572717306057858353168180716733910717182682127373369756235335450422214496555531365744480380918280212335971097863703299800441848531745960319565503971272280736820114496195913430</textarea></div></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-negative remove">Delete</button></div></td></tr><tr id="cbi-json-keys3" class="tr cbi-section-table-row" data-sid="keys3" data-section-id="keys3"><td class="td cbi-value-field" data-title="Name" data-description="" data-name="filename" data-widget="CBI.DummyValue" data-idref="3878e1c"><div id="cbi-json-keys3-filename" data-index="0" data-depends="[]" data-field="cbid.json.keys3.filename"><output for="cbid.json.keys3.filename">foxhound.pem</output><input id="cbid.json.keys3.filename" type="hidden" value="985025681211" data-idref="c895ecff"></div></td><td class="td cbi-value-field" data-title="Key" data-description="" data-name="key" data-widget="CBI.TextValue" data-idref="7580145d"><div id="cbi-json-keys3-key" data-index="1" data-depends="[]" data-field="cbid.json.keys3.key"><div id="cbid.json.keys3.key" data-idref="e2da2d71"><textarea id="widget.cbid.json.keys3.key" class="cbi-input-textarea" readonly="" cols="85" rows="5" wrap="off" style="font-family: monospace;">9269619662340516700010480112072056600643152334769627247713788951644955282912882799982983193265160926039336553283832491444434207277976495701068910993813686411362192888631059297479</textarea></div></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-negative remove">Delete</button></div></td></tr><tr id="cbi-json-keys4" class="tr cbi-section-table-row" data-sid="keys4" data-section-id="keys4"><td class="td cbi-value-field" data-title="Name" data-description="" data-name="filename" data-widget="CBI.DummyValue" data-idref="7f9fcfef"><div id="cbi-json-keys4-filename" data-index="0" data-depends="[]" data-field="cbid.json.keys4.filename"><output for="cbid.json.keys4.filename">passwall2-lt.pem</output><input id="cbid.json.keys4.filename" type="hidden" value="4659028137196685" data-idref="9e8b5806"></div></td><td class="td cbi-value-field" data-title="Key" data-description="" data-name="key" data-widget="CBI.TextValue" data-idref="dc030cc4"><div id="cbi-json-keys4-key" data-index="1" data-depends="[]" data-field="cbid.json.keys4.key"><div id="cbid.json.keys4.key" data-idref="817de276"><textarea id="widget.cbid.json.keys4.key" class="cbi-input-textarea" readonly="" cols="85" rows="5" wrap="off" style="font-family: monospace;">6113590485156235680601275409673362490988959108633174621940833457402386546915558442990793504222044436158048415892887812177225108556807475449217326799818936239209961603830515996942</textarea></div></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-negative remove">Delete</button></div></td></tr><tr id="cbi-json-keys5" class="tr cbi-section-table-row" data-sid="keys5" data-section-id="keys5"><td class="td cbi-value-field" data-title="Name" data-description="" data-name="filename" data-widget="CBI.DummyValue" data-idref="a45c5cc9"><div id="cbi-json-keys5-filename" data-index="0" data-depends="[]" data-field="cbid.json.keys5.filename"><output for="cbid.json.keys5.filename">key_1797708793844.pem</output><input id="cbid.json.keys5.filename" type="hidden" value="548492645504332160638" data-idref="df3481a9"></div></td><td class="td cbi-value-field" data-title="Key" data-description="" data-name="key" data-widget="CBI.TextValue" data-idref="ed1593e1"><div id="cbi-json-keys5-key" data-index="1" data-depends="[]" data-field="cbid.json.keys5.key"><div id="cbid.json.keys5.key" data-idref="a847763d"><textarea id="widget.cbid.json.keys5.key" class="cbi-input-textarea" readonly="" cols="85" rows="5" wrap="off" style="font-family: monospace;">241384626557176206523314526606822133772963941273314685777617109021798979532652557398163790655209192430978656138918730830417631993327233598092970960596984200317548320276323652347</textarea></div></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-negative remove">Delete</button></div></td></tr></tbody></table></div><div class="cbi-section" data-idref="777c1d03"><div id="cbi-json-fup" class="cbi-section-node" data-section-id="fup"><div class="cbi-value" id="cbi-json-fup-_newkey" data-index="0" data-depends="[]" data-field="cbid.json.fup._newkey" data-name="_newkey" data-widget="CBI.DummyValue" data-idref="e19efacc"><output for="cbid.json.fup._newkey"><div class="cbi-section-node"><div class="cbi-section-descr">Add new repository public key by pasting its content, a file, or a URL.</div><div style="height: 20px"> </div><textarea id="key-input" aria-label="Paste or drag repository public key" class="cbi-input-text" type="text" style="width: 100%; min-height: 120px;" placeholder="Paste content of a file, or a URL to a key file, or drag and drop here to upload a software repository public key…"></textarea><div class="right"><button class="cbi-button">Add key</button></div></div></output><input id="cbid.json.fup._newkey" type="hidden" value="{}" data-idref="241f8ce4"></div></div></div></div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -103,9 +90,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

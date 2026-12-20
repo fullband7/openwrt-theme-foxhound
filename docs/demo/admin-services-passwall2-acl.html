@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		</head>
-
 	<body class="lang_en " data-page="admin-services-passwall2-acl">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,7 +34,6 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
@@ -72,46 +69,29 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-settings fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-settings.html">Basic Settings</a></li><li class="tabmenu-item-node_list fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-list.html">Node List</a></li><li class="tabmenu-item-node_subscribe fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-subscribe.html">Node Subscribe</a></li><li class="tabmenu-item-proxy_server fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-server.html">Proxy Server</a></li><li class="tabmenu-item-other fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-other.html">Other Settings</a></li><li class="tabmenu-item-rule fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-rule.html">Rule Manage</a></li><li class="tabmenu-item-acl fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-services-passwall2-acl.html">Access control</a></li><li class="tabmenu-item-log fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-log.html">Watch Logs</a></li></ul></div>
 <form method="post" name="cbi" action="#" enctype="multipart/form-data" onreset="return cbi_validate_reset(this)" onsubmit="return cbi_validate_form(this, 'Some fields are invalid, cannot save values!')" data-strings="{&quot;path&quot;:{&quot;resource&quot;:&quot;\/luci-static\/resources&quot;,&quot;browser&quot;:&quot;\/cgi-bin\/luci\/admin\/filebrowser&quot;},&quot;label&quot;:{&quot;choose&quot;:&quot;-- Please choose --&quot;,&quot;custom&quot;:&quot;-- custom --&quot;}}">
 	<div>
 		<input type="hidden" name="cbi.submit" value="1">
 		<input type="submit" value="Save" class="hidden">
 	</div>
-
 <div class="cbi-map" id="cbi-passwall2">
-	
-	
 	<div class="cbi-section" id="cbi-passwall2-global">
 	<h3>ACLs</h3>
-	
 	<div class="cbi-section-descr"><font color="red">ACLs is a tools which used to designate specific IP proxy mode.</font></div>
-	
-
 		<div class="cbi-section-node" id="cbi-passwall2-cfg013fd6">
-			
-
 	<div class="cbi-value cbi-value-last" id="cbi-passwall2-cfg013fd6-acl_enable" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg013fd6.acl_enable">Main switch</label>
 		<div class="cbi-value-field">
-
 <div id="cbid.passwall2.cfg013fd6.acl_enable" class="cbi-checkbox" data-idref="b480d366"><input type="hidden" name="cbi.cbe.passwall2.cfg013fd6.acl_enable" value="1"><input id="cbe1633823" name="cbid.passwall2.cfg013fd6.acl_enable" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg013fd6.acl_enable"><label for="cbe1633823"></label></div>
 		</div></div>
-
 		</div>
-
-	
-
-	
 </div><div id="modal-mask"></div>
-
 <div id="pw-confirm-modal" class="pw-modal">
 	<div class="pw-modal-container">
 		<p class="pw-modal-message" id="pw-confirm-message"></p>
@@ -121,7 +101,6 @@
 		</div>
 	</div>
 </div>
-
 <div id="pw-alert-modal" class="pw-modal">
 	<div class="pw-modal-container">
 		<p class="pw-modal-message" id="pw-alert-message"></p>
@@ -130,7 +109,6 @@
 		</div>
 	</div>
 </div>
-
 <style>
 #cbi-passwall2-acl {
 	--pw-radius: 10px;
@@ -147,7 +125,6 @@
 	--pw-badge-bg: rgba(127,127,127,0.16);
 	--pw-cols: 40px minmax(140px,1fr) minmax(160px,1.4fr) 180px 200px;
 }
-
 @media (prefers-color-scheme: dark) {
 	#cbi-passwall2-acl {
 		--pw-border: rgba(255,255,255,0.14);
@@ -160,14 +137,12 @@
 		--pw-badge-bg: rgba(255,255,255,0.1);
 	}
 }
-
 .pw-acl-grid {
 	display: flex;
 	flex-direction: column;
 	gap: var(--pw-gap);
 	margin-bottom:10px;
 }
-
 .pw-acl-row {
 	display: grid;
 	grid-template-columns: var(--pw-cols);
@@ -179,15 +154,12 @@
 	background: var(--pw-row-bg);
 	transition: background-color .15s ease;
 }
-
 .pw-acl-row.cbi-rowstyle-2 {
 	background: var(--pw-row-bg-alt);
 }
-
 .pw-acl-row:not(.pw-row-header):hover {
 	background: var(--pw-row-bg-hover);
 }
-
 .pw-row-header {
 	background: var(--pw-header-bg);
 	font-weight: 600;
@@ -196,7 +168,6 @@
 	letter-spacing: .02em;
 	opacity: 0.75;
 }
-
 .pw-acl-remark {
 	display: flex;
 	align-items: center;
@@ -204,7 +175,6 @@
 	text-align: left;
 	min-width: 0;
 }
-
 .pw-acl-remark .drag-handle {
 	cursor: grab;
 	font-size: 20px;
@@ -213,71 +183,58 @@
 	user-select: none;
 	flex: 0 0 auto;
 }
-
 .pw-acl-remark .pw-remark-text {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .pw-acl-sources {
 	font-size: 0.9em;
 	line-height: 1.4;
 	word-break: break-word;
 }
-
 .pw-acl-interface {
 	font-size: 0.9em;
 }
-
 .pw-acl-actions {
 	display: flex;
 	gap: 4px;
 	justify-content: flex-end;
 }
-
 .sortable-chosen {
 	background-color: var(--pw-row-bg-hover) !important;
 	opacity: 0.7;
 }
-
 .sortable-ghost {
 	background: var(--pw-accent-bg) !important;
 	height: 3px !important;
 }
-
 .dragging-row {
 	background-color: var(--pw-accent-bg) !important;
 	box-shadow: 0 4px 6px rgba(0,0,0,0.15);
 }
-
 @media screen and (max-width: 900px) {
 	#cbi-passwall2-acl {
 		--pw-cols: 40px 1fr;
 	}
-
 	.pw-row-header {
 		display: none !important;
 	}
-
 	.pw-acl-row {
 		grid-template-columns: 40px 1fr;
 		row-gap: 6px;
 	}
-
 	.pw-acl-actions {
 		grid-column: 1 / -1;
 		justify-content: flex-start;
 		padding-top: 6px;
 		border-top: 1px dashed var(--pw-border);
 	}
-
 	.pw-acl-sources, .pw-acl-interface {
 		grid-column: 2 / -1;
 	}
 }
 </style>
-
 <fieldset class="cbi-section" id="cbi-passwall2-acl">
 	<div class="pw-acl-grid" id="pw-acl-grid">
 		<div class="pw-acl-row pw-row-header">
@@ -293,13 +250,9 @@
 		<input class="cbi-button cbi-button-apply" style="display:none" type="button" id="pw-acl-save-order" value="Save Order" onclick="pwAclSaveOrder()">
 	</div>
 </fieldset>
-
 </div>
-
 <div class="cbi-page-actions"><input class="btn cbi-button cbi-button-apply" type="button" value="Save &amp; Apply" onclick="cbi_submit(this, 'cbi.apply')"> <input class="btn cbi-button cbi-button-save" type="submit" value="Save"> <input class="btn cbi-button cbi-button-reset" type="button" value="Reset" onclick="return false;"> </div>
-
 </form>
-
 </div>
 		</div>
 		<footer>

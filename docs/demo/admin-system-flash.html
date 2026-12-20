@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-system-flash">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi">
 				</div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,28 +69,19 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
-
-
-
 <div id="view"><div id="cbi-json" class="cbi-map" data-idref="fa68fb2d"><h2 name="content">Flash operations</h2><ul class="cbi-tabmenu"><li class="cbi-tab" data-tab="Actions"><a href="#">Actions</a></li><li class="cbi-tab-disabled" data-tab="config"><a href="#">Configuration</a></li></ul><div class="cbi-map-tabbed" data-initialized="true"><div class="cbi-section" data-tab="Actions" data-tab-title="Actions" data-idref="16c69137" data-tab-active="true"><div id="cbi-json-actions" class="cbi-section-node" data-section-id="actions"><div class="cbi-value" id="cbi-json-actions-actions" data-index="0" data-depends="[]" data-field="cbid.json.actions.actions" data-name="actions" data-widget="CBI.ContainerValue" data-idref="20ab7fd2"><div class="cbi-section" data-idref="23be9919"><h3>Backup</h3><div class="cbi-section-descr">Click "Generate archive" to download a tar archive of the current configuration files.</div><div id="cbi-json-actions" class="cbi-section-node" data-section-id="actions"><div class="cbi-value" id="cbi-json-actions-dl_backup" data-index="0" data-depends="[]" data-field="cbid.json.actions.dl_backup" data-name="dl_backup" data-widget="CBI.ButtonValue" data-idref="5cb1561"><label class="cbi-value-title" for="widget.cbid.json.actions.dl_backup">Download backup</label><div class="cbi-value-field"><output for="cbid.json.actions.dl_backup"><button class="cbi-button cbi-button-action important">Generate archive</button></output><input id="cbid.json.actions.dl_backup" type="hidden" data-idref="c2ba87b7"></div></div></div></div></div><div class="cbi-value" id="cbi-json-actions-actions" data-index="1" data-depends="[]" data-field="cbid.json.actions.actions" data-name="actions" data-widget="CBI.ContainerValue" data-idref="9f96d0c4"><div class="cbi-section" data-idref="623b0fa3"><h3>Restore</h3><div class="cbi-section-descr">To restore configuration files, you can upload a previously generated backup archive here. To reset the firmware to its initial state, click "Perform reset" (only possible with squashfs images).</div><div id="cbi-json-actions" class="cbi-section-node" data-section-id="actions"><div class="cbi-value" id="cbi-json-actions-restore" data-index="0" data-depends="[]" data-field="cbid.json.actions.restore" data-name="restore" data-widget="CBI.ButtonValue" data-idref="8fc17d10"><label class="cbi-value-title" for="widget.cbid.json.actions.restore">Restore backup</label><div class="cbi-value-field"><output for="cbid.json.actions.restore"><button class="cbi-button cbi-button-action important">Upload archive...</button></output><input id="cbid.json.actions.restore" type="hidden" data-idref="787544b4"><div class="cbi-value-description">Custom files (certificates, scripts) may remain on the system. To prevent this, perform a factory-reset first.</div></div></div></div></div></div><div class="cbi-value" id="cbi-json-actions-actions" data-index="2" data-depends="[]" data-field="cbid.json.actions.actions" data-name="actions" data-widget="CBI.ContainerValue" data-idref="5873ce4d"><div class="cbi-section" data-idref="b1a9d0a0"><h3>Flash new firmware image</h3><div class="cbi-section-descr">Upload a sysupgrade-compatible image here to replace the running firmware.</div><div id="cbi-json-actions" class="cbi-section-node" data-section-id="actions"><div class="cbi-value" id="cbi-json-actions-sysupgrade" data-index="0" data-depends="[]" data-field="cbid.json.actions.sysupgrade" data-name="sysupgrade" data-widget="CBI.ButtonValue" data-idref="b919e837"><label class="cbi-value-title" for="widget.cbid.json.actions.sysupgrade">Image</label><div class="cbi-value-field"><output for="cbid.json.actions.sysupgrade"><button class="cbi-button cbi-button-action important">Flash image...</button></output><input id="cbid.json.actions.sysupgrade" type="hidden" data-idref="d9cf2f1f"></div></div></div></div></div></div></div><div class="cbi-section" data-tab="config" data-tab-title="Configuration" data-idref="f0efaf9f"><h3>Configuration</h3><div class="cbi-section-descr">This is a list of shell glob patterns for matching files and directories to include during sysupgrade. Modified files in /etc/config/ and certain other configurations are automatically preserved.</div><div id="cbi-json-config" class="cbi-section-node" data-section-id="config"><div class="cbi-value" id="cbi-json-config-showlist" data-index="0" data-depends="[]" data-field="cbid.json.config.showlist" data-name="showlist" data-widget="CBI.ButtonValue" data-idref="bb0ab19e"><label class="cbi-value-title" for="widget.cbid.json.config.showlist">Show current backup file list</label><div class="cbi-value-field"><output for="cbid.json.config.showlist"><button class="cbi-button cbi-button-action">Open list...</button></output><input id="cbid.json.config.showlist" type="hidden" data-idref="a54822ba"></div></div><div class="cbi-value" id="cbi-json-config-editlist" data-index="1" data-depends="[]" data-field="cbid.json.config.editlist" data-name="editlist" data-widget="CBI.TextValue" data-idref="b0e00378"><div id="cbid.json.config.editlist" style="width:100%" data-idref="4292a411"><textarea id="widget.cbid.json.config.editlist" class="cbi-input-textarea" style="width:100%" rows="30" wrap="off">## This file contains files and directories that should
 ## be preserved during an upgrade.
 
 # /etc/example.conf
 # /etc/openvpn/
 </textarea></div></div></div><div class="cbi-page-actions"><button class="cbi-button cbi-button-save">Save</button></div></div></div></div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -108,9 +95,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

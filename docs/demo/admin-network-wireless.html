@@ -12,7 +12,6 @@
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
 		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
 	</head>
-
 	<body class="lang_en " data-page="admin-network-wireless">
 		<header>
 			<div class="left-head">
@@ -22,7 +21,6 @@
 				</a>
 			</div>
 		</header>
-
 		<div class="fh-toolbar" id="fhToolbar">
 			<div class="fh-toolbar-inner">
 				<div class="fh-search" id="fhSearch">
@@ -36,12 +34,10 @@
 					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
 					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
 				</div>
-
 				<div id="indicators" class="indi" style="display: flex;">
 				<span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -73,23 +69,14 @@
 				</div>
 			</div>
 			<div id="maincontent" class="container">
-
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
 						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
 					</div>
 				</noscript>
-
 				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
-
-
-
 <div id="view"><div id="cbi-wireless" class="cbi-map" data-idref="abf19490"><div id="cbi-wireless-wifi-device" class="cbi-section cbi-tblsection" data-idref="b8faf0c8"><h3>Wireless Overview</h3><table class="table cbi-section-table" data-action-col-width="363"><tbody class="tbody cbi-section-tbody"><tr id="cbi-wireless-radio0" class="tr cbi-section-table-row" data-sid="radio0" data-section-id="radio0"><td class="td cbi-value-field" data-name="_badge" data-widget="CBI.DummyValue"><div class="center"><span class="ifacebadge"><img src="luci-static/resources/icons/wifi.svg"> radio0</span></div></td><td class="td cbi-value-field" data-name="_stat" data-widget="CBI.DummyValue"><div><big><strong>Generic 802.11ac/ax/b/be/g/n</strong></big><div><span class="nowrap"><strong>Channel: </strong>1 (2.412 GHz)</span> | <span class="nowrap"><strong>Bitrate: </strong>? Mbit/s</span></div></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-neutral" title="Restart radio interface">Restart</button><button class="cbi-button cbi-button-action important" title="Find and join network">Scan</button><button class="cbi-button cbi-button-add" title="Provide new network">Add</button></div></td></tr><tr id="cbi-wireless-default_radio0" class="tr cbi-section-table-row" data-sid="default_radio0" data-section-id="default_radio0"><td class="td cbi-value-field" data-name="_badge" data-widget="CBI.DummyValue"><div class="center"><div class="ifacebadge" title="No client associated / Noise: -92 dBm" data-signal="0" data-noise="-92"><img src="luci-static/resources/icons/signal-000-000.svg"><span> ---/-92&nbsp;dBm</span></div></div></td><td class="td cbi-value-field" data-name="_stat" data-widget="CBI.DummyValue"><div><span class="nowrap"><strong>SSID: </strong>OpenWrt</span> | <span class="nowrap"><strong>Mode: </strong>Master</span><br><span class="nowrap"><strong>BSSID: </strong>2A:6E:67:1D:E7:3F</span> | <span class="nowrap"><strong>Encryption: </strong>None</span><br></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-neutral enable-disable" title="Disable this network">Disable</button><button class="cbi-button cbi-button-action important" title="Edit this network">Edit</button><button class="cbi-button cbi-button-negative remove" title="Delete this network">Remove</button></div></td></tr><tr id="cbi-wireless-radio1" class="tr cbi-section-table-row" data-sid="radio1" data-section-id="radio1"><td class="td cbi-value-field" data-name="_badge" data-widget="CBI.DummyValue"><div class="center"><span class="ifacebadge"><img src="luci-static/resources/icons/wifi.svg"> radio1</span></div></td><td class="td cbi-value-field" data-name="_stat" data-widget="CBI.DummyValue"><div><big><strong>Generic 802.11ac/ax/b/be/g/n</strong></big><div><span class="nowrap"><strong>Channel: </strong>128 (5.640 GHz)</span> | <span class="nowrap"><strong>Bitrate: </strong>? Mbit/s</span></div></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-neutral" title="Restart radio interface">Restart</button><button class="cbi-button cbi-button-action important" title="Find and join network">Scan</button><button class="cbi-button cbi-button-add" title="Provide new network">Add</button></div></td></tr><tr id="cbi-wireless-wifinet1" class="tr cbi-section-table-row" data-sid="wifinet1" data-section-id="wifinet1"><td class="td cbi-value-field" data-name="_badge" data-widget="CBI.DummyValue"><div class="center"><div class="ifacebadge" title="Interface is disabled" data-signal="0" data-noise="0"><img src="luci-static/resources/icons/signal-none.svg"><span> <em><small>disabled</small></em></span></div></div></td><td class="td cbi-value-field" data-name="_stat" data-widget="CBI.DummyValue"><div><span class="nowrap"><strong>SSID: </strong>OpenWrt</span> | <span class="nowrap"><strong>Mode: </strong>Master</span><br><span class="nowrap"><strong>BSSID: </strong>12:B5:58:5B:21:1F</span> | <span class="nowrap"><strong>Encryption: </strong>None</span><br></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-neutral enable-disable" title="Disable this network">Disable</button><button class="cbi-button cbi-button-action important" title="Edit this network">Edit</button><button class="cbi-button cbi-button-negative remove" title="Delete this network">Remove</button></div></td></tr><tr id="cbi-wireless-wifinet2" class="tr cbi-section-table-row" data-sid="wifinet2" data-section-id="wifinet2"><td class="td cbi-value-field" data-name="_badge" data-widget="CBI.DummyValue"><div class="center"><div class="ifacebadge" title="Interface is disabled" data-signal="0" data-noise="0"><img src="luci-static/resources/icons/signal-none.svg"><span> <em><small>disabled</small></em></span></div></div></td><td class="td cbi-value-field" data-name="_stat" data-widget="CBI.DummyValue"><div><span class="nowrap"><strong>SSID: </strong>OpenWrt</span> | <span class="nowrap"><strong>Mode: </strong>Master</span><br><span class="nowrap"><em>Wireless is not associated</em></span></div></td><td class="td middle cbi-section-actions" style=""><div><button class="cbi-button cbi-button-neutral enable-disable" title="Disable this network">Disable</button><button class="cbi-button cbi-button-action important" title="Edit this network">Edit</button><button class="cbi-button cbi-button-negative remove" title="Delete this network">Remove</button></div></td></tr></tbody></table></div></div><h3>Associated Stations</h3><table class="table assoclist" id="wifi_assoclist_table" data-idref="d2253def"><tbody><tr class="tr table-titles"><th class="th nowrap">Network</th><th class="th hide-xs">MAC address</th><th class="th">Host</th><th class="th">Signal / Noise</th><th class="th">RX Rate / TX Rate</th></tr><tr class="tr placeholder"><td class="td nowrap"><em>No information available</em></td></tr></tbody></table><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0" data-idref="bfcdd417"><ul tabindex="-1"><li data-value="0" selected="" display="0">Save &amp; Apply</li><li data-value="1">Apply unchecked</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" value="0"></div></div> <button class="cbi-button cbi-button-save">Save</button> </div></div>
-
-
-
 		</div>
 		</div>
 		<footer>
@@ -103,9 +90,4 @@
 			</span>
 			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
 <div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>
