@@ -541,6 +541,12 @@
 	body[data-page="admin-status-logs-syslog"] select {
 	margin-top:10px
     }
+	
+   .widget-body .table td:first-child, .widget-body .table .td:first-child {
+    width: 33%;
+    font-weight: 500;
+}
+
 }
 
 @media screen and (max-width: 480px) {
