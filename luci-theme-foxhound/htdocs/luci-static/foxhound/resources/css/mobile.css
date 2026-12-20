@@ -541,9 +541,6 @@
 	body[data-page="admin-status-logs-syslog"] select {
 	margin-top:10px
     }
-	.fh-clients-table.table,.fh-clients-table .tr {
-		display:flex;
-		}
 }
 
 @media screen and (max-width: 480px) {
