@@ -1,0 +1,1114 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<title>OpenWrt - LuCI</title>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/cascade.css">
+		<link id="fh-theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/palette/dark.css">
+		<script src="luci-static/resources/theme-mode.js"></script>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/mobile.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/icons.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/passwall.css">
+		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
+		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
+		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
+		
+		
+		
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-status-logs-syslog">
+		<header>
+			<div class="left-head">
+				<a href="page.html">
+					<img src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/icons/logo.svg" id="theme-logo" alt="Main Logo">
+					<span>OpenWrt<p>OpenWRT - Wireless Freedom</p></span>
+				</a>
+			</div>
+		</header>
+
+		<div class="fh-toolbar" id="fhToolbar">
+			<div class="fh-toolbar-inner">
+				<div class="fh-search" id="fhSearch">
+					<span class="fh-search-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="m21 21-4.3-4.3"></path>
+						</svg>
+					</span>
+					<input type="text" id="fhSearchInput" class="fh-search-input" autocomplete="off" spellcheck="false" placeholder="Search..." aria-label="Search settings">
+					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
+					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
+				</div>
+
+				<div id="indicators" class="indi" style="display: flex;">
+				<span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
+			</div>
+		</div>
+		
+		<div class="menu-toggle">
+			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
+		</div>
+		<div class="menu-overlay" id="menuOverlay"></div>
+		<div class="main-wrapper">
+			<div class="nav-wrapper" id="sideMenu">
+				<div class="sticky-nav">
+					<ul class="nav fh-menu fh-menu-ready" id="topmenu" style="" data-fh-ready="1"><li class="fh-menu-item dropdown fh-menu-item--dropdown active fh-menu-item--active"><a class="fh-menu-link menu menu-status" href="#" aria-expanded="false">Status</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-dashboard.html">Dashboard</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-overview.html">Overview</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-routesj.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-nftables.html">Firewall</a></li><li class="fh-submenu-item active fh-submenu-item--active"><a class="fh-submenu-link" href="admin-status-logs.html">System Log</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-processes.html">Processes</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-channel-analysis.html">Channel Analysis</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-realtime.html">Realtime Graphs</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-trafficmanager.html">Traffic Manager</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-system" href="#" aria-expanded="false">System</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-system.html">System</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-admin.html">Administration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-package-manager.html">Software</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-startup.html">Startup</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-crontab.html">Scheduled Tasks</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-attendedsysupgrade.html">Attended Sysupgrade</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-foxhound.html">Theme Settings</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-flash.html">Backup / Flash Firmware</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Reboot</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-services" href="#" aria-expanded="false">Services</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-services-passwall2.html">PassWall 2</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-network" href="#" aria-expanded="false">Network</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-network.html">Interfaces</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-wireless.html">Wireless</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-routes.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dhcp.html">DHCP</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dns.html">DNS</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-diagnostics.html">Diagnostics</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-firewall.html">Firewall</a></li></ul></li><li class="fh-menu-item"><a class="fh-menu-link" href="#">Log out</a></li></ul>
+					<div class="taskbar-heading">Taskbar</div>
+					<ul class="taskbar" aria-label="Taskbar">
+						<li class="taskbar-item nav-syslog" data-menu-path="admin/status/logs">
+							<a href="admin-status-logs.html">System Log</a>
+						</li>
+						<li class="taskbar-item nav-software" data-menu-path="admin/system/package-manager">
+							<a href="admin-system-package-manager.html">Software</a>
+						</li>
+						<li class="taskbar-item nav-passwall" data-menu-path="admin/services/passwall2">
+							<a href="admin-services-passwall2.html">PassWall 2</a>
+						</li>
+					</ul>
+					<div class="nav-actions">
+						<span class="nav-reboot">
+							<a href="#">Reboot</a>
+						</span>
+						<span class="logout">
+							<a href="#">Log Out</a>
+						</span>
+					</div>
+				</div>
+			</div>
+			<div id="maincontent" class="container">
+
+
+				<noscript>
+					<div class="alert-message warning">
+						<h4>JavaScript required!</h4>
+						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+					</div>
+				</noscript>
+
+				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-syslog fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-status-logs-syslog.html">System Log</a></li><li class="tabmenu-item-dmesg fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-logs-dmesg.html">Kernel Log</a></li></ul></div>
+
+
+
+<div id="view"><h2>System Log</h2><div id="content_syslog"><div class="cbi-section-descr"></div><div style="margin-bottom:10px"><label for="invertLogFacilitySearch" style="margin-right:5px">Not</label><input id="invertLogFacilitySearch" type="checkbox" class="cbi-input-checkbox"><label for="logFacilitySelect" style="margin: 0 5px">facility:</label><select id="logFacilitySelect" class="cbi-input-select" style="margin-bottom:10px"><option value="any" selected="">Any</option><option value="kern">Kernel</option><option value="user">User</option><option value="mail">Mail</option><option value="daemon">Daemon</option><option value="auth">Auth</option><option value="syslog">Syslog</option><option value="lpr">LPR</option><option value="news">News</option><option value="uucp">UUCP</option><option value="cron">Cron</option><option value="authpriv">Auth Priv</option><option value="ftp">FTP</option><option value="ntp">NTP</option><option value="security">Log audit</option><option value="console">Log alert</option><option value="cron">Scheduling daemon</option><option value="local0">Local 0</option><option value="local1">Local 1</option><option value="local2">Local 2</option><option value="local3">Local 3</option><option value="local4">Local 4</option><option value="local5">Local 5</option><option value="local6">Local 6</option><option value="local7">Local 7</option></select><label for="invertLogSeveritySearch" style="margin: 0 5px">Not</label><input id="invertLogSeveritySearch" type="checkbox" class="cbi-input-checkbox"><label for="logSeveritySelect" style="margin: 0 5px">severity:</label><select id="logSeveritySelect" class="cbi-input-select"><option value="any" selected="">Any</option><option value="emerg">Emergency</option><option value="alert">Alert</option><option value="crit">Critical</option><option value="err">Error</option><option value="warn">Warning</option><option value="notice">Notice</option><option value="info">Info</option><option value="debug">Debug</option></select></div><div style="margin-bottom:10px"><label for="invertLogTextSearch" style="margin-right:5px">Not</label><input id="invertLogTextSearch" type="checkbox" class="cbi-input-checkbox"><label for="logTextFilter" style="margin: 0 5px">including:</label><input id="logTextFilter" class="cbi-input-text"><label for="logMaxRows" style="margin: 0 5px">Max rows:</label><input id="logMaxRows" type="number" class="cbi-input"></div><div style="padding-bottom: 20px"><button id="scrollDownButton" class="cbi-button cbi-button-neutral">Scroll to tail</button></div><textarea id="syslog" style="font-size:12px" readonly="readonly" wrap="off" rows="1001">[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.111879] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.128217] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.141931] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.158850] pci_bus 0000:00: resource 7 [mem 0x40000000-0xfebfffff window]
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.176469] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.196766] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.211331] pci 0000:00:00.0: 0xffffffff81472f00 took 14274 usecs
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.225980] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.244694] pci 0000:00:00.0: 0xffffffff81474d30 took 18273 usecs
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.262093] PCI: CLS 0 bytes, default 64
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.273978] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x19e31b7216c, max_idle_ns: 440795249889 ns
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.300370] clocksource: Switched to clocksource tsc
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.322370] workingset: timestamp_bits=46 max_order=18 bucket_order=0
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.343860] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.363965] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.391847] hv_vmbus: registering driver hyperv_fb
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.406443] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.432692] ACPI: button: Power Button [PWRF]
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.455518] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.476904] ACPI: \_SB_.LNKD: Enabled at IRQ 10
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.495076] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.560316] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.595843] Non-volatile memory driver v1.3
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.607243] Linux agpgart interface v0.103
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.619663] ACPI: bus type drm_connector registered
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.636582] [drm] Found bochs VGA, ID 0xb0c5.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.651530] [drm] Framebuffer size 16384 kB @ 0xfd000000, mmio @ 0xfebd0000.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.684542] [drm] Found EDID data blob.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.695038] [drm] Initialized bochs-drm 1.0.0 for 0000:00:02.0 on minor 0
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.843449] Console: switching to colour frame buffer device 160x50
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.867221] bochs-drm 0000:00:02.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.937052] loop: module loaded
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.944086] virtio_blk virtio1: 4/0/0 default/read/poll queues
+[Dec 19, 2026, 1:26:03 PM UTC] kern.notice: [    4.971628] virtio_blk virtio1: [vda] 2097152 512-byte logical blocks (1.07 GB/1.00 GiB)
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.989734]  vda: vda1 vda2
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    4.994696] Guest personality initialized and is inactive
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.005116] VMCI host device registered (name=vmci, major=10, minor=256)
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.017615] Initialized host personality
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.023558] usbcore: registered new interface driver rtsx_usb
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.036392] VMware PVSCSI driver - version 1.0.7.0-k
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.044051] hv_vmbus: registering driver hv_storvsc
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [    5.059780] ata_piix 0000:00:01.1: version 2.13
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.065620] scsi host0: ata_piix
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.073088] scsi host1: ata_piix
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.078949] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc0a0 irq 14 lpm-pol 0
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.092729] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc0a8 irq 15 lpm-pol 0
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.119157] VMware vmxnet3 virtual NIC driver - version 1.9.0.0-k-NAPI
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.129909] hv_vmbus: registering driver hv_netvsc
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.139608] Fusion MPT base driver 3.04.20
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.145991] Copyright (c) 1999-2008 LSI Corporation
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.155394] Fusion MPT SPI Host driver 3.04.20
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.162630] Fusion MPT SAS Host driver 3.04.20
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.171972] usbcore: registered new interface driver usb-storage
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.183296] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.207554] serio: i8042 KBD port at 0x60,0x64 irq 1
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.216970] serio: i8042 AUX port at 0x60,0x64 irq 12
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.225437] hv_vmbus: registering driver hyperv_keyboard
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.237185] rtc_cmos 00:05: RTC can wake from S4
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.251457] rtc_cmos 00:05: registered as rtc0
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.262488] rtc_cmos 00:05: setting system clock to 2026-12-19T13:25:50 UTC (1797686750)
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.277479] rtc_cmos 00:05: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.278576] ata2: found unknown device (class 0)
+[Dec 19, 2026, 1:26:03 PM UTC] kern.err: [    5.294970] intel_powerclamp: CPU does not support MWAIT
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.318061] ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.318961] intel_pstate: CPU model not supported
+[Dec 19, 2026, 1:26:03 PM UTC] kern.notice: [    5.339970] scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.340551] sdhci: Secure Digital Host Controller Interface driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.368807] sdhci: Copyright(c) Pierre Ossman
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.377399] VUB300 Driver rom wait states = 1C irqpoll timeout = 0400
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.379914] usbcore: registered new interface driver vub300
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.405307] usbcore: registered new interface driver ushc
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.417182] hid: raw HID events driver (C) Jiri Kosina
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.427253] hv_vmbus: registering driver hid_hyperv
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.441466] usbcore: registered new interface driver usbhid
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.455361] usbhid: USB HID core driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.461699] hv_utils: Registering HyperV Utility Driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.472451] hv_vmbus: registering driver hv_utils
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.479535] hv_vmbus: registering driver hv_balloon
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.492305] NET: Registered PF_INET6 protocol family
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.519742] Segment Routing with IPv6
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.525616] In-situ OAM (IOAM) with IPv6
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.538773] NET: Registered PF_PACKET protocol family
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.572672] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.609769] 8021q: 802.1Q VLAN Support v1.8
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.619196] NET: Registered PF_VSOCK protocol family
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.662913] IPI shorthand broadcast: enabled
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.692652] sched_clock: Marking stable (4120341867, 1566738553)-&gt;(6021134209, -334053789)
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.759345] sr 1:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.768445] clk: Disabling unused clocks
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.793241] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    5.949550] cdrom: Uniform CD-ROM driver Revision: 3.20
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [    6.049737] sr 1:0:0:0: Attached scsi CD-ROM sr0
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.058966] EXT4-fs (vda2): INFO: recovery required on readonly filesystem
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.069806] EXT4-fs (vda2): write access will be enabled during recovery
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.111531] EXT4-fs (vda2): recovery complete
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.124799] EXT4-fs (vda2): mounted filesystem ff313567-e9f1-5a5d-9895-3ba130b4a864 ro with ordered data mode. Quota mode: disabled.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.142185] VFS: Mounted root (ext4 filesystem) readonly on device 254:2.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.158551] Freeing unused kernel image (initmem) memory: 1496K
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.175641] Write protecting the kernel read-only data: 18432k
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.191000] Freeing unused kernel image (rodata/data gap) memory: 1540K
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.203648] Run /sbin/init as init process
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [    6.209626]   with arguments:
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [    6.209631]     /sbin/init
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [    6.209633]   with environment:
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [    6.209634]     HOME=/
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [    6.209635]     TERM=linux
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [    6.250611] init: Console is alive
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [    6.374863] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[Dec 19, 2026, 1:26:03 PM UTC] kern.warn: [    6.433686] button_hotplug: loading out-of-tree module taints kernel.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.443645] Button Hotplug driver version 0.4.1
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.461431] Intel(R) 2.5G Ethernet Linux Driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.471044] Copyright(c) 2018 Intel Corporation.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.486221] igb: Intel(R) Gigabit Ethernet Network Driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.494174] igb: Copyright (c) 2007-2014 Intel Corporation.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.510884] e1000e: Intel(R) PRO/1000 Network Driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [    6.519726] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [    6.540095] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [    6.567338] init: - preinit -
+[Dec 19, 2026, 1:26:03 PM UTC] kern.notice: [    9.958332] random: crng init done
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   10.081364] 8021q: adding VLAN 0 to HW filter on device eth0
+[Dec 19, 2026, 1:26:03 PM UTC] user.notice: [   14.243475] mount_root: mounting /dev/root with options
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   14.342497] EXT4-fs (vda2): re-mounted ff313567-e9f1-5a5d-9895-3ba130b4a864 r/w.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.warn: [   14.799012] EXT4-fs (vda1): warning: mounting unchecked fs, running e2fsck is recommended
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   14.874040] EXT4-fs (vda1): mounted filesystem 84173db5-fa99-e35a-95c6-28613cc79ea9 r/w without journal. Quota mode: disabled.
+[Dec 19, 2026, 1:26:03 PM UTC] user.warn: [   14.909297] urandom-seed: Seeding with /etc/urandom.seed
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [   15.058666] procd: - early -
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [   15.675475] procd: - ubus -
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [   15.845438] procd: - init -
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [   16.239823] urngd: v1.0.2 started.
+[Dec 19, 2026, 1:26:03 PM UTC] user.info: [   16.307051] kmodloader: loading kernel modules from /etc/modules.d/*
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.644674] tun: Universal TUN/TAP device driver, 1.6
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.686955] sctp: Hash tables configured (bind 256/256)
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.719532] e1000: Intel(R) PRO/1000 Network Driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.739358] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.767864] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.777791] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.813236] i2c_dev: i2c /dev entries driver
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.850376] Loading modules backported from Linux version v6.18.26-0-g1fe060681
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.861287] Backport generated by backports.git 6ecbb44
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   16.960086] mac80211_hwsim: initializing netlink
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [   16.974194] ieee80211 phy0: Selected rate control algorithm 'minstrel_ht'
+[Dec 19, 2026, 1:26:03 PM UTC] kern.debug: [   16.978918] ieee80211 phy1: Selected rate control algorithm 'minstrel_ht'
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   17.196014] PPP generic driver version 2.4.2
+[Dec 19, 2026, 1:26:03 PM UTC] kern.info: [   17.224283] NET: Registered PF_PPPOX protocol family
+[Dec 19, 2026, 1:26:03 PM UTC] user.err: [   17.511046] kmodloader: 1 module could not be probed
+[Dec 19, 2026, 1:26:03 PM UTC] user.err: [   17.528761] kmodloader: - sha512-ssse3 - 0
+[Dec 19, 2026, 1:26:03 PM UTC] user.notice: dnsmasq: DNS rebinding protection is active, will discard upstream RFC1918 responses!
+[Dec 19, 2026, 1:26:03 PM UTC] user.notice: dnsmasq: Allowing 127.0.0.0/8 responses
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: DNS service limited to local subnets
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: UBus support enabled: connected to system bus
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for test
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for onion
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for localhost
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for local
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for invalid
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for bind
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for lan
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.warn: dnsmasq[1]: no servers found in /tmp/resolv.conf.d/resolv.conf.auto, will retry
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: read /etc/hosts - 12 names
+[Dec 19, 2026, 1:26:03 PM UTC] daemon.info: dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 1:26:03 PM UTC] authpriv.info: dropbear[1814]: Not backgrounding
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: wpa_supplicant[1965]: Successfully initialized wpa_supplicant
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: vrf
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: bonding
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: 8021ad
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: 8021q
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: macvlan
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: veth
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: bridge
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: Network device
+[Dec 19, 2026, 1:26:04 PM UTC] user.notice: : Added device handler type: tunnel
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.warn: netifd: You have delegated IPv6-prefixes but haven't assigned them to any interface. Did you forget to set option ip6assign on your lan-interfaces?
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: hostapd: Set MLD config: [ ]
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: hostapd: Reload all interfaces
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: wpa_supplicant[1965]: Set MLD config: [ ]
+[Dec 19, 2026, 1:26:04 PM UTC] kern.info: [   19.676198] 8021q: adding VLAN 0 to HW filter on device eth0
+[Dec 19, 2026, 1:26:04 PM UTC] kern.info: [   19.719463] br-lan: port 1(eth0) entered blocking state
+[Dec 19, 2026, 1:26:04 PM UTC] kern.info: [   19.729277] br-lan: port 1(eth0) entered disabled state
+[Dec 19, 2026, 1:26:04 PM UTC] kern.info: [   19.738177] virtio_net virtio0 eth0: entered allmulticast mode
+[Dec 19, 2026, 1:26:04 PM UTC] kern.info: [   19.751977] virtio_net virtio0 eth0: entered promiscuous mode
+[Dec 19, 2026, 1:26:04 PM UTC] cron.err: crond[2236]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Interface 'lan' is enabled
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Interface 'lan' is setting up now
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Interface 'lan' is now up
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for test
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for onion
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for localhost
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for local
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for invalid
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for bind
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for lan
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Interface 'loopback' is enabled
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Interface 'loopback' is setting up now
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Interface 'loopback' is now up
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Network device 'eth0' link is up
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Network device 'lo' link is up
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: Interface 'loopback' has link connectivity
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: netifd: radio0 (2294): wifi-scripts: Starting
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: hostapd: Set new config for phy phy0:
+[Dec 19, 2026, 1:26:04 PM UTC] daemon.notice: wpa_supplicant[1965]: Set new config for phy phy0
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: radio0 (2294): command failed: Not supported (-95)
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: radio0 (2294): command failed: Not supported (-95)
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: firewall: Reloading firewall due to ifup of lan (br-lan)
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: wpa_supplicant[1965]: Set new config for phy phy0
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Set new config for phy phy0: /var/run/hostapd-phy0.conf
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Restart interface for phy phy0
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/luci-splash reload dependency on /etc/config/firewall
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/qos reload dependency on /etc/config/firewall
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/miniupnpd reload dependency on /etc/config/firewall
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/passwall2 reload trigger for non-procd /etc/init.d/passwall2
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Configuration file: &lt;inline&gt; (phy phy0) --&gt; new PHY
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Configuration file: Reading configuration file '&lt;inline&gt;'
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Configuration file: Reading configuration file '&lt;inline&gt;'
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.105490] br-lan: port 2(phy0-ap0) entered blocking state
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.146291] br-lan: port 2(phy0-ap0) entered disabled state
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.176183] mac80211_hwsim hwsim0 phy0-ap0: entered allmulticast mode
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.193683] mac80211_hwsim hwsim0 phy0-ap0: entered promiscuous mode
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.223857] br-lan: port 2(phy0-ap0) entered blocking state
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.241740] br-lan: port 2(phy0-ap0) entered forwarding state
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.255346] mac80211_hwsim hwsim0 phy0-ap0: left allmulticast mode
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.270190] mac80211_hwsim hwsim0 phy0-ap0: left promiscuous mode
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.277677] br-lan: port 2(phy0-ap0) entered disabled state
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/odhcpd reload dependency on /etc/config/dhcp
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/dhcp reload dependency on /etc/config/network
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.413741] br-lan: port 2(phy0-ap0) entered blocking state
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.425191] br-lan: port 2(phy0-ap0) entered disabled state
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.434864] mac80211_hwsim hwsim0 phy0-ap0: entered allmulticast mode
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/network reload dependency on /etc/config/wireless
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.452301] mac80211_hwsim hwsim0 phy0-ap0: entered promiscuous mode
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: bridge 'br-lan' link is up
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: Interface 'lan' has link connectivity
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: bridge 'br-lan' link is down
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: Interface 'lan' has link connectivity loss
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.479297] br-lan: port 2(phy0-ap0) entered blocking state
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.504286] br-lan: port 2(phy0-ap0) entered forwarding state
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: Network device 'phy0-ap0' link is up
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: phy0-ap0: interface state UNINITIALIZED-&gt;ENABLED
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: phy0-ap0: AP-ENABLED
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: radio0 (2294): wifi-scripts: Configuring 'phy0' txantenna: 4294967295, rxantenna: 4294967295 distance: 0
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: radio0 (2294): wifi-scripts: Preparing interface: phy0-ap0 with MAC: 2A:6E:67:1D:E7:3F
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: radio1 (2544): wifi-scripts: Starting
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Set new config for phy phy1:
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: wpa_supplicant[1965]: Set new config for phy phy1
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: radio1 (2544): command failed: Not supported (-95)
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up non-init /etc/config/fstab reload handler: /sbin/block mount
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: radio1 (2544): command failed: Not supported (-95)
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/system reload trigger for non-procd /etc/init.d/led
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: wpa_supplicant[1965]: Set new config for phy phy1
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.678839] br-lan: port 1(eth0) entered blocking state
+[Dec 19, 2026, 1:26:05 PM UTC] kern.info: [   20.689998] br-lan: port 1(eth0) entered forwarding state
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: bridge 'br-lan' link is up
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: netifd: Interface 'lan' has link connectivity
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/luci_statistics reload dependency on /etc/config/system
+[Dec 19, 2026, 1:26:05 PM UTC] user.notice: ucitrack: Setting up /etc/config/dhcp reload dependency on /etc/config/system
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Set new config for phy phy1: /var/run/hostapd-phy1.conf
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Restart interface for phy phy1
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Configuration file: &lt;inline&gt; (phy phy1) --&gt; new PHY
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Configuration file: Reading configuration file '&lt;inline&gt;'
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Configuration file: Reading configuration file '&lt;inline&gt;'
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: Frequency 5640 (primary) not allowed for AP mode, flags: 0x197b NO-IR RADAR
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.err: hostapd: Primary frequency not allowed
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.warn: hostapd: phy1-ap0: IEEE 802.11 Configured channel (128) or frequency (5640) (secondary_channel=0) not found from the channel list of the current mode (2) IEEE 802.11a
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.warn: hostapd: phy1-ap0: IEEE 802.11 Hardware does not support configured channel
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.err: hostapd: Could not select hw_mode and channel. (-3)
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: phy1-ap0: interface state UNINITIALIZED-&gt;DISABLED
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: phy1-ap0: AP-DISABLED
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.err: hostapd: phy1-ap0: Unable to setup interface.
+[Dec 19, 2026, 1:26:05 PM UTC] daemon.notice: hostapd: nl80211: deinit ifname=phy1-ap0 disabled_11b_rates=0
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.err: hostapd: rmdir[ctrl_interface=/var/run/hostapd]: Permission denied
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: hostapd: phy1-ap0: CTRL-EVENT-TERMINATING
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.err: hostapd: hostapd_free_hapd_data: Interface phy1-ap0 wasn't started
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.err: hostapd: rmdir[ctrl_interface=/var/run/hostapd]: Permission denied
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: hostapd: phy1-ap1: CTRL-EVENT-TERMINATING
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.err: hostapd: hostapd_free_hapd_data: Interface phy1-ap1 wasn't started
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: hostapd: hostapd.add_iface failed for phy phy1 ifname=phy1-ap0
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: netifd: radio1 (2544): wifi-scripts: Configuring 'phy1' txantenna: 4294967295, rxantenna: 4294967295 distance: 0
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: netifd: radio1 (2544): wifi-scripts: Preparing interface: phy1-ap0 with MAC: 12:B5:58:5B:21:1F
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: netifd: radio1 (2544): wifi-scripts: Preparing interface: phy1-ap1 with MAC: 06:04:46:10:09:93
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: wpa_supplicant[1965]: Start pending MLD interfaces
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: procd: /etc/rc.d/S99datausage: awk: can't open '/usr/libexec/datausage/rules.awk': No such file or directory
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: procd: /etc/rc.d/S99datausage: cat: can't open '/var/run/datausage/q.defs': No such file or directory
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: procd: /etc/rc.d/S99datausage: cat: can't open '/var/run/datausage/q.rules': No such file or directory
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: procd: /etc/rc.d/S99datausage: awk: can't open '/usr/libexec/datausage/sync.awk': No such file or directory
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: procd: /etc/rc.d/S99datausage: sh: write error: Broken pipe
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.notice: procd: /etc/rc.d/S99datausage: sh: write error: Broken pipe
+[Dec 19, 2026, 1:26:06 PM UTC] daemon.info: procd: - init complete -
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: exiting on receipt of SIGTERM
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.err: procd: Got unexpected signal 1
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: DNS service limited to local subnets
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: UBus support enabled: connected to system bus
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for test
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for onion
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for localhost
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for local
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for invalid
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for bind
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for lan
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for test
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for onion
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for localhost
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for local
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for invalid
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for bind
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for lan
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: read /etc/hosts - 12 names
+[Dec 19, 2026, 1:26:07 PM UTC] daemon.info: dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 1:26:15 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 1:26:22 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 1:26:38 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 1:26:54 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 1:27:07 PM UTC] cron.err: crond[3458]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: exiting on receipt of SIGTERM
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: DNS service limited to local subnets
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: UBus support enabled: connected to system bus
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for test
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for onion
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for localhost
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for local
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for invalid
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for bind
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for lan
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for test
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for onion
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for localhost
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for local
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for invalid
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for bind
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for lan
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: read /etc/hosts - 12 names
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[3873]: started, version 2.93 cache disabled
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[3873]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[3873]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 1:27:07 PM UTC] daemon.info: dnsmasq[3873]: read /etc/hosts - 6 names
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: DNS service limited to local subnets
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.warn: dnsmasq[4058]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: using only locally-known addresses for test
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: using only locally-known addresses for onion
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: using only locally-known addresses for localhost
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: using only locally-known addresses for local
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: using only locally-known addresses for invalid
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: using only locally-known addresses for bind
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: using only locally-known addresses for lan
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: read /etc/hosts - 12 names
+[Dec 19, 2026, 1:27:10 PM UTC] daemon.info: dnsmasq[4058]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 1:27:12 PM UTC] cron.err: crond[4525]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 1:27:19 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:27:19 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:27:19 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:30:00 PM UTC] cron.err: crond[4525]: USER root pid 4848 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 1:30:00 PM UTC] cron.err: crond[4525]: USER root pid 4849 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 1:31:48 PM UTC] authpriv.info: dropbear[5060]: Child connection from 192.168.123.120:34523
+[Dec 19, 2026, 1:31:51 PM UTC] authpriv.notice: dropbear[5060]: Password auth succeeded for 'root' from 192.168.123.120:34523
+[Dec 19, 2026, 1:32:43 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:32:43 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:32:43 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:35:00 PM UTC] cron.err: crond[4525]: USER root pid 5449 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 1:35:00 PM UTC] cron.err: crond[4525]: USER root pid 5450 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 1:35:21 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 1:40:00 PM UTC] cron.err: crond[4525]: USER root pid 5989 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 1:40:00 PM UTC] cron.err: crond[4525]: USER root pid 5990 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 1:42:30 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 1:42:50 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:42:50 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:42:50 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:02 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:02 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:02 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:27 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:27 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:27 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:33 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:33 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:43:33 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:45:00 PM UTC] cron.err: crond[4525]: USER root pid 6762 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 1:45:00 PM UTC] cron.err: crond[4525]: USER root pid 6763 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 1:45:33 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:45:33 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:45:33 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:45:38 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:45:38 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:45:38 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:47:01 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:47:01 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:47:01 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:47:25 PM UTC] kern.warn: [ 1300.652824] TCP: br-lan: Driver has suspect GRO implementation, TCP performance may be compromised.
+[Dec 19, 2026, 1:50:00 PM UTC] cron.err: crond[4525]: USER root pid 7403 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 1:50:00 PM UTC] cron.err: crond[4525]: USER root pid 7404 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 1:51:54 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 1:52:21 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:52:21 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:52:21 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:52:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:52:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:52:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 1:55:00 PM UTC] cron.err: crond[4525]: USER root pid 8084 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 1:55:00 PM UTC] cron.err: crond[4525]: USER root pid 8085 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 1:57:30 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:00:00 PM UTC] cron.err: crond[4525]: USER root pid 8625 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:00:00 PM UTC] cron.err: crond[4525]: USER root pid 8626 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:02:31 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:02:31 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:02:31 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:02:47 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:02:47 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:02:47 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:03:55 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:05:00 PM UTC] cron.err: crond[4525]: USER root pid 9297 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:05:00 PM UTC] cron.err: crond[4525]: USER root pid 9298 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:10:00 PM UTC] cron.err: crond[4525]: USER root pid 9802 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:10:00 PM UTC] cron.err: crond[4525]: USER root pid 9803 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:10:10 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:10 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:10 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:14 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:14 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:14 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:19 PM UTC] cron.err: crond[10081]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:10:19 PM UTC] daemon.info: dnsmasq[10322]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:10:19 PM UTC] daemon.info: dnsmasq[10322]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:10:19 PM UTC] daemon.info: dnsmasq[10322]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:10:19 PM UTC] daemon.info: dnsmasq[10322]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: DNS service limited to local subnets
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.warn: dnsmasq[10494]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: using only locally-known addresses for test
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: using only locally-known addresses for local
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:10:20 PM UTC] daemon.info: dnsmasq[10494]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:10:21 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:21 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:21 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:21 PM UTC] cron.err: crond[10965]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:10:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:10:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:11:05 PM UTC] cron.err: crond[11242]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:11:05 PM UTC] daemon.info: dnsmasq[11482]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:11:05 PM UTC] daemon.info: dnsmasq[11482]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:11:05 PM UTC] daemon.info: dnsmasq[11482]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:11:05 PM UTC] daemon.info: dnsmasq[11482]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: DNS service limited to local subnets
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.warn: dnsmasq[11648]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: using only locally-known addresses for test
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: using only locally-known addresses for local
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:11:06 PM UTC] daemon.info: dnsmasq[11648]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:11:08 PM UTC] cron.err: crond[12110]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:11:11 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:12:34 PM UTC] cron.err: crond[12411]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:12:35 PM UTC] daemon.info: dnsmasq[12651]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:12:35 PM UTC] daemon.info: dnsmasq[12651]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:12:35 PM UTC] daemon.info: dnsmasq[12651]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:12:35 PM UTC] daemon.info: dnsmasq[12651]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: DNS service limited to local subnets
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.warn: dnsmasq[12823]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: using only locally-known addresses for test
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: using only locally-known addresses for local
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:12:36 PM UTC] daemon.info: dnsmasq[12823]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:12:38 PM UTC] cron.err: crond[13282]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:13:54 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:13:54 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:13:54 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:13:58 PM UTC] cron.err: crond[13628]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[13869]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[13869]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[13869]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[13869]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: DNS service limited to local subnets
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.warn: dnsmasq[14039]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: using only locally-known addresses for test
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: using only locally-known addresses for local
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:13:59 PM UTC] daemon.info: dnsmasq[14039]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:14:00 PM UTC] cron.err: crond[14507]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:14:00 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:14:00 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:14:00 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:14:34 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:15:00 PM UTC] cron.err: crond[14507]: USER root pid 14655 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:15:00 PM UTC] cron.err: crond[14507]: USER root pid 14656 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:20:00 PM UTC] cron.err: crond[14507]: USER root pid 15215 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:20:00 PM UTC] cron.err: crond[14507]: USER root pid 15216 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:23:48 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:25:00 PM UTC] cron.err: crond[14507]: USER root pid 15700 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:25:00 PM UTC] cron.err: crond[14507]: USER root pid 15701 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:29:11 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:30:00 PM UTC] cron.err: crond[14507]: USER root pid 16177 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:30:00 PM UTC] cron.err: crond[14507]: USER root pid 16178 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:35:00 PM UTC] cron.err: crond[14507]: USER root pid 16663 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:35:00 PM UTC] cron.err: crond[14507]: USER root pid 16664 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:38:28 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:40:00 PM UTC] cron.err: crond[14507]: USER root pid 17133 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:40:00 PM UTC] cron.err: crond[14507]: USER root pid 17134 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:45:00 PM UTC] cron.err: crond[14507]: USER root pid 17656 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:45:00 PM UTC] cron.err: crond[14507]: USER root pid 17657 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:45:10 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:49:58 PM UTC] authpriv.info: dropbear[18205]: Child connection from 192.168.123.120:44237
+[Dec 19, 2026, 2:50:00 PM UTC] cron.err: crond[14507]: USER root pid 18210 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:50:00 PM UTC] cron.err: crond[14507]: USER root pid 18211 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:50:02 PM UTC] authpriv.notice: dropbear[18205]: Password auth succeeded for 'root' from 192.168.123.120:44237
+[Dec 19, 2026, 2:50:23 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:23 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:23 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:27 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:27 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:27 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:31 PM UTC] cron.err: crond[18470]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:50:32 PM UTC] daemon.info: dnsmasq[18711]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:50:32 PM UTC] daemon.info: dnsmasq[18711]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:50:32 PM UTC] daemon.info: dnsmasq[18711]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:50:32 PM UTC] daemon.info: dnsmasq[18711]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: DNS service limited to local subnets
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.warn: dnsmasq[18883]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: using only locally-known addresses for test
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: using only locally-known addresses for local
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:50:33 PM UTC] daemon.info: dnsmasq[18883]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:50:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:34 PM UTC] cron.err: crond[19354]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:50:54 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:54 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:54 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:50:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:02 PM UTC] cron.err: crond[19624]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:51:03 PM UTC] daemon.info: dnsmasq[19862]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:51:03 PM UTC] daemon.info: dnsmasq[19862]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:51:03 PM UTC] daemon.info: dnsmasq[19862]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:51:03 PM UTC] daemon.info: dnsmasq[19862]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: DNS service limited to local subnets
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.warn: dnsmasq[20038]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: using only locally-known addresses for test
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: using only locally-known addresses for local
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:51:04 PM UTC] daemon.info: dnsmasq[20038]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:51:05 PM UTC] cron.err: crond[20505]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:51:05 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:05 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:05 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:13 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:13 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:13 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:17 PM UTC] cron.err: crond[20755]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:51:18 PM UTC] daemon.info: dnsmasq[20996]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:51:18 PM UTC] daemon.info: dnsmasq[20996]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:51:18 PM UTC] daemon.info: dnsmasq[20996]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:51:18 PM UTC] daemon.info: dnsmasq[20996]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: DNS service limited to local subnets
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.warn: dnsmasq[21167]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: using only locally-known addresses for test
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: using only locally-known addresses for local
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:51:19 PM UTC] daemon.info: dnsmasq[21167]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:51:20 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:20 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:20 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:20 PM UTC] cron.err: crond[21641]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:51:24 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:24 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:24 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:28 PM UTC] cron.err: crond[21868]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22109]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22109]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22109]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22109]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: DNS service limited to local subnets
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.warn: dnsmasq[22281]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: using only locally-known addresses for test
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: using only locally-known addresses for local
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:51:29 PM UTC] daemon.info: dnsmasq[22281]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:51:30 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:30 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:30 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:31 PM UTC] cron.err: crond[22752]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:51:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:34 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:38 PM UTC] cron.err: crond[22982]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:51:39 PM UTC] daemon.info: dnsmasq[23221]: started, version 2.93 cache disabled
+[Dec 19, 2026, 2:51:39 PM UTC] daemon.info: dnsmasq[23221]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:51:39 PM UTC] daemon.info: dnsmasq[23221]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 2:51:39 PM UTC] daemon.info: dnsmasq[23221]: read /etc/hosts - 6 names
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: DNS service limited to local subnets
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.warn: dnsmasq[23395]: warning: ignoring resolv-file flag because no-resolv is set
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: using nameserver 127.0.0.1#15353
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: using only locally-known addresses for test
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: using only locally-known addresses for onion
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: using only locally-known addresses for localhost
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: using only locally-known addresses for local
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: using only locally-known addresses for invalid
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: using only locally-known addresses for bind
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: using only locally-known addresses for lan
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: read /etc/hosts - 12 names
+[Dec 19, 2026, 2:51:40 PM UTC] daemon.info: dnsmasq[23395]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 2:51:41 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:41 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:41 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 2:51:41 PM UTC] cron.err: crond[23865]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 2:52:38 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 2:55:00 PM UTC] cron.err: crond[23865]: USER root pid 24581 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 2:55:00 PM UTC] cron.err: crond[23865]: USER root pid 24582 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 2:58:54 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:00:00 PM UTC] cron.err: crond[23865]: USER root pid 25062 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:00:00 PM UTC] cron.err: crond[23865]: USER root pid 25063 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:02:24 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:05:00 PM UTC] cron.err: crond[23865]: USER root pid 25529 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:05:00 PM UTC] cron.err: crond[23865]: USER root pid 25530 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:10:00 PM UTC] cron.err: crond[23865]: USER root pid 26012 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:10:00 PM UTC] cron.err: crond[23865]: USER root pid 26013 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:10:32 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:15:00 PM UTC] cron.err: crond[23865]: USER root pid 26529 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:15:00 PM UTC] cron.err: crond[23865]: USER root pid 26530 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:15:46 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:20:00 PM UTC] cron.err: crond[23865]: USER root pid 27044 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:20:00 PM UTC] cron.err: crond[23865]: USER root pid 27045 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:21:09 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:24:30 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:25:00 PM UTC] cron.err: crond[23865]: USER root pid 27576 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:25:00 PM UTC] cron.err: crond[23865]: USER root pid 27577 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:30:00 PM UTC] cron.err: crond[23865]: USER root pid 28114 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:30:00 PM UTC] cron.err: crond[23865]: USER root pid 28115 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:34:24 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:35:00 PM UTC] cron.err: crond[23865]: USER root pid 28645 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:35:00 PM UTC] cron.err: crond[23865]: USER root pid 28646 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:38:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 3:38:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 3:38:59 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 3:40:00 PM UTC] cron.err: crond[23865]: USER root pid 29242 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:40:00 PM UTC] cron.err: crond[23865]: USER root pid 29243 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:40:36 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:45:00 PM UTC] cron.err: crond[23865]: USER root pid 29797 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:45:00 PM UTC] cron.err: crond[23865]: USER root pid 29798 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:46:07 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:47:45 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 3:47:45 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 3:47:45 PM UTC] daemon.err: uhttpd[2331]: luci.util.pcdata() has been replaced by luci.xml.pcdata() - Please update your code.
+[Dec 19, 2026, 3:47:58 PM UTC] auth.info: login[30160]: root login on 'ttyS0'
+[Dec 19, 2026, 3:48:39 PM UTC] cron.err: crond[30378]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 3:48:39 PM UTC] cron.err: crond[30464]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 3:48:45 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 3:50:00 PM UTC] cron.err: crond[30464]: USER root pid 30704 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:50:00 PM UTC] cron.err: crond[30464]: USER root pid 30705 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:52:45 PM UTC] daemon.info: dnsmasq[31476]: started, version 2.93 cache disabled
+[Dec 19, 2026, 3:52:45 PM UTC] daemon.info: dnsmasq[31476]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 3:52:45 PM UTC] daemon.info: dnsmasq[31476]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 3:52:45 PM UTC] daemon.info: dnsmasq[31476]: read /etc/hosts - 6 names
+[Dec 19, 2026, 3:52:47 PM UTC] cron.err: crond[32107]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 3:54:10 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 3:55:00 PM UTC] cron.err: crond[32107]: USER root pid 32433 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 3:55:00 PM UTC] cron.err: crond[32107]: USER root pid 32434 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 3:55:04 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 3:56:35 PM UTC] cron.err: crond[714]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: exiting on receipt of SIGTERM
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: started, version 2.93 cachesize 1000
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: DNS service limited to local subnets
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: UBus support enabled: connected to system bus
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for test
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for onion
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for localhost
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for local
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for invalid
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for bind
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for lan
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using nameserver 132.113.32.3#53
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for test
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for onion
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for localhost
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for local
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for invalid
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for bind
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: using only locally-known addresses for lan
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: read /etc/hosts - 12 names
+[Dec 19, 2026, 3:56:36 PM UTC] daemon.info: dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+[Dec 19, 2026, 3:56:37 PM UTC] cron.err: crond[1099]: crond (busybox 1.37.0) started, log level 7
+[Dec 19, 2026, 3:59:46 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:00:00 PM UTC] cron.err: crond[1099]: USER root pid 1535 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:00:00 PM UTC] cron.err: crond[1099]: USER root pid 1536 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:05:00 PM UTC] cron.err: crond[1099]: USER root pid 2176 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:05:00 PM UTC] cron.err: crond[1099]: USER root pid 2177 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:06:14 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:10:00 PM UTC] cron.err: crond[1099]: USER root pid 2802 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:10:00 PM UTC] cron.err: crond[1099]: USER root pid 2803 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:13:37 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:15:00 PM UTC] cron.err: crond[1099]: USER root pid 3316 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:15:00 PM UTC] cron.err: crond[1099]: USER root pid 3317 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:20:00 PM UTC] cron.err: crond[1099]: USER root pid 3636 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:20:00 PM UTC] cron.err: crond[1099]: USER root pid 3637 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:23:09 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:25:00 PM UTC] cron.err: crond[1099]: USER root pid 3964 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:25:00 PM UTC] cron.err: crond[1099]: USER root pid 3965 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:28:31 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:30:00 PM UTC] cron.err: crond[1099]: USER root pid 4285 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:30:00 PM UTC] cron.err: crond[1099]: USER root pid 4286 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:34:16 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:35:00 PM UTC] cron.err: crond[1099]: USER root pid 4613 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:35:00 PM UTC] cron.err: crond[1099]: USER root pid 4614 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:38:04 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:40:00 PM UTC] cron.err: crond[1099]: USER root pid 4934 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:40:00 PM UTC] cron.err: crond[1099]: USER root pid 4935 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:45:00 PM UTC] cron.err: crond[1099]: USER root pid 5264 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:45:00 PM UTC] cron.err: crond[1099]: USER root pid 5265 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:45:09 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:50:00 PM UTC] cron.err: crond[1099]: USER root pid 5577 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:50:00 PM UTC] cron.err: crond[1099]: USER root pid 5578 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:50:07 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 4:55:00 PM UTC] cron.err: crond[1099]: USER root pid 5897 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 4:55:00 PM UTC] cron.err: crond[1099]: USER root pid 5898 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 4:55:11 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:00:00 PM UTC] cron.err: crond[1099]: USER root pid 6227 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:00:00 PM UTC] cron.err: crond[1099]: USER root pid 6228 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:04:55 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:05:00 PM UTC] cron.err: crond[1099]: USER root pid 6551 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:05:00 PM UTC] cron.err: crond[1099]: USER root pid 6552 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:09:42 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:10:00 PM UTC] cron.err: crond[1099]: USER root pid 6877 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:10:00 PM UTC] cron.err: crond[1099]: USER root pid 6878 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:15:00 PM UTC] cron.err: crond[1099]: USER root pid 7189 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:15:00 PM UTC] cron.err: crond[1099]: USER root pid 7190 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:17:41 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:20:01 PM UTC] cron.err: crond[1099]: USER root pid 7520 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:20:01 PM UTC] cron.err: crond[1099]: USER root pid 7521 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:25:00 PM UTC] cron.err: crond[1099]: USER root pid 7831 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:25:00 PM UTC] cron.err: crond[1099]: USER root pid 7832 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:25:36 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:30:00 PM UTC] cron.err: crond[1099]: USER root pid 8163 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:30:00 PM UTC] cron.err: crond[1099]: USER root pid 8164 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:30:18 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:35:00 PM UTC] cron.err: crond[1099]: USER root pid 8454 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:35:00 PM UTC] cron.err: crond[1099]: USER root pid 8455 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:38:03 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:40:00 PM UTC] cron.err: crond[1099]: USER root pid 8728 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:40:00 PM UTC] cron.err: crond[1099]: USER root pid 8729 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:45:00 PM UTC] cron.err: crond[1099]: USER root pid 8993 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:45:00 PM UTC] cron.err: crond[1099]: USER root pid 8994 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:46:41 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:50:00 PM UTC] cron.err: crond[1099]: USER root pid 9259 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:50:00 PM UTC] cron.err: crond[1099]: USER root pid 9260 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:52:32 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:55:00 PM UTC] cron.err: crond[1099]: USER root pid 9660 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 5:55:00 PM UTC] cron.err: crond[1099]: USER root pid 9661 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 5:55:54 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 5:57:37 PM UTC] authpriv.warn: dispatcher.uc: luci: failed login on / for root from 192.168.123.120
+[Dec 19, 2026, 5:57:40 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 6:00:00 PM UTC] cron.err: crond[1099]: USER root pid 10071 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:00:00 PM UTC] cron.err: crond[1099]: USER root pid 10072 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:00:05 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 6:00:20 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:05:00 PM UTC] cron.err: crond[1099]: USER root pid 10517 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:05:00 PM UTC] cron.err: crond[1099]: USER root pid 10518 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:08:31 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:10:00 PM UTC] cron.err: crond[1099]: USER root pid 10774 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:10:00 PM UTC] cron.err: crond[1099]: USER root pid 10775 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:14:55 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:15:00 PM UTC] cron.err: crond[1099]: USER root pid 11080 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:15:00 PM UTC] cron.err: crond[1099]: USER root pid 11081 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:19:31 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:20:00 PM UTC] cron.err: crond[1099]: USER root pid 11345 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:20:00 PM UTC] cron.err: crond[1099]: USER root pid 11346 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:24:31 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:25:00 PM UTC] cron.err: crond[1099]: USER root pid 11619 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:25:00 PM UTC] cron.err: crond[1099]: USER root pid 11620 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:30:00 PM UTC] cron.err: crond[1099]: USER root pid 11884 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:30:00 PM UTC] cron.err: crond[1099]: USER root pid 11885 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:31:43 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:35:00 PM UTC] cron.err: crond[1099]: USER root pid 12158 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:35:00 PM UTC] cron.err: crond[1099]: USER root pid 12159 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:39:32 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:40:00 PM UTC] cron.err: crond[1099]: USER root pid 12423 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:40:00 PM UTC] cron.err: crond[1099]: USER root pid 12425 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:42:58 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:43:03 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 6:45:00 PM UTC] cron.err: crond[1099]: USER root pid 12782 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:45:00 PM UTC] cron.err: crond[1099]: USER root pid 12783 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:49:10 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 6:50:00 PM UTC] cron.err: crond[1099]: USER root pid 13066 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:50:00 PM UTC] cron.err: crond[1099]: USER root pid 13067 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:55:00 PM UTC] cron.err: crond[1099]: USER root pid 13381 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 6:55:00 PM UTC] cron.err: crond[1099]: USER root pid 13382 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 6:55:23 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:00:00 PM UTC] cron.err: crond[1099]: USER root pid 13701 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:00:00 PM UTC] cron.err: crond[1099]: USER root pid 13702 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:01:05 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:05:00 PM UTC] cron.err: crond[1099]: USER root pid 14018 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:05:00 PM UTC] cron.err: crond[1099]: USER root pid 14019 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:10:00 PM UTC] cron.err: crond[1099]: USER root pid 14348 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:10:00 PM UTC] cron.err: crond[1099]: USER root pid 14349 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:10:27 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:15:00 PM UTC] cron.err: crond[1099]: USER root pid 14667 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:15:00 PM UTC] cron.err: crond[1099]: USER root pid 14668 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:16:24 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:20:00 PM UTC] cron.err: crond[1099]: USER root pid 15174 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:20:00 PM UTC] cron.err: crond[1099]: USER root pid 15175 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:21:00 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:25:00 PM UTC] cron.err: crond[1099]: USER root pid 15441 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:25:00 PM UTC] cron.err: crond[1099]: USER root pid 15442 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:26:16 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:30:00 PM UTC] cron.err: crond[1099]: USER root pid 15723 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:30:00 PM UTC] cron.err: crond[1099]: USER root pid 15724 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:33:44 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on /admin/system/package-manager for root from 192.168.123.120
+[Dec 19, 2026, 7:34:31 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on /admin/system/package-manager for root from 192.168.123.120
+[Dec 19, 2026, 7:35:00 PM UTC] cron.err: crond[1099]: USER root pid 16385 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:35:00 PM UTC] cron.err: crond[1099]: USER root pid 16386 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:36:09 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:40:00 PM UTC] cron.err: crond[1099]: USER root pid 16666 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:40:00 PM UTC] cron.err: crond[1099]: USER root pid 16667 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:40:09 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:45:00 PM UTC] cron.err: crond[1099]: USER root pid 16948 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:45:00 PM UTC] cron.err: crond[1099]: USER root pid 16949 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:49:13 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:50:00 PM UTC] cron.err: crond[1099]: USER root pid 17207 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:50:00 PM UTC] cron.err: crond[1099]: USER root pid 17208 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:51:15 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on /admin/network/network for root from 192.168.123.120
+[Dec 19, 2026, 7:54:19 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 7:55:00 PM UTC] cron.err: crond[1099]: USER root pid 17549 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 7:55:00 PM UTC] cron.err: crond[1099]: USER root pid 17550 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 7:58:14 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:00:00 PM UTC] cron.err: crond[1099]: USER root pid 17815 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:00:00 PM UTC] cron.err: crond[1099]: USER root pid 17816 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:05:00 PM UTC] cron.err: crond[1099]: USER root pid 18089 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:05:00 PM UTC] cron.err: crond[1099]: USER root pid 18090 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:07:22 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:10:00 PM UTC] cron.err: crond[1099]: USER root pid 18399 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:10:00 PM UTC] cron.err: crond[1099]: USER root pid 18401 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:15:00 PM UTC] cron.err: crond[1099]: USER root pid 18700 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:15:00 PM UTC] cron.err: crond[1099]: USER root pid 18701 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:16:07 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:20:00 PM UTC] cron.err: crond[1099]: USER root pid 18959 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:20:00 PM UTC] cron.err: crond[1099]: USER root pid 18960 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:20:38 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:24:18 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:25:00 PM UTC] cron.err: crond[1099]: USER root pid 19803 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:25:00 PM UTC] cron.err: crond[1099]: USER root pid 19804 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:30:00 PM UTC] cron.err: crond[1099]: USER root pid 20079 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:30:00 PM UTC] cron.err: crond[1099]: USER root pid 20080 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:30:26 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:35:00 PM UTC] cron.err: crond[1099]: USER root pid 20380 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:35:00 PM UTC] cron.err: crond[1099]: USER root pid 20381 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:38:00 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:40:00 PM UTC] cron.err: crond[1099]: USER root pid 20711 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:40:00 PM UTC] cron.err: crond[1099]: USER root pid 20712 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:45:00 PM UTC] cron.err: crond[1099]: USER root pid 21030 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:45:00 PM UTC] cron.err: crond[1099]: USER root pid 21031 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:45:19 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:50:00 PM UTC] cron.err: crond[1099]: USER root pid 21366 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:50:00 PM UTC] cron.err: crond[1099]: USER root pid 21367 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:50:46 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 8:51:04 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 8:55:00 PM UTC] cron.err: crond[1099]: USER root pid 21762 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 8:55:00 PM UTC] cron.err: crond[1099]: USER root pid 21763 cmd /usr/sbin/capmon cron
+[Dec 19, 2026, 8:58:02 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:00:00 PM UTC] cron.err: crond[1099]: USER root pid 21789 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:02:24 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:05:00 PM UTC] cron.err: crond[1099]: USER root pid 21806 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:09:48 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:10:00 PM UTC] cron.err: crond[1099]: USER root pid 21834 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:15:00 PM UTC] cron.err: crond[1099]: USER root pid 21851 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:15:12 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:20:00 PM UTC] cron.err: crond[1099]: USER root pid 21877 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:22:55 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:25:00 PM UTC] cron.err: crond[1099]: USER root pid 21894 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:28:07 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:30:00 PM UTC] cron.err: crond[1099]: USER root pid 21911 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:32:07 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:35:00 PM UTC] cron.err: crond[1099]: USER root pid 21938 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:40:00 PM UTC] cron.err: crond[1099]: USER root pid 21955 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:41:05 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:45:00 PM UTC] cron.err: crond[1099]: USER root pid 21981 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:46:05 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 9:46:40 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 9:47:57 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 9:49:39 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 9:50:00 PM UTC] cron.err: crond[1099]: USER root pid 22217 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:53:14 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 9:55:00 PM UTC] cron.err: crond[1099]: USER root pid 22366 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 9:56:03 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:00:01 PM UTC] cron.err: crond[1099]: USER root pid 22940 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:00:53 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:05:00 PM UTC] cron.err: crond[1099]: USER root pid 22966 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:05:29 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:10:00 PM UTC] cron.err: crond[1099]: USER root pid 22983 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:15:00 PM UTC] cron.err: crond[1099]: USER root pid 23009 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:15:00 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:20:00 PM UTC] cron.err: crond[1099]: USER root pid 23026 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:22:28 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:22:32 PM UTC] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.123.120
+[Dec 19, 2026, 10:25:00 PM UTC] cron.err: crond[1099]: USER root pid 23692 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:26:37 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:30:00 PM UTC] cron.err: crond[1099]: USER root pid 23896 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:32:45 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:35:00 PM UTC] cron.err: crond[1099]: USER root pid 23917 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:36:35 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:40:00 PM UTC] cron.err: crond[1099]: USER root pid 23943 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:40:19 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:45:00 PM UTC] cron.err: crond[1099]: USER root pid 23960 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:47:01 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:50:00 PM UTC] cron.err: crond[1099]: USER root pid 23986 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:52:16 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 10:55:00 PM UTC] cron.err: crond[1099]: USER root pid 24003 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 10:58:39 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 11:00:00 PM UTC] cron.err: crond[1099]: USER root pid 24029 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 11:05:00 PM UTC] cron.err: crond[1099]: USER root pid 24046 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 11:06:00 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 11:09:56 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 11:10:00 PM UTC] cron.err: crond[1099]: USER root pid 24072 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 11:15:00 PM UTC] cron.err: crond[1099]: USER root pid 24089 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 11:18:03 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 11:20:00 PM UTC] cron.err: crond[1099]: USER root pid 24653 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 11:21:27 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 11:25:00 PM UTC] cron.err: crond[1099]: USER root pid 24849 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 11:26:50 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!
+[Dec 19, 2026, 11:30:00 PM UTC] cron.err: crond[1099]: USER root pid 24866 cmd /usr/sbin/datausage cron
+[Dec 19, 2026, 11:33:20 PM UTC] daemon.warn: odhcpd[2161]: No default route present, setting ra_lifetime to 0!</textarea><div style="padding-bottom: 20px"><button id="scrollUpButton" class="cbi-button cbi-button-neutral">Scroll to head</button></div></div></div>
+
+
+
+		</div>
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noopener noreferrer">
+					LuCI (HEAD detached at 128a7812) branch (26.180.75667~128a781)</a>
+				/
+				<a href="https://github.com/fullband7/openwrt-theme-foxhound" target="_blank" rel="noopener noreferrer" style="color:var(--footer-fhc)">
+					FoxHound Theme <span data-fh-version></span></a>
+			</span>
+			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="admin.html">Administration</a></li></ul>
+		</footer>
+		
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

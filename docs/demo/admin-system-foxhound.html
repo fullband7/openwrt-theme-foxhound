@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<title>OpenWrt - LuCI</title>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/cascade.css">
+		<link id="fh-theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/palette/dark.css">
+		<script src="luci-static/resources/theme-mode.js"></script>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/mobile.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/icons.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/passwall.css">
+		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
+		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
+		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
+		
+		
+		
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-system-foxhound">
+		<header>
+			<div class="left-head">
+				<a href="page.html">
+					<img src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/icons/logo.svg" id="theme-logo" alt="Main Logo">
+					<span>OpenWrt<p>OpenWRT - Wireless Freedom</p></span>
+				</a>
+			</div>
+		</header>
+
+		<div class="fh-toolbar" id="fhToolbar">
+			<div class="fh-toolbar-inner">
+				<div class="fh-search" id="fhSearch">
+					<span class="fh-search-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="m21 21-4.3-4.3"></path>
+						</svg>
+					</span>
+					<input type="text" id="fhSearchInput" class="fh-search-input" autocomplete="off" spellcheck="false" placeholder="Search..." aria-label="Search settings">
+					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
+					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
+				</div>
+
+				<div id="indicators" class="indi">
+				</div>
+			</div>
+		</div>
+		
+		<div class="menu-toggle">
+			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
+		</div>
+		<div class="menu-overlay" id="menuOverlay"></div>
+		<div class="main-wrapper">
+			<div class="nav-wrapper" id="sideMenu">
+				<div class="sticky-nav">
+					<ul class="nav fh-menu fh-menu-ready" id="topmenu" style="" data-fh-ready="1"><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-status" href="#" aria-expanded="false">Status</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-dashboard.html">Dashboard</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-overview.html">Overview</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-routesj.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-nftables.html">Firewall</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-logs.html">System Log</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-processes.html">Processes</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-channel-analysis.html">Channel Analysis</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-realtime.html">Realtime Graphs</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-trafficmanager.html">Traffic Manager</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown active fh-menu-item--active"><a class="fh-menu-link menu menu-system" href="#" aria-expanded="false">System</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-system.html">System</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-admin.html">Administration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-package-manager.html">Software</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-startup.html">Startup</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-crontab.html">Scheduled Tasks</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-attendedsysupgrade.html">Attended Sysupgrade</a></li><li class="fh-submenu-item active fh-submenu-item--active"><a class="fh-submenu-link" href="admin-system-foxhound.html">Theme Settings</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-flash.html">Backup / Flash Firmware</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Reboot</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-services" href="#" aria-expanded="false">Services</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-services-passwall2.html">PassWall 2</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-network" href="#" aria-expanded="false">Network</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-network.html">Interfaces</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-wireless.html">Wireless</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-routes.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dhcp.html">DHCP</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dns.html">DNS</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-diagnostics.html">Diagnostics</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-firewall.html">Firewall</a></li></ul></li><li class="fh-menu-item"><a class="fh-menu-link" href="#">Log out</a></li></ul>
+					<div class="taskbar-heading">Taskbar</div>
+					<ul class="taskbar" aria-label="Taskbar">
+						<li class="taskbar-item nav-syslog" data-menu-path="admin/status/logs">
+							<a href="admin-status-logs.html">System Log</a>
+						</li>
+						<li class="taskbar-item nav-software" data-menu-path="admin/system/package-manager">
+							<a href="admin-system-package-manager.html">Software</a>
+						</li>
+						<li class="taskbar-item nav-passwall" data-menu-path="admin/services/passwall2">
+							<a href="admin-services-passwall2.html">PassWall 2</a>
+						</li>
+					</ul>
+					<div class="nav-actions">
+						<span class="nav-reboot">
+							<a href="#">Reboot</a>
+						</span>
+						<span class="logout">
+							<a href="#">Log Out</a>
+						</span>
+					</div>
+				</div>
+			</div>
+			<div id="maincontent" class="container">
+
+
+				<noscript>
+					<div class="alert-message warning">
+						<h4>JavaScript required!</h4>
+						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+					</div>
+				</noscript>
+
+				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
+
+
+
+<ul class="cbi-tabmenu">
+    <li id="tab_logo" class="cbi-tab"><a href="#" data-fh-tab="logo">Customization</a></li>
+    <li id="tab_update" class="cbi-tab-disabled"><a href="#" data-fh-tab="update">Theme Update</a></li>
+</ul>
+
+<div id="container_logo" class="cbi-tabcontainer" style="display: block;">
+    <ul class="cbi-tabmenu">
+        <li id="subtab_theme" class="cbi-tab"><a href="#" data-fh-subtab="theme">Look &amp; Feel</a></li>
+        <li id="subtab_widget" class="cbi-tab-disabled"><a href="#" data-fh-subtab="widget">Widgets</a></li>
+    </ul>
+    <div id="subcontainer_theme" style="display: block;">
+
+<style>
+.cbi-map,.cbi-section{display:flow-root !important;clear:both !important;width:100% !important;}
+.cbi-map:not(.fh-tb) .cbi-section-node{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:20px !important;background:transparent !important;border:none !important;padding:10px 0 30px 0 !important;width:100% !important;clear:both !important;}
+.fh-tb .cbi-section-node{display:block !important;background:transparent !important;border:none !important;padding:10px 0 30px 0 !important;width:100% !important;clear:both !important;}
+.fh-tb-card{width:100% !important;box-sizing:border-box !important;}
+@media (max-width:700px){.cbi-map:not(.fh-tb) .cbi-section-node{grid-template-columns:minmax(0,1fr) !important;}}
+.cbi-value{background:var(--card-bg) !important;border:1px solid var(--upload-card-border) !important;border-radius:var(--fh-r-lg) !important;padding:0 !important;margin:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;box-shadow:0 4px 12px var(--upload-card-shadow) !important;transition:border-color var(--fh-dur) var(--fh-ease),box-shadow var(--fh-dur) var(--fh-ease) !important;}
+.cbi-value-header{border-bottom: 1px solid transparent;background-repeat: no-repeat;background-position: bottom;background-size: 100% 1px;background-image: linear-gradient(90deg,transparent,var(--fh-line) 12%,var(--fh-line) 88%,transparent);padding:14px 20px !important;font-size:15px !important;font-weight:600 !important;color:var(--value-header-color);margin:0 !important;width:100% !important;box-sizing:border-box !important;}
+.cbi-value-field{padding:20px !important;margin:0 !important;display:flex !important;flex-direction:column !important;gap:12px !important;flex-grow:1 !important;box-sizing:border-box !important;}
+#about_text_input + div,#theme_mode_select + div{margin-top:auto !important;}
+.fh-tb-card .cbi-value-field{gap:16px !important}
+.fh-tb-descr{margin:0;padding:0;font-size:15px;line-height:1.6;color:var(--card-label-color)}
+.fh-tb-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fh-tb-status{display:flex;align-items:center;gap:10px;min-width:0;font-size:12px;color:var(--card-label-color)}
+.fh-tb-dirty{color:var(--upload-note-color);font-weight:600}
+.fh-tb [hidden]{display:none !important}
+.fh-tb button{min-height:40px;margin:0}
+.fh-tb-btn-primary{background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)}
+.fh-tb-list{list-style:none;margin:0;padding:10px;display:flex;flex-direction:column;gap:8px;border:1px dashed var(--card-border);border-radius:10px;background:var(--fh-field-input-bg);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.fh-tb-item{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;box-sizing:border-box;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.fh-tb-item.fh-tb-dragging{position:relative;z-index:2;border-color:var(--card-primary);box-shadow:0 10px 24px var(--dragging-shadow-color)}
+.fh-tb-item.fh-tb-flash{border-color:var(--card-success);box-shadow:0 0 0 2px var(--card-success)}
+.fh-tb-item.fh-tb-missing{opacity:.75}
+.fh-tb-index{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;font-size:12px;font-weight:700;color:var(--card-title-color);background:var(--value-header-bg)}
+.fh-tb-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fh-tb-title{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;font-weight:600;color:var(--card-title-color)}
+.fh-tb-title-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fh-tb-path{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start;font-size:12px;font-family:monospace;color:var(--card-label-color)}
+.fh-tb-badge{flex:0 0 auto;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600;color:var(--warn-color-high);border:1px solid var(--warn-color-high)}
+.fh-tb-handle,.fh-tb-remove{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--card-label-color);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fh-tb-handle{cursor:grab;touch-action:none}
+.fh-tb-handle:active{cursor:grabbing}
+.fh-tb-list .fh-tb-handle,.fh-tb-list .fh-tb-remove{background:transparent;box-shadow:none}
+.fh-tb-list .fh-tb-handle:hover,.fh-tb-list .fh-tb-handle:focus-visible{background:var(--drag-handle-hover-bg)}
+.fh-tb-remove:hover,.fh-tb-remove:focus-visible{color:var(--button-remove)}
+.fh-tb-handle:focus-visible,.fh-tb-remove:focus-visible{outline:2px solid var(--card-primary);outline-offset:1px}
+.fh-tb-handle svg,.fh-tb-remove svg{width:16px;height:16px;fill:currentColor;stroke:none;pointer-events:none}
+.fh-tb-remove svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fh-tb-empty{margin:0;padding:22px 12px;text-align:center;font-size:13px;color:var(--card-label-color);border:1px dashed var(--card-border);border-radius:10px;background:var(--fh-field-input-bg)}
+.fh-tb-actions{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.fh-tb-modal{max-width:460px !important}
+.fh-tb-modal-title{margin:0 0 4px;font-size:18px;font-weight:700;color:var(--modal-color)}
+.fh-tb-modal-text{margin:0 0 12px;padding:0;font-size:13px;line-height:1.6;opacity:.8}
+.fh-tb-modal-label{display:block;margin-bottom:6px;font-size:13px;font-weight:600}
+.fh-tb-select{display:block;width:100%;min-height:40px;box-sizing:border-box}
+.fh-tb-modal-note{margin:8px 0 0;padding:0;font-size:12px;color:var(--upload-note-color)}
+.fh-upload-error{display:block !important;clear:both;width:100%;box-sizing:border-box;flex:0 0 100%;margin:12px 0 !important;padding:0 !important;color:var(--error-text-color);font-size:14px;font-weight:600;line-height:1.5;text-align:start}
+.fh-upload-error[hidden]{display:none !important}
+.fh-upload-btn[disabled]{opacity:.5;cursor:not-allowed}
+.fh-tb-modal .right{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+.fh-tb-modal button{min-height:40px}
+.fh-tb-modal-btn-primary{background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)}
+.fh-tb-modal-btn-primary[disabled]{opacity:.5;cursor:not-allowed}
+.cbi-value-field
+#fh-tb-count {font-size:15px}
+select {width:50%}
+html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
+@media (max-width:480px){.fh-tb-path{display:none}.fh-tb-actions{flex-direction:column-reverse;align-items:stretch;width:100%}.fh-tb-actions button{width:100%}}
+</style>
+<div class="cbi-map">
+    <div class="cbi-map-descr">
+	<span style="color:var(--upload-note-color);">Note :</span> Logos support PNG, JPG/JPEG, GIF and WEBP. Backgrounds support only JPG/JPEG.
+	</div>
+
+    <div class="cbi-section">
+        <div class="cbi-section-node">
+
+            <div class="cbi-value">
+            <div class="cbi-value-header">Header Bio</div>
+            <div class="cbi-value-field">
+       <input type="text" id="about_text_input" class="cbi-input-text" maxlength="30" style="width:100%;color:inherit" value="OpenWRT - Wireless Freedom">
+                <div style="margin-top: 8px;">
+                    <button type="button" id="save_about_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Apply Changes</button>
+                </div>
+            </div>
+            </div>
+
+            <div class="cbi-value">
+            <div class="cbi-value-header">Color Mode</div>
+            <div class="cbi-value-field">
+                <select id="theme_mode_select" class="cbi-input-select" data-current-palette="dark"><option value="dark" selected="">Dark</option><option value="light">Light</option><option value="tailwind">Tailwind</option></select>
+                <div style="margin-top: 8px;">
+                    <button type="button" id="theme_apply_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Apply</button>
+                </div>
+            </div>
+            </div>
+
+            <div class="cbi-value">
+                <div class="cbi-value-header">Header Logo</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_main_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_main_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cbi-value">
+                <div class="cbi-value-header">Login Page Logo</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_login_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_login_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cbi-value">
+                <div class="cbi-value-header">Dashboard Wallpaper</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_bg_main_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_bg_main_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cbi-value">
+                <div class="cbi-value-header">Login Wallpaper</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_bg_login_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_bg_login_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<div class="cbi-map fh-tb" id="fh-tb" data-items="admin/status/logs admin/system/package-manager admin/services/passwall2" data-max="16">
+    <div class="cbi-section">
+        <div class="cbi-section-node">
+            <div class="cbi-value fh-tb-card">
+                <div class="cbi-value-header">Taskbar</div>
+                <div class="cbi-value-field">
+                    <p class="fh-tb-descr">Choose which pages appear in the sidebar taskbar and drag the handle to change their order.</p>
+                    <div class="fh-tb-toolbar">
+                        <button type="button" id="fh-tb-add" class="cbi-button cbi-button-action fh-tb-btn-primary">+ Add new menu</button>
+                        <div class="fh-tb-status">
+                            <span id="fh-tb-dirty" class="fh-tb-dirty" hidden="">Unsaved changes</span>
+                            <span id="fh-tb-count" aria-live="polite">3 / 16</span>
+                        </div>
+                    </div>
+                    <ul id="fh-tb-list" class="fh-tb-list" aria-label="Taskbar items"><li class="fh-tb-item" data-path="admin/status/logs"><button type="button" class="fh-tb-handle" title="Drag to reorder" aria-label="Reorder: System Log"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg></button><span class="fh-tb-index">1</span><div class="fh-tb-text"><div class="fh-tb-title"><span class="fh-tb-title-text">System Log</span></div><div class="fh-tb-path">admin/status/logs</div></div><button type="button" class="fh-tb-remove" title="Remove" aria-label="Remove: System Log"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button></li><li class="fh-tb-item" data-path="admin/system/package-manager"><button type="button" class="fh-tb-handle" title="Drag to reorder" aria-label="Reorder: Software"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg></button><span class="fh-tb-index">2</span><div class="fh-tb-text"><div class="fh-tb-title"><span class="fh-tb-title-text">Software</span></div><div class="fh-tb-path">admin/system/package-manager</div></div><button type="button" class="fh-tb-remove" title="Remove" aria-label="Remove: Software"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button></li><li class="fh-tb-item" data-path="admin/services/passwall2"><button type="button" class="fh-tb-handle" title="Drag to reorder" aria-label="Reorder: PassWall 2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg></button><span class="fh-tb-index">3</span><div class="fh-tb-text"><div class="fh-tb-title"><span class="fh-tb-title-text">PassWall 2</span></div><div class="fh-tb-path">admin/services/passwall2</div></div><button type="button" class="fh-tb-remove" title="Remove" aria-label="Remove: PassWall 2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button></li></ul>
+                    <p id="fh-tb-empty" class="fh-tb-empty" hidden="">The taskbar is empty. Use "Add new menu" to add a page.</p>
+                    <div class="fh-tb-actions">
+                        <button type="button" id="fh-tb-save" class="cbi-button cbi-button-apply fh-tb-btn-primary">Save &amp; Apply</button>
+                        <button type="button" id="fh-tb-reset" class="cbi-button cbi-button-remove" style="color:var(--color-white)">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+    <div id="subcontainer_widget" style="display:none;">
+
+<style>
+.fh-widgets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:20px}
+.fh-widgets-grid .widget{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--fh-r-lg);box-shadow:var(--fh-shadow-1);overflow:visible;transition:opacity var(--fh-dur) var(--fh-ease),box-shadow var(--fh-dur) var(--fh-ease)}
+.fh-widgets-grid .widget-header{padding:14px 20px;border-bottom:1px solid transparent;background-image:linear-gradient(90deg,transparent,var(--fh-line) 12%,var(--fh-line) 88%,transparent);background-repeat:no-repeat;background-position:bottom;background-size:100% 1px;display:flex;align-items:center;gap:10px}
+.fh-widgets-grid .widget-icon{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.fh-widgets-grid .widget-icon.cpu{background:var(--card-primary)}
+.fh-widgets-grid .widget-icon.memory{background:var(--card-success)}
+.fh-widgets-grid .widget-icon.storage{background:var(--card-warning)}
+.fh-widgets-grid .widget-title{font-size:14px;font-weight:650;color:var(--card-title-color)}
+.fh-widgets-grid .widget-body{padding:14px 20px;min-height:56px;display:flex;align-items:flex-end;justify-content:flex-start}
+.fh-widget-card.fh-widget-disabled{opacity:.5}
+.fh-widget-toggle-btn{width:100%;box-sizing:border-box;background:var(--button-apply);border:1px solid var(--button-apply-border,transparent);color:var(--color-white);border-radius:var(--fh-r-sm);min-height:var(--fh-control-h);padding:0 16px;font-size:13px;font-weight:600;cursor:pointer;transition:filter var(--fh-dur) var(--fh-ease),background var(--fh-dur) var(--fh-ease)}
+.fh-widget-toggle-btn:hover{filter:brightness(1.12)}
+.fh-widget-toggle-btn[data-state="disabled"]{background:var(--button-remove);border-color:var(--button-remove)}
+.fh-widgets-savebar{display:flex;justify-content:flex-end;margin-top:10px}
+.fh-widgets-grid .fh-drag-handle{margin-left:auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;color:var(--card-label-color);cursor:grab;touch-action:none;user-select:none;flex-shrink:0}
+.fh-widgets-grid .fh-drag-handle:hover{background:var(--drag-handle-hover-bg)}
+.fh-widgets-grid .fh-drag-handle:active{cursor:grabbing}
+.fh-widget-card.fh-dragging{box-shadow:0 10px 24px var(--dragging-shadow-color);cursor:grabbing}
+html.fh-drag-cursor,html.fh-drag-cursor *{cursor:grabbing!important}
+.fh-widgets-grid.fh-drag-active .fh-widget-card{transition:transform .15s ease}
+@media (max-width:717px){.fh-widgets-grid{display:block}.fh-widgets-grid .widget{margin-bottom:10px}}
+</style>
+<div class="cbi-map">
+    <div class="cbi-map-descr">Choose which dashboard widgets are shown, and drag the handle to reorder them.</div>
+
+    <div class="fh-widgets-grid" id="fh-widget-settings-grid">
+        <div class="widget fh-widget-card" data-widget="cpu">
+            <div class="widget-header">
+                <span class="widget-icon cpu"></span>
+                <span class="widget-title">CPU Usage</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="cpu" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="memory">
+            <div class="widget-header">
+                <span class="widget-icon memory"></span>
+                <span class="widget-title">Memory</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="memory" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="storage">
+            <div class="widget-header">
+                <span class="widget-icon storage"></span>
+                <span class="widget-title">Storage</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="storage" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card fh-widget-disabled" data-widget="vpn">
+            <div class="widget-header">
+                <span class="widget-icon" style="background: var(--widget-icon-vpn); box-shadow: 0 0 8px var(--widget-icon-vpn);"></span>
+                <span class="widget-title">VPN Status</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="vpn" data-state="disabled">Disabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="temp">
+            <div class="widget-header">
+                <span class="widget-icon" style="background: var(--widget-icon-temp); box-shadow: 0 0 8px var(--widget-icon-temp);"></span>
+                <span class="widget-title">Temperature</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="temp" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="wireless">
+            <div class="widget-header">
+                <span class="widget-icon" style="background: var(--widget-icon-wireless); box-shadow: 0 0 8px var(--widget-icon-wireless);"></span>
+                <span class="widget-title">Wireless</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="wireless" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="network">
+            <div class="widget-header">
+                <span class="widget-icon" style="background: var(--widget-icon-network); box-shadow: 0 0 8px var(--widget-icon-network);"></span>
+                <span class="widget-title">Ethernet Ports</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="network" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fh-widgets-savebar">
+        <button type="button" id="fh-widgets-save-btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Save &amp; Apply</button>
+    </div>
+</div>
+
+
+    </div>
+</div>
+
+<div id="container_update" class="cbi-tabcontainer" style="display:none;">
+
+<style>
+.fh-patch-body code {background:none; color:var(--color-white)}
+.cbi-section svg > text {fill:var(--update-svg-text-color) !important; text-shadow:none !important;}
+.fh-page{color:var(--dashboard-text-color);padding:0 0 32px;max-width:900px}
+.fh-card{overflow:hidden;margin-bottom:10px}
+.fh-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.fh-card-body{padding:24px}
+.fh-check-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+.fh-check-btn{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 18px 0 12px;border:1px solid var(--update-cyan-border-a30);border-radius:10px;background:var(--update-check-btn-bg);color:var(--color-white);font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.2px;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.18);}
+.fh-check-btn:hover{border-color:var(--update-cyan-border-a30);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.18)}
+.fh-check-btn:focus-visible{outline:2px solid var(--primary-color-high);outline-offset:2px}
+.fh-check-btn:disabled{opacity:.6;cursor:progress}
+.fh-check-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-shrink:0}
+.fh-check-ico svg{display:block;width:18px;height:18px;background:none!important;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.fh-check-btn:hover:not(:disabled) .fh-check-ico svg{transform:rotate(180deg)}
+.fh-check-lbl{display:inline-block}
+.fh-btn-install{background:var(--success-upload-bg);border:1px solid var(--update-cyan-border-a45);color:var(--color-white);width:100%;justify-content:center;padding:14px 28px;font-size:16px;border-radius:12px;transition:all .25s}
+.fh-btn-install:hover{border-color:var(--update-cyan-border-a70)}
+.fh-status-box{border-radius:12px;padding:20px 24px;margin-bottom:16px}
+.fh-status-uptodate{background:var(--fh-update-bg);border:1px solid var(--update-status-ok-border)}
+.fh-status-update{background:var(--fhup-status);border:1px solid var(--update-status-pending-border)}
+.fh-status-error{background:var(--update-status-error-bg);border:1px solid var(--update-status-error-border)}
+.fh-status-icon{font-size:32px;margin-bottom:20px}
+.fh-status-title{font-size:18px;font-weight:700;margin-bottom:12px}
+.fh-status-sub{font-size:14px;color:var(--update-muted-text);margin-bottom:12px}
+.fh-manual span {font-size:18px;line-height:1.5}
+.fh-manual pre {margin-top:15px}
+.fh-ver-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px;background:var(--update-row-bg);border-radius:10px;padding:12px 16px;border:1px solid var(--update-row-border)}
+.fh-badge{border-radius:8px;padding:6px 14px;font-size:14px;font-weight:700;letter-spacing:.3px}
+.fh-badge-gray{background:var(--update-badge-gray-bg);border:1px solid var(--update-badge-border);color:var(--fhup-color)}
+.fh-badge-green{background:var(--update-badge-green-bg);border:1px solid var(--update-badge-green-border);color:var(--update-badge-green-color)}
+.fh-badge-cyan{background:var(--update-badge-cyan-bg);border:1px solid var(--update-badge-cyan-border);color:var(--widget-icon-vpn)}
+.fh-ver-label{font-size:11px;color:var(--update-dim-text);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.fh-arrow{color:var(--update-arrow-color);font-size:18px;margin:0 4px}
+.fh-patch-box{background:var(--update-row-bg);border:1px solid var(--update-patch-border);border-radius:12px;padding:20px 24px;margin-top:16px}
+.fh-patch-header{font-size:13px;font-weight:700;color:var(--update-dim-text);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.fh-patch-header span {color: var(--update-dim-text);}
+.fh-patch-ver{background:var(--update-badge-cyan-bg);border:1px solid var(--update-patch-ver-border);border-radius:6px;padding:3px 12px;font-size:14px;color:var(--widget-icon-vpn) !important;font-weight:700}
+.fh-patch-body{background:var(--update-row-bg);padding:15px;word-break:break-word;font-size:14px;color:var(--fhup-color);line-height:1.8;margin:0;font-family:inherit}
+.fh-patch-body code {color:var(--fhup-color)}
+.fhup-head{display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background:var(--update-row-bg);border-bottom:1px solid var(--update-badge-gray-bg)}
+.fh-output{font-family:'Fira Code',monospace;font-size:13px;color:var(--update-muted-text);white-space:pre-wrap;max-height:200px;overflow-y:auto;background:var(--update-output-bg);border-radius:8px;padding:14px 16px;margin-top:16px;border:1px solid var(--update-output-border)}
+.fh-fetching{color:var(--update-dim-text);font-size:14px;margin:12px 0 0;font-style:italic}
+.fh-spinner{width:16px;height:16px;border:2px solid var(--update-badge-border);border-top-color:var(--widget-icon-vpn);border-radius:50%;animation:fh-spin .75s linear infinite;display:inline-block;vertical-align:middle;margin-bottom:5px;}
+@keyframes fh-spin{to{transform:rotate(360deg)}}
+.fh-divider{margin:20px 0;border-top:1px solid var(--update-row-border)}
+.fh-md h2, .fh-md h3, .fh-md h1 {background:none !important;border-radius:0;border:none}
+.fh-md{padding:16px 20px;font-size:14px;line-height:1.65;color:var(--fhup-color);word-wrap:break-word; border-radius:6px;font-weight:700;}
+.fh-md>*:first-child{margin-top:0}
+.fh-md>*:last-child{margin-bottom:0}
+.fh-md h1,.fh-md h2{font-size:1.35em;font-weight:600;margin:20px 0 12px;padding-bottom:8px;color:var(--update-md-heading-color)}
+.fh-md h3{font-size:1.15em;font-weight:600;color:var(--update-md-heading-color)}
+.fh-md h4,.fh-md h5,.fh-md h6{font-size:1em;font-weight:600;margin:16px 0 8px;color:var(--update-md-heading-color)}
+.fh-md p{margin:0 0 12px; font-weight:700}
+.fh-md ul,.fh-md ol{margin:0 0 12px;padding-left:24px}
+.fh-md ul{list-style-type:disc}
+.fh-md ul ul{list-style-type:circle}
+.fh-md ul ul ul{list-style-type:square}
+.fh-md ol{list-style-type:decimal}
+.fh-md li{margin:4px 0;color:var(--fhup-color)}
+.fh-md li.fh-md-task{list-style:none;margin-left:-20px}
+.fh-md input[type=checkbox]{margin-right:6px;vertical-align:middle}
+.fh-md code{background:var(--update-md-code-bg);padding:.15em .4em;border-radius:6px;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;font-size:15px !important;color:var(--update-md-heading-color); font-weight:700}
+.fh-md pre{background:var(--update-md-pre-bg);border:1px solid var(--update-code-border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 12px}
+.fh-md pre code{background:none;padding:0;font-size:85%;color:var(--update-md-pre-code-color);line-height:1.5}
+.fh-md blockquote{margin:0 0 12px;padding:0 1em;color:var(--update-md-quote-color);border-left:.25em solid var(--update-md-quote-border)}
+.fh-md blockquote>*:last-child{margin-bottom:0}
+.fh-md a{color:var(--update-md-link-color);text-decoration:none}
+.fh-md a:hover{text-decoration:underline}
+.fh-md img{max-width:100%;border-radius:6px;margin:4px 0;display:block}
+.fh-md hr{height:1px;background:var(--update-code-border);border:0;margin:18px 0}
+.fh-md strong{font-weight:600;color:var(--update-md-heading-color)}
+.fh-md del{color:var(--update-md-quote-color)}
+</style>
+<div class="fh-page">
+  <div class="fh-card">
+    <div class="fh-card-body">
+      <div class="fh-check-row">
+        <button type="button" class="fh-check-btn" id="fh-check-btn">
+          <span id="fh-check-ico" class="fh-check-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.12 10.61A8 8 0 0 1 18.93 8M15.17 6.63L18.93 8L19.63 4.06M19.88 13.39A8 8 0 0 1 5.07 16M8.83 17.37L5.07 16L4.37 19.94"></path></svg></span>
+          <span id="fh-check-lbl" class="fh-check-lbl">Check for Update</span>
+        </button>
+      </div>
+      <div id="fh-fetching-msg" style="display:none" class="fh-fetching">Fetching releases page from GitHub…</div>
+      <div class="fh-divider"></div>
+      <div id="fh-status-area"></div>
+      <div id="fh-install-area" style="margin-top:20px"></div>
+
+      <div id="fh-ssh-box" style="display:none; position: relative; margin-top: 12px; border-radius: 6px; overflow: hidden;" data-copy-container="">
+        <div class="fhup-head">
+          <span style="font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px;display: flex; color:var(--fhup-color); align-items: center; gap: 6px;">
+            SSH
+          </span>
+          <button type="button" id="fh-copy-btn" style="display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: transparent; border:1px solid var(--update-badge-gray-bg); border-radius: 6px; color:var(--fhup-color); cursor: pointer; font-size: 12px; font-family: inherit;">
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <pre class="fh-patch-body" style="margin: 0; padding: 16px;color: var(--update-md-pre-code-color); font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; border-radius: 0; border: none;"><code data-copy-target="">wget -qO /tmp/foxhound-installer.sh https://raw.githubusercontent.com/fullband7/openwrt-theme-foxhound/main/installer.sh &amp;&amp; sh /tmp/foxhound-installer.sh; rm -f /tmp/foxhound-installer.sh</code></pre>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+
+
+
+
+		</div>
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noopener noreferrer">
+					LuCI (HEAD detached at 128a7812) branch (26.180.75667~128a781)</a>
+				/
+				<a href="https://github.com/fullband7/openwrt-theme-foxhound" target="_blank" rel="noopener noreferrer" style="color:var(--footer-fhc)">
+					FoxHound Theme <span data-fh-version></span></a>
+			</span>
+			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="admin.html">Administration</a></li></ul>
+		</footer>
+		
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
+(function(){
+    "use strict";
+    var STORAGE_KEY = "foxhound_theme_mode";
+    function currentMode(){
+        try { return localStorage.getItem(STORAGE_KEY) || "dark"; } catch (e) { return "dark"; }
+    }
+    function showModal(title, message, cls){
+        var overlay = document.getElementById("modal_overlay");
+        var modal = overlay ? overlay.querySelector(".modal") : null;
+        if (!modal) return;
+        modal.className = "modal" + (cls ? " " + cls : "");
+        modal.textContent = "";
+        var heading = document.createElement("h4");
+        heading.textContent = title;
+        var text = document.createElement("p");
+        text.className = cls === "success-upload" ? "cbi-margin-bottom spinning" : "cbi-margin-bottom";
+        text.textContent = message;
+        modal.appendChild(heading);
+        modal.appendChild(text);
+        document.body.classList.add("modal-overlay-active");
+    }
+    document.addEventListener("DOMContentLoaded", function(){
+        var select = document.getElementById("theme_mode_select");
+        if (select) select.value = currentMode();
+        var btn = document.getElementById("theme_apply_btn");
+        if (!btn) return;
+        btn.addEventListener("click", function(){
+            var mode = select ? select.value : "dark";
+            try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+            if (typeof window.fhApplyTheme === "function") window.fhApplyTheme();
+            showModal("Success", "Theme updated! Reloading...", "success-upload");
+            setTimeout(function(){
+                window.location.replace(window.location.pathname + "?t=" + Date.now());
+            }, 900);
+        });
+    });
+})();
+</script>
+	</body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<title>OpenWrt - LuCI</title>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/cascade.css">
+		<link id="fh-theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/palette/dark.css">
+		<script src="luci-static/resources/theme-mode.js"></script>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/mobile.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/icons.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/passwall.css">
+		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
+		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
+		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
+		
+		
+		
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-status-realtime-load">
+		<header>
+			<div class="left-head">
+				<a href="page.html">
+					<img src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/icons/logo.svg" id="theme-logo" alt="Main Logo">
+					<span>OpenWrt<p>OpenWRT - Wireless Freedom</p></span>
+				</a>
+			</div>
+		</header>
+
+		<div class="fh-toolbar" id="fhToolbar">
+			<div class="fh-toolbar-inner">
+				<div class="fh-search" id="fhSearch">
+					<span class="fh-search-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="m21 21-4.3-4.3"></path>
+						</svg>
+					</span>
+					<input type="text" id="fhSearchInput" class="fh-search-input" autocomplete="off" spellcheck="false" placeholder="Search..." aria-label="Search settings">
+					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
+					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
+				</div>
+
+				<div id="indicators" class="indi" style="display: flex;">
+				<span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
+			</div>
+		</div>
+		
+		<div class="menu-toggle">
+			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
+		</div>
+		<div class="menu-overlay" id="menuOverlay"></div>
+		<div class="main-wrapper">
+			<div class="nav-wrapper" id="sideMenu">
+				<div class="sticky-nav">
+					<ul class="nav fh-menu fh-menu-ready" id="topmenu" style="" data-fh-ready="1"><li class="fh-menu-item dropdown fh-menu-item--dropdown active fh-menu-item--active"><a class="fh-menu-link menu menu-status" href="#" aria-expanded="false">Status</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-dashboard.html">Dashboard</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-overview.html">Overview</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-routesj.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-nftables.html">Firewall</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-logs.html">System Log</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-processes.html">Processes</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-channel-analysis.html">Channel Analysis</a></li><li class="fh-submenu-item active fh-submenu-item--active"><a class="fh-submenu-link" href="admin-status-realtime.html">Realtime Graphs</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-trafficmanager.html">Traffic Manager</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-system" href="#" aria-expanded="false">System</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-system.html">System</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-admin.html">Administration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-package-manager.html">Software</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-startup.html">Startup</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-crontab.html">Scheduled Tasks</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-attendedsysupgrade.html">Attended Sysupgrade</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-foxhound.html">Theme Settings</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-flash.html">Backup / Flash Firmware</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Reboot</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-services" href="#" aria-expanded="false">Services</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-services-passwall2.html">PassWall 2</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-network" href="#" aria-expanded="false">Network</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-network.html">Interfaces</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-wireless.html">Wireless</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-routes.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dhcp.html">DHCP</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dns.html">DNS</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-diagnostics.html">Diagnostics</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-firewall.html">Firewall</a></li></ul></li><li class="fh-menu-item"><a class="fh-menu-link" href="#">Log out</a></li></ul>
+					<div class="taskbar-heading">Taskbar</div>
+					<ul class="taskbar" aria-label="Taskbar">
+						<li class="taskbar-item nav-syslog" data-menu-path="admin/status/logs">
+							<a href="admin-status-logs.html">System Log</a>
+						</li>
+						<li class="taskbar-item nav-software" data-menu-path="admin/system/package-manager">
+							<a href="admin-system-package-manager.html">Software</a>
+						</li>
+						<li class="taskbar-item nav-passwall" data-menu-path="admin/services/passwall2">
+							<a href="admin-services-passwall2.html">PassWall 2</a>
+						</li>
+					</ul>
+					<div class="nav-actions">
+						<span class="nav-reboot">
+							<a href="#">Reboot</a>
+						</span>
+						<span class="logout">
+							<a href="#">Log Out</a>
+						</span>
+					</div>
+				</div>
+			</div>
+			<div id="maincontent" class="container">
+
+
+				<noscript>
+					<div class="alert-message warning">
+						<h4>JavaScript required!</h4>
+						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+					</div>
+				</noscript>
+
+				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-load fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-status-realtime-load.html">Load</a></li><li class="tabmenu-item-bandwidth fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-realtime-bandwidth.html">Bandwidth</a></li><li class="tabmenu-item-wireless fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-realtime-wireless.html">Wireless</a></li><li class="tabmenu-item-connections fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-status-realtime-connections.html">Connections</a></li></ul></div>
+
+
+
+<div id="view"><div class="cbi-map" id="map"><h2>System load</h2><div class="cbi-map-descr">Load Average is a metric that is used by Linux to keep track of system resources.</div><div class="cbi-section"><div style="width:100%;height:300px;border:1px solid #000;background:#fff"><svg width="100%" height="100%" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<polyline id="load01" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,209 750,224 755,224 760,224 765,224 770,224 775,224 780,224 785,224 790,224 795,224 800,120 805,135 810,135 815,135 820,135 825,135 830,30 835,30 840,30 845,30 850,30 855,30 860,45 865,45 870,45 875,45 880,45 885,60 890,60 895,298 900,298 905,298 910,298 915,298 920,298 925,298 930,298 935,298 940,298 945,298 950,224 955,224 960,224 965,224 970,224 975,224 980,224 985,224 990,224 995,224 1000,239 1005,239 1010,239 1015,239 1020,239 1025,239 1030,239 1035,239 1040,239 1040,298" style="fill:#ff0000;fill-opacity:0.4;stroke:#ff0000;stroke-width:1"></polyline>
+	<polyline id="load05" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,284 750,284 755,284 760,284 765,284 770,284 775,284 780,284 785,284 790,284 795,284 800,239 805,239 810,239 815,239 820,239 825,239 830,224 835,224 840,224 845,224 850,224 855,224 860,224 865,224 870,224 875,224 880,224 885,224 890,224 895,298 900,298 905,298 910,298 915,298 920,298 925,298 930,298 935,298 940,298 945,298 950,284 955,284 960,284 965,284 970,284 975,284 980,284 985,284 990,284 995,284 1000,284 1005,284 1010,284 1015,284 1020,284 1025,284 1030,284 1035,284 1040,284 1040,298" style="fill:#ff6600;fill-opacity:0.4;stroke:#ff6600;stroke-width:1"></polyline>
+	<polyline id="load15" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,298 750,298 755,298 760,298 765,298 770,298 775,298 780,298 785,298 790,298 795,298 800,284 805,284 810,284 815,284 820,284 825,284 830,284 835,284 840,284 845,284 850,284 855,284 860,284 865,284 870,284 875,284 880,284 885,284 890,284 895,298 900,298 905,298 910,298 915,298 920,298 925,298 930,298 935,298 940,298 945,298 950,298 955,298 960,298 965,298 970,298 975,298 980,298 985,298 990,298 995,298 1000,298 1005,298 1010,298 1015,298 1020,298 1025,298 1030,298 1035,298 1040,298 1040,298" style="fill:#ffaa00;fill-opacity:0.4;stroke:#ffaa00;stroke-width:1"></polyline>
+
+	<line x1="0" y1="25%" x2="100%" y2="25%" style="stroke:black;stroke-width:0.1"></line>
+	<text id="label_75" x="20" y="24%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.15</text>
+
+	<line x1="0" y1="50%" x2="100%" y2="50%" style="stroke:black;stroke-width:0.1"></line>
+	<text id="label_50" x="20" y="49%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.10</text>
+
+	<line x1="0" y1="75%" x2="100%" y2="75%" style="stroke:black;stroke-width:0.1"></line>
+	<text id="label_25" x="20" y="74%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.05</text>
+<line x1="140" y1="0" x2="140" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="145" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">3m</text><line x1="440" y1="0" x2="440" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="445" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">2m</text><line x1="740" y1="0" x2="740" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="745" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">1m</text></svg></div><div class="right"><small id="scale">(3 minute window, 3 second interval)</small></div><br><table class="table" style="width:100%;table-layout:fixed"><tbody><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #f00">1 Minute Load:</strong></td><td class="td" id="lb_load01_cur">0.04</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load01_avg">0.07</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load01_peak">0.18</td></tr><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #f60">5 Minute Load:</strong></td><td class="td" id="lb_load05_cur">0.01</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load05_avg">0.02</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load05_peak">0.05</td></tr><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #fa0">15 Minute Load:</strong></td><td class="td" id="lb_load15_cur">0.00</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load15_avg">0.00</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load15_peak">0.01</td></tr></tbody></table></div></div></div>
+
+
+
+		</div>
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noopener noreferrer">
+					LuCI (HEAD detached at 128a7812) branch (26.180.75667~128a781)</a>
+				/
+				<a href="https://github.com/fullband7/openwrt-theme-foxhound" target="_blank" rel="noopener noreferrer" style="color:var(--footer-fhc)">
+					FoxHound Theme <span data-fh-version></span></a>
+			</span>
+			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="admin.html">Administration</a></li></ul>
+		</footer>
+		
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<title>OpenWrt - LuCI</title>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/cascade.css">
+		<link id="fh-theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/palette/dark.css">
+		<script src="luci-static/resources/theme-mode.js"></script>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/mobile.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/icons.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/passwall.css">
+		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
+		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
+		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
+		
+		
+		
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-system-startup">
+		<header>
+			<div class="left-head">
+				<a href="page.html">
+					<img src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/icons/logo.svg" id="theme-logo" alt="Main Logo">
+					<span>OpenWrt<p>OpenWRT - Wireless Freedom</p></span>
+				</a>
+			</div>
+		</header>
+
+		<div class="fh-toolbar" id="fhToolbar">
+			<div class="fh-toolbar-inner">
+				<div class="fh-search" id="fhSearch">
+					<span class="fh-search-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="m21 21-4.3-4.3"></path>
+						</svg>
+					</span>
+					<input type="text" id="fhSearchInput" class="fh-search-input" autocomplete="off" spellcheck="false" placeholder="Search..." aria-label="Search settings">
+					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
+					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
+				</div>
+
+				<div id="indicators" class="indi">
+				</div>
+			</div>
+		</div>
+		
+		<div class="menu-toggle">
+			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
+		</div>
+		<div class="menu-overlay" id="menuOverlay"></div>
+		<div class="main-wrapper">
+			<div class="nav-wrapper" id="sideMenu">
+				<div class="sticky-nav">
+					<ul class="nav fh-menu fh-menu-ready" id="topmenu" style="" data-fh-ready="1"><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-status" href="#" aria-expanded="false">Status</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-dashboard.html">Dashboard</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-overview.html">Overview</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-routesj.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-nftables.html">Firewall</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-logs.html">System Log</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-processes.html">Processes</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-channel-analysis.html">Channel Analysis</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-realtime.html">Realtime Graphs</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-trafficmanager.html">Traffic Manager</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown active fh-menu-item--active"><a class="fh-menu-link menu menu-system" href="#" aria-expanded="false">System</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-system.html">System</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-admin.html">Administration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-package-manager.html">Software</a></li><li class="fh-submenu-item active fh-submenu-item--active"><a class="fh-submenu-link" href="admin-system-startup.html">Startup</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-crontab.html">Scheduled Tasks</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-attendedsysupgrade.html">Attended Sysupgrade</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-foxhound.html">Theme Settings</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-flash.html">Backup / Flash Firmware</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Reboot</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-services" href="#" aria-expanded="false">Services</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-services-passwall2.html">PassWall 2</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-network" href="#" aria-expanded="false">Network</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-network.html">Interfaces</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-wireless.html">Wireless</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-routes.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dhcp.html">DHCP</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dns.html">DNS</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-diagnostics.html">Diagnostics</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-firewall.html">Firewall</a></li></ul></li><li class="fh-menu-item"><a class="fh-menu-link" href="#">Log out</a></li></ul>
+					<div class="taskbar-heading">Taskbar</div>
+					<ul class="taskbar" aria-label="Taskbar">
+						<li class="taskbar-item nav-syslog" data-menu-path="admin/status/logs">
+							<a href="admin-status-logs.html">System Log</a>
+						</li>
+						<li class="taskbar-item nav-software" data-menu-path="admin/system/package-manager">
+							<a href="admin-system-package-manager.html">Software</a>
+						</li>
+						<li class="taskbar-item nav-passwall" data-menu-path="admin/services/passwall2">
+							<a href="admin-services-passwall2.html">PassWall 2</a>
+						</li>
+					</ul>
+					<div class="nav-actions">
+						<span class="nav-reboot">
+							<a href="#">Reboot</a>
+						</span>
+						<span class="logout">
+							<a href="#">Log Out</a>
+						</span>
+					</div>
+				</div>
+			</div>
+			<div id="maincontent" class="container">
+
+
+				<noscript>
+					<div class="alert-message warning">
+						<h4>JavaScript required!</h4>
+						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+					</div>
+				</noscript>
+
+				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
+
+
+
+<div id="view"><div><h2>Startup</h2><ul class="cbi-tabmenu"><li class="cbi-tab" data-tab="init"><a href="#">Initscripts</a></li><li class="cbi-tab-disabled" data-tab="rc"><a href="#">Local Startup</a></li></ul><div data-initialized="true"><div data-tab="init" data-tab-title="Initscripts" data-tab-active="true"><p>You can enable or disable installed init scripts here. Changes will be applied after a device reboot.<br><strong>Warning: If you disable essential init scripts like "network", your device might become inaccessible!</strong></p><table class="table" data-idref="bddb1f32"><tbody><tr class="tr table-titles"><th class="th" data-sortable-row="true">Start priority</th><th class="th" data-sortable-row="true">Initscript</th><th class="th nowrap cbi-section-actions"></th></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">00</td><td class="td" data-title="Initscript">sysfixtime</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">00</td><td class="td" data-title="Initscript">urngd</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">10</td><td class="td" data-title="Initscript">boot</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">10</td><td class="td" data-title="Initscript">system</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">11</td><td class="td" data-title="Initscript">sysctl</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">11</td><td class="td" data-title="Initscript">sysfsutils</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">12</td><td class="td" data-title="Initscript">log</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">12</td><td class="td" data-title="Initscript">rpcd</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">19</td><td class="td" data-title="Initscript">dnsmasq</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">19</td><td class="td" data-title="Initscript">dropbear</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">19</td><td class="td" data-title="Initscript">firewall</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">19</td><td class="td" data-title="Initscript">wpad</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">20</td><td class="td" data-title="Initscript">network</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">25</td><td class="td" data-title="Initscript">packet_steering</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">28</td><td class="td" data-title="Initscript">lm-sensors</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">30</td><td class="td" data-title="Initscript">radius</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">35</td><td class="td" data-title="Initscript">odhcpd</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">50</td><td class="td" data-title="Initscript">cron</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">50</td><td class="td" data-title="Initscript">uhttpd</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">80</td><td class="td" data-title="Initscript">ucitrack</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">94</td><td class="td" data-title="Initscript">gpio_switch</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">95</td><td class="td" data-title="Initscript">done</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">96</td><td class="td" data-title="Initscript">led</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">98</td><td class="td" data-title="Initscript">sysntpd</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">99</td><td class="td" data-title="Initscript">urandom_seed</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">99</td><td class="td" data-title="Initscript">datausage</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Start priority">99</td><td class="td" data-title="Initscript">passwall2</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Start priority">99</td><td class="td" data-title="Initscript">passwall2_server</td><td class="td nowrap cbi-section-actions"><div><button class="btn cbi-button-positive">Enabled</button><button class="btn cbi-button-action">Start</button><button class="btn cbi-button-action">Restart</button><button class="btn cbi-button-action">Reload</button><button class="btn cbi-button-action">Stop</button></div></td></tr></tbody></table></div><div data-tab="rc" data-tab-title="Local Startup"><p>This is the content of /etc/rc.local. Insert your own commands here (in front of 'exit 0') to execute them at the end of the boot process.</p><p><textarea style="width:100%" rows="20"># Put your custom commands here that should be executed once
+# the system init finished. By default this file does nothing.
+
+exit 0
+</textarea></p><div class="cbi-page-actions"><button class="btn cbi-button-save">Save</button></div></div></div></div></div>
+
+
+
+		</div>
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noopener noreferrer">
+					LuCI (HEAD detached at 128a7812) branch (26.180.75667~128a781)</a>
+				/
+				<a href="https://github.com/fullband7/openwrt-theme-foxhound" target="_blank" rel="noopener noreferrer" style="color:var(--footer-fhc)">
+					FoxHound Theme <span data-fh-version></span></a>
+			</span>
+			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="admin.html">Administration</a></li></ul>
+		</footer>
+		
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>
