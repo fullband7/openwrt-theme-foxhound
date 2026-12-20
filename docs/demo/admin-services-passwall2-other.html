@@ -1,17 +1,17 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en"><head>
 		<meta charset="utf-8">
 		<title>OpenWrt - LuCI</title>
 		<meta name="viewport" content="initial-scale=1.0">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/cascade.css">
 		<link id="fh-theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/palette/dark.css">
-		<script src="luci-static/resources/theme-mode.js"></script>
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/mobile.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/icons.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/css/passwall.css">
+		<link rel="stylesheet" href="luci-static/resources/nodes.css">
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo_48.png" sizes="48x48">
 		<link rel="icon" href="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/logo.svg" sizes="any">
-		<script src="https://cdn.jsdelivr.net/gh/fullband7/openwrt-theme-foxhound@main/luci-theme-foxhound/htdocs/luci-static/foxhound/resources/js/backbone.js"></script>
-	</head>
+		</head>
 
 	<body class="lang_en " data-page="admin-services-passwall2-other">
 		<header>
@@ -41,7 +41,6 @@
 				</div>
 			</div>
 		</div>
-		
 		<div class="menu-toggle">
 			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
 		</div>
@@ -49,7 +48,7 @@
 		<div class="main-wrapper">
 			<div class="nav-wrapper" id="sideMenu">
 				<div class="sticky-nav">
-					<ul class="nav fh-menu fh-menu-ready" id="topmenu" style="" data-fh-ready="1"><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-status" href="#" aria-expanded="false">Status</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="index.html">Dashboard</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-overview.html">Overview</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-routesj.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-nftables.html">Firewall</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-logs.html">System Log</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-processes.html">Processes</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-channel-analysis.html">Channel Analysis</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-realtime.html">Realtime Graphs</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-system" href="#" aria-expanded="false">System</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-system.html">System</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-admin.html">Administration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-package-manager.html">Software</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-startup.html">Startup</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-crontab.html">Scheduled Tasks</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-attendedsysupgrade.html">Attended Sysupgrade</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-foxhound.html">Theme Settings</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-flash.html">Backup / Flash Firmware</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Reboot</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown active fh-menu-item--active"><a class="fh-menu-link menu menu-services" href="#" aria-expanded="false">Services</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item active fh-submenu-item--active"><a class="fh-submenu-link" href="admin-services-passwall2.html">PassWall 2</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-network" href="#" aria-expanded="false">Network</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-network.html">Interfaces</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-wireless.html">Wireless</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-routes.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dhcp.html">DHCP</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dns.html">DNS</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-diagnostics.html">Diagnostics</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-firewall.html">Firewall</a></li></ul></li><li class="fh-menu-item"><a class="fh-menu-link" href="#">Log out</a></li></ul>
+					<ul class="nav fh-menu" id="topmenu" style=""><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-status" href="#" aria-expanded="false">Status</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="index.html">Dashboard</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-overview.html">Overview</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-routesj.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-nftables.html">Firewall</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-logs.html">System Log</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-processes.html">Processes</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-channel-analysis.html">Channel Analysis</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-realtime.html">Realtime Graphs</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-system" href="#" aria-expanded="false">System</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-system.html">System</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-admin.html">Administration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-package-manager.html">Software</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-startup.html">Startup</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-crontab.html">Scheduled Tasks</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-attendedsysupgrade.html">Attended Sysupgrade</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-foxhound.html">Theme Settings</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-flash.html">Backup / Flash Firmware</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Reboot</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown active fh-menu-item--active"><a class="fh-menu-link menu menu-services" href="#" aria-expanded="false">Services</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item active fh-submenu-item--active"><a class="fh-submenu-link" href="admin-services-passwall2.html">PassWall 2</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-network" href="#" aria-expanded="false">Network</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-network.html">Interfaces</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-wireless.html">Wireless</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-routes.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dhcp.html">DHCP</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dns.html">DNS</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-diagnostics.html">Diagnostics</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-firewall.html">Firewall</a></li></ul></li><li class="fh-menu-item"><a class="fh-menu-link" href="#">Log out</a></li></ul>
 					<div class="taskbar-heading">Taskbar</div>
 					<ul class="taskbar" aria-label="Taskbar">
 						<li class="taskbar-item nav-syslog" data-menu-path="admin/status/logs">
@@ -74,7 +73,6 @@
 			</div>
 			<div id="maincontent" class="container">
 
-
 				<noscript>
 					<div class="alert-message warning">
 						<h4>JavaScript required!</h4>
@@ -82,16 +80,9 @@
 					</div>
 				</noscript>
 
-				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-settings fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-settings.html">Basic Settings</a></li><li class="tabmenu-item-node_list fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-list.html">Node List</a></li><li class="tabmenu-item-node_subscribe fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-subscribe.html">Node Subscribe</a></li><li class="tabmenu-item-other fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-services-passwall2-other.html">Other Settings</a></li><li class="tabmenu-item-app_update fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-app-update.html">App Update</a></li><li class="tabmenu-item-rule fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-rule.html">Rule Manage</a></li><li class="tabmenu-item-geoview fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-geoview.html">Geo View</a></li><li class="tabmenu-item-acl fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-acl.html">Access control</a></li><li class="tabmenu-item-server fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-server.html">Server-Side</a></li><li class="tabmenu-item-log fh-tabmenu-item"><a class="fh-tabmenu-link" href="#">Runtime Logs</a></li></ul></div>
-
-
-
-
-
-
-<form method="post" name="cbi" action="#" enctype="multipart/form-data" data-strings="{&quot;path&quot;:{&quot;resource&quot;:&quot;\/luci-static\/resources&quot;,&quot;browser&quot;:&quot;\/cgi-bin\/luci\/admin\/filebrowser&quot;},&quot;label&quot;:{&quot;choose&quot;:&quot;-- Please choose --&quot;,&quot;custom&quot;:&quot;-- custom --&quot;}}">
+				 <div class="fh-tabmenu-wrap" id="tabmenu" style=""><ul class="tabs fh-tabmenu"><li class="tabmenu-item-settings fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-settings.html">Basic Settings</a></li><li class="tabmenu-item-node_list fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-list.html">Node List</a></li><li class="tabmenu-item-node_subscribe fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-node-subscribe.html">Node Subscribe</a></li><li class="tabmenu-item-proxy_server fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-server.html">Proxy Server</a></li><li class="tabmenu-item-other fh-tabmenu-item active fh-tabmenu-item--active"><a class="fh-tabmenu-link" href="admin-services-passwall2-other.html">Other Settings</a></li><li class="tabmenu-item-rule fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-rule.html">Rule Manage</a></li><li class="tabmenu-item-acl fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-acl.html">Access control</a></li><li class="tabmenu-item-log fh-tabmenu-item"><a class="fh-tabmenu-link" href="admin-services-passwall2-log.html">Watch Logs</a></li></ul></div>
+<form method="post" name="cbi" action="#" enctype="multipart/form-data" onreset="return cbi_validate_reset(this)" onsubmit="return cbi_validate_form(this, 'Some fields are invalid, cannot save values!')" data-strings="{&quot;path&quot;:{&quot;resource&quot;:&quot;\/luci-static\/resources&quot;,&quot;browser&quot;:&quot;\/cgi-bin\/luci\/admin\/filebrowser&quot;},&quot;label&quot;:{&quot;choose&quot;:&quot;-- Please choose --&quot;,&quot;custom&quot;:&quot;-- custom --&quot;}}">
 	<div>
-		<input type="hidden" name="token" value="59634723698930920317684118867129">
 		<input type="hidden" name="cbi.submit" value="1">
 		<input type="submit" value="Save" class="hidden">
 	</div>
@@ -99,47 +90,210 @@
 <div class="cbi-map" id="cbi-passwall2">
 	
 	
+	<div class="cbi-section" id="cbi-passwall2-global_delay">
+	<h3>Delay Settings</h3>
+	
+	
 	
 
-
-
-
-
-
-
-
-
-
-
-<div class="cbi-section cbi-tblsection" id="cbi-passwall2-xray_noise_packets">
-	<h3>Xray Noise Packets</h3><input type="hidden" id="cbi.sts.passwall2.xray_noise_packets" name="cbi.sts.passwall2.xray_noise_packets" value=""><div class="cbi-section-descr"><font color="red">To send noise packets, select "Noise" in Xray Settings.</font></div>
-	<table class="table cbi-section-table" data-idref="7a2550be"><tbody><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="fvalue">Enable</th><th class="th cbi-section-table-cell" data-widget="lvalue">Type</th><th class="th cbi-section-table-cell" data-widget="value">Packet | Rand Length</th><th class="th cbi-section-table-cell" data-widget="value">Delay (ms)</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr><tr class="tr cbi-section-table-row placeholder">
-			<td class="td"><em>This section contains no values yet</em></td>
-		</tr></tbody></table>
-
-	<div class="cbi-section-create cbi-tblsection-create">
+		<div class="cbi-section-node" id="cbi-passwall2-cfg032924">
 			
-				<input class="btn cbi-button cbi-button-add" type="submit" value="Add" name="cbi.cts.passwall2.xray_noise_packets." title="Add">
-			
+
+	<div class="cbi-value" id="cbi-passwall2-cfg032924-start_daemon" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg032924.start_daemon">Open and close Daemon</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg032924.start_daemon" class="cbi-checkbox" data-idref="bd9cb719"><input type="hidden" name="cbi.cbe.passwall2.cfg032924.start_daemon" value="1"><input id="cb34f9a518" name="cbid.passwall2.cfg032924.start_daemon" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.passwall2.cfg032924.start_daemon"><label for="cb34f9a518"></label></div>
 		</div></div>
 
+<div class="cbi-value" id="cbi-passwall2-cfg032924-start_delay" data-index="2" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg032924.start_delay">Delay Start</label>
+		<div class="cbi-value-field">
 
+	<div id="cbid.passwall2.cfg032924.start_delay" data-idref="f532968f"><input id="widget.cbid.passwall2.cfg032924.start_delay" name="cbid.passwall2.cfg032924.start_delay" type="text" class="cbi-input-text" value="60"></div>
 
+		
+			<div class="cbi-value-description">
+				Units:seconds
+			</div></div></div>
 
+<div class="cbi-value" id="cbi-passwall2-cfg032924-stop_week_mode" data-index="3" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg032924.stop_week_mode">stop automatically mode</label>
+		<div class="cbi-value-field">
 
+<div id="cbid.passwall2.cfg032924.stop_week_mode" data-idref="c43ea0da"><select id="widget.cbid.passwall2.cfg032924.stop_week_mode" name="cbid.passwall2.cfg032924.stop_week_mode" size="1" class="cbi-input-select"><option value="" selected="">Disable</option><option value="8">Loop Mode</option><option value="7">Every day</option><option value="1">Every Monday</option><option value="2">Every Tuesday</option><option value="3">Every Wednesday</option><option value="4">Every Thursday</option><option value="5">Every Friday</option><option value="6">Every Saturday</option><option value="0">Every Sunday</option></select></div>
+		</div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg032924-start_week_mode" data-index="6" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg032924.start_week_mode">start automatically mode</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg032924.start_week_mode" data-idref="b2c26cd"><select id="widget.cbid.passwall2.cfg032924.start_week_mode" name="cbid.passwall2.cfg032924.start_week_mode" size="1" class="cbi-input-select"><option value="" selected="">Disable</option><option value="8">Loop Mode</option><option value="7">Every day</option><option value="1">Every Monday</option><option value="2">Every Tuesday</option><option value="3">Every Wednesday</option><option value="4">Every Thursday</option><option value="5">Every Friday</option><option value="6">Every Saturday</option><option value="0">Every Sunday</option></select></div>
+		</div></div>
+
+<div class="cbi-value cbi-value-last" id="cbi-passwall2-cfg032924-restart_week_mode" data-index="9" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg032924.restart_week_mode">restart automatically mode</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg032924.restart_week_mode" data-idref="7ef9fc88"><select id="widget.cbid.passwall2.cfg032924.restart_week_mode" name="cbid.passwall2.cfg032924.restart_week_mode" size="1" class="cbi-input-select"><option value="" selected="">Disable</option><option value="8">Loop Mode</option><option value="7">Every day</option><option value="1">Every Monday</option><option value="2">Every Tuesday</option><option value="3">Every Wednesday</option><option value="4">Every Thursday</option><option value="5">Every Friday</option><option value="6">Every Saturday</option><option value="0">Every Sunday</option></select></div>
+		</div></div>
+
+		</div>
+
+	
+
+	
+</div><div class="cbi-section" id="cbi-passwall2-global_forwarding">
+	<h3>Forwarding Settings</h3>
+	
+	
+	
+
+		<div class="cbi-section-node" id="cbi-passwall2-cfg04ff48">
+			
+
+	<div class="cbi-value" id="cbi-passwall2-cfg04ff48-tcp_no_redir_ports" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.tcp_no_redir_ports">TCP No Redir Ports</label>
+		<div class="cbi-value-field">
+
+	<div id="cbid.passwall2.cfg04ff48.tcp_no_redir_ports" class="cbi-dropdown" optional="" tabindex="0" data-idref="57d338ef"><ul tabindex="-1"><li placeholder="">-- Please choose --</li><li data-value="disable" selected="" display="0">No patterns are used</li><li data-value="1:65535">All</li><li data-value="-" unselectable=""><input type="text" class="create-item-input" placeholder="-- custom --" inputmode="text" enterkeyhint="done"></li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" name="cbid.passwall2.cfg04ff48.tcp_no_redir_ports" value="disable"></div></div>
+
+		</div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg04ff48-udp_no_redir_ports" data-index="2" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.udp_no_redir_ports">UDP No Redir Ports</label>
+		<div class="cbi-value-field">
+
+	<div id="cbid.passwall2.cfg04ff48.udp_no_redir_ports" class="cbi-dropdown" optional="" tabindex="0" data-idref="9c97d68c"><ul tabindex="-1"><li placeholder="">-- Please choose --</li><li data-value="disable" selected="" display="0">No patterns are used</li><li data-value="1:65535">All</li><li data-value="-" unselectable=""><input type="text" class="create-item-input" placeholder="-- custom --" inputmode="text" enterkeyhint="done"></li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" name="cbid.passwall2.cfg04ff48.udp_no_redir_ports" value="disable"></div></div>
+
+		
+			<div class="cbi-value-description">
+				<font color="red">Fill in the ports you don't want to be forwarded by the agent, with the highest priority.</font>
+			</div></div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg04ff48-tcp_redir_ports" data-index="3" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.tcp_redir_ports">TCP Redir Ports</label>
+		<div class="cbi-value-field">
+
+	<div id="cbid.passwall2.cfg04ff48.tcp_redir_ports" class="cbi-dropdown" optional="" tabindex="0" data-idref="8cbf9dce"><ul tabindex="-1"><li placeholder="">-- Please choose --</li><li data-value="1:65535" selected="" display="0">All</li><li data-value="22,25,53,80,143,443,465,587,853,873,993,995,5222,8080,8443,9418">Common Use</li><li data-value="80,443">Only Web</li><li data-value="-" unselectable=""><input type="text" class="create-item-input" placeholder="-- custom --" inputmode="text" enterkeyhint="done"></li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" name="cbid.passwall2.cfg04ff48.tcp_redir_ports" value="1:65535"></div></div>
+
+		</div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg04ff48-udp_redir_ports" data-index="4" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.udp_redir_ports">UDP Redir Ports</label>
+		<div class="cbi-value-field">
+
+	<div id="cbid.passwall2.cfg04ff48.udp_redir_ports" class="cbi-dropdown" optional="" tabindex="0" data-idref="2af986d8"><ul tabindex="-1"><li placeholder="">-- Please choose --</li><li data-value="1:65535" selected="" display="0">All</li><li data-value="-" unselectable=""><input type="text" class="create-item-input" placeholder="-- custom --" inputmode="text" enterkeyhint="done"></li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" name="cbid.passwall2.cfg04ff48.udp_redir_ports" value="1:65535"></div></div>
+
+		</div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg04ff48-tips" data-index="5" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.tips"> </label>
+		<div class="cbi-value-field">
+
+<font color="red">The port settings support single ports and ranges.<br>Separate multiple ports with commas (,).<br>Example: 21,80,443,1000:2000.</font>
+<input type="hidden" id="cbid.passwall2.cfg04ff48.tips" value="&lt;font color=&quot;red&quot;&gt;The port settings support single ports and ranges.&lt;br&gt;Separate multiple ports with commas (,).&lt;br&gt;Example: 21,80,443,1000:2000.&lt;/font&gt;">
+		</div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg04ff48-prefer_nft" data-index="6" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.prefer_nft">Prefer firewall tools</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg04ff48.prefer_nft" data-idref="44ba27f6"><select id="widget.cbid.passwall2.cfg04ff48.prefer_nft" name="cbid.passwall2.cfg04ff48.prefer_nft" size="1" class="cbi-input-select"><option value="0">Iptables</option><option value="1" selected="">Nftables</option></select></div>
+		</div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg04ff48-tcp_proxy_way" data-index="7" data-depends="[{&quot;cbid.passwall2.cfg04ff48.ipv6_tproxy&quot;:false}]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.tcp_proxy_way">TCP Proxy Way</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg04ff48.tcp_proxy_way" data-idref="25ddb69a"><select id="widget.cbid.passwall2.cfg04ff48.tcp_proxy_way" name="cbid.passwall2.cfg04ff48.tcp_proxy_way" size="1" class="cbi-input-select"><option value="redirect" selected="">REDIRECT</option><option value="tproxy">TPROXY</option></select></div>
+		</div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg04ff48-ipv6_tproxy" data-index="9" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.ipv6_tproxy">IPv6 TProxy</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg04ff48.ipv6_tproxy" class="cbi-checkbox" data-idref="65b39b07"><input type="hidden" name="cbi.cbe.passwall2.cfg04ff48.ipv6_tproxy" value="1"><input id="cb2c585c81" name="cbid.passwall2.cfg04ff48.ipv6_tproxy" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg04ff48.ipv6_tproxy"><label for="cb2c585c81"></label></div>
+		
+			<div class="cbi-value-description">
+				<font color="red">Experimental feature. Make sure that your node supports IPv6.</font>
+			</div></div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg04ff48-accept_icmp" data-index="10" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg04ff48.accept_icmp">Hijacking ICMP (PING)</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg04ff48.accept_icmp" class="cbi-checkbox" data-idref="e562c6f"><input type="hidden" name="cbi.cbe.passwall2.cfg04ff48.accept_icmp" value="1"><input id="cbf82b8de2" name="cbid.passwall2.cfg04ff48.accept_icmp" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg04ff48.accept_icmp"><label for="cbf82b8de2"></label></div>
+		</div></div>
+
+		</div>
+
+	
+
+	
+</div><div class="cbi-section" id="cbi-passwall2-global_xray">
+	<h3>Xray Settings</h3>
+	
+	
+	
+
+		<div class="cbi-section-node" id="cbi-passwall2-cfg056cd9">
+			
+
+	<div class="cbi-value" id="cbi-passwall2-cfg056cd9-fragment" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg056cd9.fragment">Fragment</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg056cd9.fragment" class="cbi-checkbox" data-idref="1619d178"><input type="hidden" name="cbi.cbe.passwall2.cfg056cd9.fragment" value="1"><input id="cbab82090a" name="cbid.passwall2.cfg056cd9.fragment" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg056cd9.fragment"><label for="cbab82090a"></label></div>
+		
+			<div class="cbi-value-description">
+				TCP fragments, which can deceive the censorship system in some cases, such as bypassing SNI blacklists.
+			</div></div></div>
+
+<div class="cbi-value" id="cbi-passwall2-cfg056cd9-sniffing_override_dest" data-index="6" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg056cd9.sniffing_override_dest">Override the connection destination address</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg056cd9.sniffing_override_dest" class="cbi-checkbox" data-idref="4c125962"><input type="hidden" name="cbi.cbe.passwall2.cfg056cd9.sniffing_override_dest" value="1"><input id="cb3e62987f" name="cbid.passwall2.cfg056cd9.sniffing_override_dest" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg056cd9.sniffing_override_dest"><label for="cb3e62987f"></label></div>
+		
+			<div class="cbi-value-description">
+				Override the connection destination address with the sniffed domain.<br>Otherwise use sniffed domain for routing only.<br>If using shunt nodes, configure the domain shunt rules correctly.
+			</div></div></div>
+
+<div class="cbi-value cbi-value-last" id="cbi-passwall2-cfg056cd9-buffer_size" data-index="8" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg056cd9.buffer_size">Buffer Size</label>
+		<div class="cbi-value-field">
+
+	<div id="cbid.passwall2.cfg056cd9.buffer_size" data-idref="4dfced9a"><input id="widget.cbid.passwall2.cfg056cd9.buffer_size" name="cbid.passwall2.cfg056cd9.buffer_size" type="text" class="cbi-input-text"></div>
+
+		
+			<div class="cbi-value-description">
+				Buffer size for every connection (kB)
+			</div></div></div>
+
+		</div>
+
+	
+
+	
+</div><div class="cbi-section" id="cbi-passwall2-global_singbox">
+	<h3>Sing-Box Settings</h3>
+	
+	
+	
+
+		<div class="cbi-section-node" id="cbi-passwall2-cfg095c2f">
+			
+
+	<div class="cbi-value" id="cbi-passwall2-cfg095c2f-record_fragment" data-index="1" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg095c2f.record_fragment">TLS Record Fragment</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg095c2f.record_fragment" class="cbi-checkbox" data-idref="67c2236c"><input type="hidden" name="cbi.cbe.passwall2.cfg095c2f.record_fragment" value="1"><input id="cbe529c8f4" name="cbid.passwall2.cfg095c2f.record_fragment" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg095c2f.record_fragment"><label for="cbe529c8f4"></label></div>
+		</div></div>
+
+<div class="cbi-value cbi-value-last" id="cbi-passwall2-cfg095c2f-fragment" data-index="2" data-depends="[]"><label class="cbi-value-title" for="cbid.passwall2.cfg095c2f.fragment">TLS TCP Fragment</label>
+		<div class="cbi-value-field">
+
+<div id="cbid.passwall2.cfg095c2f.fragment" class="cbi-checkbox" data-idref="c988074a"><input type="hidden" name="cbi.cbe.passwall2.cfg095c2f.fragment" value="1"><input id="cbf7b51542" name="cbid.passwall2.cfg095c2f.fragment" type="checkbox" value="1" data-widget-id="widget.cbid.passwall2.cfg095c2f.fragment"><label for="cbf7b51542"></label></div>
+		</div></div>
+
+		</div>
+
+	
 
 	
 </div>
+	
+</div>
 
-<div class="cbi-page-actions"><input class="btn cbi-button cbi-button-apply" type="button" value="Save &amp; Apply"> <input class="btn cbi-button cbi-button-save" type="submit" value="Save"> <input class="btn cbi-button cbi-button-reset" type="button" value="Reset"> </div>
+<div class="cbi-page-actions"><input class="btn cbi-button cbi-button-save" type="submit" value="Save"> <input class="btn cbi-button cbi-button-reset" type="button" value="Reset" onclick="return false;"> </div>
 
 </form>
 
-
-
-
-
-		</div>
+</div>
 		</div>
 		<footer>
 			<span>
@@ -151,12 +305,6 @@
 					FoxHound Theme <span data-fh-version></span></a>
 					/ Lua compatibility mode active
 			</span>
-			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="admin.html">Administration</a></li></ul>
+			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
 		</footer>
-		
-	
-
-
-
-
-<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>
+		<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>
