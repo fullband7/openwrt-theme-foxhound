@@ -65,7 +65,6 @@ fi
 uci set luci.main.mediaurlbase=/luci-static/foxhound && uci commit luci || fail "Could not activate the theme."
 rm -f /tmp/luci-indexcache /tmp/luci-indexcache.* 2>/dev/null
 rm -rf /tmp/luci-modulecache/ 2>/dev/null
-[ -x /etc/init.d/rpcd ] && /etc/init.d/rpcd restart 
+[ -x /etc/init.d/rpcd ] && /etc/init.d/rpcd restart 2>/dev/null
 
 say "1;32" "FoxHound Theme Installed Successfully!"
-2>/dev/null
