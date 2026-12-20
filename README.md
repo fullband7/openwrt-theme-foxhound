@@ -70,8 +70,8 @@ The APK packages are signed. If you wish to install the theme manually, use the 
 ```sh
 cat > /etc/apk/keys/foxhound.pem <<'EOF'
 -----BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8zD+0BT5Tl3plXNNakjnNfsP/jwf
-4tPaNNFUTjyCWxX+A7zaLvP9pt9b456poGMfXUyecJ+k/OfFzNQrDe7K8w==
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoUogRBZ07IQiONd02yqLZeJhSQk7
+wtxeCwqptaunMkPD84jFjgd7DoHjvzy6mim7vwUPIJEm2Iu/pCjcLrivDg==
 -----END PUBLIC KEY-----
 EOF
 ```
