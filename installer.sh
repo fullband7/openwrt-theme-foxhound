@@ -4,8 +4,8 @@ REPO_API="https://api.github.com/repos/fullband7/openwrt-theme-foxhound/releases
 URL_PREFIX="https://github.com/fullband7/openwrt-theme-foxhound/releases/download/"
 
 KEY_APK='-----BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8zD+0BT5Tl3plXNNakjnNfsP/jwf
-4tPaNNFUTjyCWxX+A7zaLvP9pt9b456poGMfXUyecJ+k/OfFzNQrDe7K8w==
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoUogRBZ07IQiONd02yqLZeJhSQk7
+wtxeCwqptaunMkPD84jFjgd7DoHjvzy6mim7vwUPIJEm2Iu/pCjcLrivDg==
 -----END PUBLIC KEY-----'
 
 say() {
