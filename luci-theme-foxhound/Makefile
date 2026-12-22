@@ -5,7 +5,7 @@ LUCI_DESCRIPTION:=FoxHound is a dashboard-focused theme for the LuCI web interfa
 LUCI_DEPENDS:=+luci-base +rpcd-mod-ucode +ucode-mod-fs +ucode-mod-uci +ucode-mod-ubus +ucode-mod-uloop
 
 PKG_VERSION:=2.6.5
-PKG_RELEASE:=8
+PKG_RELEASE:=10
 
 PKG_MAINTAINER:=FoxHound Theme
 PKG_LICENSE:=Apache-2.0
