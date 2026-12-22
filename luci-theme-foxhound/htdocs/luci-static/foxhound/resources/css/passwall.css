@@ -343,6 +343,13 @@ body[data-page=admin-services-passwall2-node_list] .pw-toolbar {
     margin-bottom: 1.5rem
 }
 
+.pw-sort-arrow {
+
+		min-width: 0 !important;
+	}
+	
+.pw-row-header .pw-ping-group{margin-right:18.5rem !important}
+
 body[data-page=admin-services-passwall2-node_list] .pw-toolbar-field {
     display: flex;
     flex-wrap: wrap;
