@@ -366,5 +366,5 @@
 	setInterval(render, 30000);
 });</script>
 {% endif %}
-<script src="{{ media }}/resources/js/widget.js?v=f46c68c16928099c73baa4818cfe1ccb"></script>
+<script src="{{ media }}/resources/js/widget.js?v=e715c559b676ff386417cc541cf088a9"></script>
 {% include('footer') %}

@@ -224,11 +224,6 @@ body .block h4 {
     transition: background .15s ease
 }
 
-#cbi-passwall2-global .list-item:hover,
-#cbi-passwall2-global .lv-group-item:hover {
-    background: var(--passwall-hover-tint-strong)
-}
-
 #cbi-passwall2-global .is-selected {
     font-weight: 500;
     color: var(--color-white) !important;
@@ -338,15 +333,12 @@ body .block h4 {
     table-layout: auto !important
 }
 
-[data-page^=admin-services-passwall2] table.cbi-section-table .tr.cbi-section-table-titles {
-    font-weight: 600 !important;
-    background: var(--fh-tbl-header-bg) !important
-}
-
 body[data-page=admin-services-passwall2-node_list] .cbi-section {
     padding: 0
 }
-
+[data-page=admin-services-passwall2-node_list] .table .tr:not(.cbi-section-table-titles):not(.table-titles):hover>.td {
+    background: none;
+}
 body[data-page=admin-services-passwall2-node_list] .pw-toolbar {
     margin-bottom: 1.5rem
 }
@@ -463,6 +455,11 @@ body[data-page=admin-services-passwall2-node_list] .cbi-section-table .td.pw-url
     white-space: normal !important
 }
 
+
+body[data-page=admin-services-passwall2-node_list] table th, .table .th {
+    text-align: left !important
+}
+
 body[data-page=admin-services-passwall2-node_list] .cbi-section-table th {
     font-size: .85rem;
     color: var(--pw-text)
@@ -490,16 +487,6 @@ body[data-page=admin-services-passwall2-node_list] .node-wrapper {
     align-items: center !important
 }
 
-body[data-page=admin-services-passwall2-node_list] .node-wrapper .btn,
-body[data-page=admin-services-passwall2-node_list] .node-wrapper .cbi-button {
-    margin-top: 20px !important;
-    padding: 4px 10px !important;
-    font-size: .7rem !important;
-    line-height: 1.5 !important;
-    white-space: nowrap !important;
-    border: 0 !important;
-    border-radius: 30px !important
-}
 
 body[data-page=admin-services-passwall2-node_list] .node-wrapper .btn:hover {
     color: var(--color-white);
@@ -748,107 +735,7 @@ body:has(:is(#add_link_div, #reassign_group_div, #set_node_div):not([style*="dis
     }
 }
 
-@media screen and (min-width:1240px) {
-    [data-page^=admin-services-passwall2] table.cbi-section-table .tr {
-        display: table-row !important
-    }
 
-    [data-page^=admin-services-passwall2] table.cbi-section-table .td,
-    [data-page^=admin-services-passwall2] table.cbi-section-table .th {
-        display: table-cell !important;
-        flex: none !important;
-        width: auto !important;
-        padding: var(--fh-tbl-cell-pad-y) var(--fh-tbl-cell-pad-x) !important;
-        vertical-align: middle !important;
-        text-align: inherit !important;
-        border-top: 0 !important;
-        border-bottom: 1px solid var(--fh-tbl-border-color) !important
-    }
-
-    [data-page^=admin-services-passwall2] table.cbi-section-table .td:before {
-        content: none !important
-    }
-
-    [data-page^=admin-services-passwall2] table.cbi-section-table .tr:last-child .td {
-        border-bottom: 0 !important
-    }
-}
-
-@media screen and (max-width:1240px) {
-    #cbi-passwall2-global .cbi-value-title {
-        padding-right: 10px
-    }
-
-    #cbi-passwall2-nodes .pw-remark {
-        text-align: center
-    }
-
-    [data-page=admin-services-passwall2-node_list] .drag-handle {
-        margin-top: 20px !important
-    }
-
-    [data-page=admin-services-passwall2-node_list] fieldset {
-        margin-left: 0 !important
-    }
-
-    [data-page^=admin-services-passwall2] .tr em {
-        padding: 10px
-    }
-
-    [data-page^=admin-services-passwall2] table.cbi-section-table {
-        overflow: auto !important;
-        background: none !important;
-        border: 0 !important
-    }
-
-    [data-page^=admin-services-passwall2] table.cbi-section-table .tr {
-        display: flex !important;
-        flex-direction: column !important;
-        box-sizing: border-box !important;
-        width: 100% !important;
-        margin: 0 0 10px !important;
-        padding: 10px 14px !important;
-        background: var(--fh-tbl-row-alt) !important;
-        border: 1px solid var(--fh-tbl-border-color) !important;
-        border-radius: calc(var(--fh-tbl-radius) - 2px) !important
-    }
-
-    [data-page^=admin-services-passwall2] table.cbi-section-table .tr.cbi-section-table-titles {
-        display: none !important
-    }
-
-    [data-page^=admin-services-passwall2] table.cbi-section-table .td,
-    [data-page^=admin-services-passwall2] table.cbi-section-table .th {
-        display: flex !important;
-        flex: none !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-        box-sizing: border-box !important;
-        width: 100% !important;
-        padding: 6px 0 !important;
-        text-align: right !important;
-        white-space: normal !important;
-        background: none;
-        border: 0 !important
-    }
-
-    [data-page^=admin-services-passwall2] table.cbi-section-table .td[data-title]:before {
-        content: attr(data-title);
-        flex: none;
-        margin-inline-end: auto;
-        font-weight: 600;
-        text-align: left;
-        opacity: .72
-    }
-
-    [data-page^=admin-services-passwall2] table.cbi-section-table .cbi-section-actions,
-    [data-page^=admin-services-passwall2] table.cbi-section-table .td.pw-actions {
-        flex-wrap: wrap !important;
-        justify-content: flex-start !important;
-        gap: 6px !important
-    }
-}
 
 @media screen and (max-width:720px) {
     #cbi-passwall2-global .cbi-value {

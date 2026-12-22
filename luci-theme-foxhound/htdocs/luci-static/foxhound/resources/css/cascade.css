@@ -2304,7 +2304,6 @@ button[disabled] {
     font-size: 13.5px;
     border-collapse: separate;
     border-spacing: 0;
-    background: var(--fh-tint);
     border: 1px solid var(--fh-line);
     border-radius: var(--fh-r-md)
 }
@@ -2611,36 +2610,6 @@ th[data-sort-direction=desc]:after {
 .btn .close {
     font-family: Arial, sans-serif;
     line-height: 18px
-}
-
-.success-upload,
-.error-upload {
-    color: #fff;
-    border-width: 1px
-}
-
-.success-upload {
-    background: var(--success-upload-bg);
-    border-color: transparent
-}
-
-.error-upload {
-    background: var(--error-upload-bg);
-    border-color: var(--error-upload-border)
-}
-
-.success-upload p,
-.error-upload p {
-    color: #fff
-}
-
-.success-upload p:not(.spinning),
-.error-upload p:not(.spinning) {
-    padding: 0 !important
-}
-
-.modal.success-upload>h4:empty {
-    display: none
 }
 
 .close {
@@ -3121,9 +3090,7 @@ body.modal-overlay-active .modal {
     color: var(--fh-text-strong)
 }
 
-.modal.alert-message,
-.modal.success-upload,
-.modal.error-upload {
+.modal.alert-message {
     border-left-width: 1px
 }
 
@@ -3241,8 +3208,6 @@ body.modal-overlay-active .modal {
 }
 
 .modal .spinning:before,
-.success-upload .spinning:before,
-.error-upload .spinning:before,
 .btn.spinning:before,
 .cbi-button.spinning:before {
     background: currentColor

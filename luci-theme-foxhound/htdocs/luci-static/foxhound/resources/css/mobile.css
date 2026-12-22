@@ -379,16 +379,6 @@
         width: calc(100% - 52px)
     }
 
-    .cbi-tabmenu,
-    .tabs {
-        flex-wrap: nowrap;
-        margin-top: 14px;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch
-    }
-
     .cbi-tabmenu::-webkit-scrollbar,
     .tabs::-webkit-scrollbar {
         display: none
@@ -541,6 +531,8 @@
 	body[data-page="admin-status-logs-syslog"] select {
 	margin-top:10px
     }
+    .cbi-section-table-row td > em {padding:10px}
+
 }
 
 @media screen and (max-width: 480px) {
