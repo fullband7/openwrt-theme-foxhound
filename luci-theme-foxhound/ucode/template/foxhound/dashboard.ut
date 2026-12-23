@@ -370,13 +370,11 @@
 	"use strict";
 	const [ui, rpc, fs] = libs;
 	const INTERVAL = 20 * 60 * 1000;
-	const KEY = "foxhound_update_checked";
 	const HIDDEN = "/tmp/foxhound-update-hidden";
 	const call = rpc.declare({ object: "foxhound", method: "check_update", params: ["force"] });
-	const read = (force, tries) => call(force).then((r) => r && r.pending && tries > 0
-		? new Promise((done) => setTimeout(done, 1500)).then(() => read(false, tries - 1))
+	const read = (tries) => call(false).then((r) => r && r.pending && tries > 0
+		? new Promise((done) => setTimeout(done, 1500)).then(() => read(tries - 1))
 		: r);
-	let checked = 0;
 	let version, note;
 	const show = (r) => {
 		if (!r || !r.update_available || r.latest_version === version) return;
@@ -400,18 +398,14 @@
 			}, [ _("Hide Forever") ]));
 		});
 	};
-	const tick = () => {
-		try { checked = Number(localStorage.getItem(KEY)) || checked; } catch {}
-		const now = Date.now();
-		const force = now - checked >= INTERVAL || checked > now;
-		if (force) {
-			checked = now;
-			try { localStorage.setItem(KEY, now); } catch {}
-		}
-		setTimeout(tick, checked + INTERVAL - now);
-		read(force, 20).then(show).catch(() => {});
-	};
+	const tick = () => read(40)
+		.then((r) => {
+			show(r);
+			return r && r.next_check;
+		})
+		.catch(() => null)
+		.then((next) => setTimeout(tick, next ? next * 1000 : INTERVAL));
 	tick();
 });</script>
-<script src="{{ media }}/resources/js/widget.js?v=313ac3c1059ba39296b617b04c77dbba"></script>
+<script src="{{ media }}/resources/js/widget.js?v=5e4f1b67818bfb57ad1e90c3ce5ca7a7"></script>
 {% include('footer') %}

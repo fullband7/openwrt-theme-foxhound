@@ -21,6 +21,8 @@ const GITHUB_MAX_BYTES = 262144;
 const RELEASE_FIELD_MAX_BYTES = 128;
 const RELEASE_BODY_MAX_BYTES = 10000;
 const UPDATE_LOCK_TTL = 45;
+const UPDATE_CACHE_TTL = 1200;
+const UPDATE_ERROR_TTL = 60;
 const UPLOAD_DIR = '/www/luci-static/foxhound/resources/upload';
 const WEB_PREFIX = '/luci-static/foxhound/resources/upload';
 const PALETTE_DIR = '/www/luci-static/foxhound/resources/css/palette';
@@ -1041,20 +1043,23 @@ function rpc_check_update(args) {
 	}
 	if (lock_st)
 		return { pending: true };
-	if (args.force == true) {
+	let st = stat(result_file);
+	let result = null;
+	if (args.force != true && st) {
+		try {
+			result = json(readfile(result_file, 1048576) || '');
+		}
+		catch (e) {
+			result = null;
+		}
+	}
+	let ttl = result?.error ? UPDATE_ERROR_TTL : UPDATE_CACHE_TTL;
+	let age = st ? time() - st.mtime : 0;
+	if (type(result) != 'object' || age < 0 || age >= ttl) {
 		if (!start_update_fetch(result_file, lock_dir))
 			return update_error('Could not start the update check.');
 		return { pending: true };
 	}
-	let result = null;
-	try {
-		result = json(readfile(result_file, 1048576) || '');
-	}
-	catch (e) {
-		result = null;
-	}
-	if (type(result) != 'object')
-		return update_error('Update check failed. Please try again.');
 	if (result.error)
 		return update_error(result.error);
 	let pkg_mgr = get_pkg_manager();
@@ -1070,7 +1075,8 @@ function rpc_check_update(args) {
 		assets: result.assets,
 		download_url: download_url,
 		update_available: is_newer(latest_ver, current_ver),
-		pkg_manager: pkg_mgr
+		pkg_manager: pkg_mgr,
+		next_check: ttl - age
 	};
 }
 
