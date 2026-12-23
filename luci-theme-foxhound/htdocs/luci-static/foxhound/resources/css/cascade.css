@@ -1985,8 +1985,6 @@ button[disabled] {
     display: block;
     position: absolute;
     z-index: 1100;
-	bottom: initial !important;
-    top: calc(100% + 6px);
     min-width: 100%;
     max-width: none;
     width: auto;
