@@ -366,5 +366,52 @@
 	setInterval(render, 30000);
 });</script>
 {% endif %}
-<script src="{{ media }}/resources/js/widget.js?v=09f06bf6260a5789908d470a98793d2d"></script>
+<script>Promise.all([L.require("ui"), L.require("rpc"), L.require("fs")]).then((libs) => {
+	"use strict";
+	const [ui, rpc, fs] = libs;
+	const INTERVAL = 20 * 60 * 1000;
+	const KEY = "foxhound_update_checked";
+	const HIDDEN = "/tmp/foxhound-update-hidden";
+	const call = rpc.declare({ object: "foxhound", method: "check_update", params: ["force"] });
+	const read = (force, tries) => call(force).then((r) => r && r.pending && tries > 0
+		? new Promise((done) => setTimeout(done, 1500)).then(() => read(false, tries - 1))
+		: r);
+	let checked = 0;
+	let version, note;
+	const show = (r) => {
+		if (!r || !r.update_available || r.latest_version === version) return;
+		return fs.read(HIDDEN).catch(() => {
+			version = r.latest_version;
+			if (note) note.remove();
+			note = ui.addNotification(_("Theme Update Available"), [
+				E("p", {}, [ _("Version %s is available. Installed version: %s").format(r.latest_version, r.current_version) ]),
+				E("a", {
+					class: "btn cbi-button-action",
+					href: L.url("admin/system/foxhound"),
+					click: () => { try { localStorage.setItem("foxhound_active_tab", "update"); } catch {} }
+				}, [ _("View Update") ])
+			], "info");
+			note.style.flexWrap = "wrap";
+			note.lastElementChild.append(E("button", {
+				type: "button",
+				class: "btn cbi-button-negative important",
+				style: "margin-left:8px; margin-top:auto",
+				click: () => fs.write(HIDDEN, "1").then(() => note.remove())
+			}, [ _("Hide Forever") ]));
+		});
+	};
+	const tick = () => {
+		try { checked = Number(localStorage.getItem(KEY)) || checked; } catch {}
+		const now = Date.now();
+		const force = now - checked >= INTERVAL || checked > now;
+		if (force) {
+			checked = now;
+			try { localStorage.setItem(KEY, now); } catch {}
+		}
+		setTimeout(tick, checked + INTERVAL - now);
+		read(force, 20).then(show).catch(() => {});
+	};
+	tick();
+});</script>
+<script src="{{ media }}/resources/js/widget.js?v=313ac3c1059ba39296b617b04c77dbba"></script>
 {% include('footer') %}
