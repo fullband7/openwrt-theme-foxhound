@@ -15,12 +15,25 @@
     window.addEventListener("pageshow", function(e){ if (e.persisted) apply(); });
     apply();
 
-    var FOXHOUND_VERSION = "2.6.5";
-    window.foxhoundVersion = FOXHOUND_VERSION;
+    var MAKEFILE_URL = "https://raw.githubusercontent.com/fullband7/openwrt-theme-foxhound/main/luci-theme-foxhound/Makefile";
+    var VERSION_KEY = "foxhound_version";
     function paintVersion(){
+        var version = window.foxhoundVersion;
+        if (!version) return;
         var els = document.querySelectorAll("[data-fh-version]");
-        for (var i = 0; i < els.length; i++) els[i].textContent = "v" + FOXHOUND_VERSION;
+        for (var i = 0; i < els.length; i++) els[i].textContent = "v" + version;
     }
+    try { window.foxhoundVersion = localStorage.getItem(VERSION_KEY) || ""; } catch (e) {}
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paintVersion);
     else paintVersion();
+    fetch(MAKEFILE_URL)
+        .then(function(res){ return res.ok ? res.text() : ""; })
+        .then(function(text){
+            var match = /^PKG_VERSION:=\s*(\d+(?:\.\d+)*)\s*$/m.exec(text);
+            if (!match) return;
+            window.foxhoundVersion = match[1];
+            try { localStorage.setItem(VERSION_KEY, match[1]); } catch (e) {}
+            paintVersion();
+        })
+        .catch(function(){});
 })();
