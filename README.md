@@ -1,7 +1,8 @@
 # OpenWrt LuCI Theme : FoxHound
 
-[![License](https://img.shields.io/github/license/fullband7/openwrt-theme-foxhound?style=flat-square&color=green)](LICENSE)
-[![OpenWrt](https://img.shields.io/badge/OpenWrt-24.10%20%7C%2025.12-blue?style=flat-square)](https://openwrt.org)
+[![License](https://img.shields.io/github/license/fullband7/openwrt-theme-foxhound?logo=opensourceinitiative&logoColor=white)](https://github.com/fullband7/openwrt-theme-foxhound/blob/main/LICENSE)
+[![OpenWrt](https://img.shields.io/badge/OpenWrt-24.10%20%7C%2025.12-blue?style=flat-square&logo=openwrt&logoColor=white)](https://github.com/fullband7/openwrt-theme-foxhound/releases)
+[![Downloads](https://img.shields.io/github/downloads/fullband7/openwrt-theme-foxhound/total?logo=github&logoColor=white)](https://github.com/fullband7/openwrt-theme-foxhound/releases)
 
 [Live Demo](https://fullband7.github.io/openwrt-theme-foxhound/demo) · [Installation](#-installation) · [Customization](#-customization) · [Contributing](#-contributing)
 
