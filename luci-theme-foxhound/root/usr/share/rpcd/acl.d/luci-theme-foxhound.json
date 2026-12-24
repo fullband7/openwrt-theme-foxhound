@@ -13,7 +13,7 @@
 			},
 			"file": {
 				"/proc/meminfo": [ "read" ],
-				"/tmp/foxhound-update-hidden": [ "read" ]
+				"/tmp/foxhound/update-hidden": [ "read" ]
 			}
 		},
 		"write": {
@@ -23,7 +23,7 @@
 				"/tmp/foxhound-login-logo.tmp": [ "write" ],
 				"/tmp/foxhound-bg-main.tmp": [ "write" ],
 				"/tmp/foxhound-bg-login.tmp": [ "write" ],
-				"/tmp/foxhound-update-hidden": [ "write" ]
+				"/tmp/foxhound/update-hidden": [ "write" ]
 			},
 			"ubus": {
 				"file": [ "write" ],

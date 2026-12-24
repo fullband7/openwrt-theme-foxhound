@@ -16,7 +16,7 @@
 			push(fh_order, id);
 %}
 <style>
-@property --glow{syntax:'<number>';inherits:false;initial-value:0}body:before{background-image:radial-gradient(circle at 90% 70%,rgba(var(--glow-gradient),var(--glow)),transparent 70%);animation:softGlow 4s ease-out forwards!important}@keyframes softGlow{to{--glow:.2}}
+body{background-color:var(--body-bg)}body:before{background-color:transparent;background-image:radial-gradient(circle at 90% 70%,rgba(var(--glow-gradient),.2),transparent 70%);opacity:0;animation:softGlow 4s ease-out forwards}@keyframes softGlow{to{opacity:1}}
 #maincontent:has(.dashboard){min-height:0;padding:0;background:none;border:0;box-shadow:none;animation:none}
 .dashboard{--card-radius:12px;--fh-fade-dash:linear-gradient(90deg,transparent,var(--dash-tr-border) 12%,var(--dash-tr-border) 88%,transparent);--fh-fade-client:linear-gradient(90deg,transparent,var(--fh-client-row-border) 12%,var(--fh-client-row-border) 88%,transparent);padding:0 0 20px;font-size:13px;line-height:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#e0e0e0}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
@@ -150,8 +150,7 @@
 @media (max-width:480px){.temp-card{gap:14px}.temp-thermo{width:48px}.temp-num{font-size:40px}.temp-unit{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.temp-fill{transition:none}}
 .fh-vpn-ip{display:inline-flex;align-items:center;gap:8px;min-width:0}
-.fh-vpn-ip-value{transition:filter .35s ease;font-variant-numeric:tabular-nums}
-.fh-vpn-ip-value.fh-blurred{filter:blur(4px);user-select:none;-webkit-user-select:none}
+.fh-vpn-ip-value{font-variant-numeric:tabular-nums}
 .fh-vpn-ip-toggle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;background:transparent;border:0;border-radius:6px;color:var(--card-label-color);cursor:pointer;flex:none}
 .fh-vpn-ip-toggle:focus-visible{outline:2px solid var(--primary-color-high);outline-offset:1px}
 .fh-vpn-ip-toggle svg{width:15px;height:15px;display:block}
@@ -316,61 +315,66 @@
 		return d;
 	};
 	const ipRow = (ip) => {
-		const d = document.createElement("div");
-		d.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0";
-		const a = document.createElement("span");
-		a.className = "fh-vpn-row-label";
-		a.textContent = _("IP Address");
+		const d = row(_("IP Address"), ip ? "" : "-");
+		if (!ip) return d;
+		const b = d.lastChild;
+		b.classList.add("fh-vpn-ip-value");
 		const wrap = document.createElement("span");
 		wrap.className = "fh-vpn-ip";
-		const b = document.createElement("strong");
-		b.className = "fh-vpn-ip-value fh-vpn-row-value";
-		b.textContent = ip || "-";
-		if (ip) {
-			const btn = document.createElement("button");
-			btn.type = "button";
-			btn.className = "fh-vpn-ip-toggle";
-			const sync = () => {
-				b.classList.toggle("fh-blurred", !ipShown);
-				btn.innerHTML = ipShown ? eyeOffSvg : eyeSvg;
-				btn.setAttribute("aria-pressed", String(ipShown));
-				const label = ipShown ? _("Hide IP address") : _("Show IP address");
-				btn.setAttribute("aria-label", label);
-				btn.title = label;
-			};
-			btn.addEventListener("click", () => { ipShown = !ipShown; sync(); });
-			sync();
-			wrap.append(btn, b);
-		} else {
-			wrap.append(b);
-		}
-		d.append(a, wrap);
+		const btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = "fh-vpn-ip-toggle";
+		const sync = () => {
+			b.textContent = ipShown ? ip : "********";
+			btn.innerHTML = ipShown ? eyeOffSvg : eyeSvg;
+			btn.setAttribute("aria-pressed", String(ipShown));
+			const label = ipShown ? _("Hide IP address") : _("Show IP address");
+			btn.setAttribute("aria-label", label);
+			btn.title = label;
+		};
+		btn.addEventListener("click", () => { ipShown = !ipShown; sync(); });
+		sync();
+		wrap.append(btn, b);
+		d.append(wrap);
 		return d;
 	};
+	let regions = null;
+	try {
+		regions = new Intl.DisplayNames([(document.documentElement.lang || "en").replace("_", "-")], { type: "region" });
+	} catch {}
+	const location = (r) => [r.city, r.country_iso && (regions ? regions.of(r.country_iso) : r.country_iso)].filter(Boolean).join(", ");
+	let last;
 	const render = () => {
-		call().then(r => {
+		if (document.hidden) return setTimeout(render, 3000);
+		call().then((r) => {
 			r = r || {};
-			const loc = [r.city, r.country_iso].filter(Boolean).join(", ");
-			el.textContent = "";
-			el.append(
-				row(_("Package"), r.label || "-"),
-				row(_("Status"), r.active ? _("Active") : _("Inactive"), r.active ? "fh-vpn-active" : ""),
-				ipRow(r.ip),
-				row(_("Location"), loc || "-")
-			);
+			const state = JSON.stringify(r);
+			if (state !== last) {
+				last = state;
+				const wait = r.pending ? _("Checking…") : "";
+				el.textContent = "";
+				el.append(
+					row(_("Package"), r.label || "-"),
+					row(_("Status"), r.active ? _("Active") : _("Inactive"), r.active ? "fh-vpn-active" : ""),
+					wait ? row(_("IP Address"), wait) : ipRow(r.ip),
+					row(_("Location"), wait || location(r) || "-")
+				);
+			}
+			return r.pending ? 3000 : 30000;
 		}).catch(() => {
+			last = null;
 			el.textContent = _("Failed to load VPN status.");
-		});
+			return 30000;
+		}).then((delay) => setTimeout(render, delay));
 	};
 	render();
-	setInterval(render, 30000);
 });</script>
 {% endif %}
 <script>Promise.all([L.require("ui"), L.require("rpc"), L.require("fs")]).then((libs) => {
 	"use strict";
 	const [ui, rpc, fs] = libs;
 	const INTERVAL = 20 * 60 * 1000;
-	const HIDDEN = "/tmp/foxhound-update-hidden";
+	const HIDDEN = "/tmp/foxhound/update-hidden";
 	const call = rpc.declare({ object: "foxhound", method: "check_update", params: ["force"] });
 	const read = (tries) => call(false).then((r) => r && r.pending && tries > 0
 		? new Promise((done) => setTimeout(done, 1500)).then(() => read(tries - 1))
@@ -407,5 +411,5 @@
 		.then((next) => setTimeout(tick, next ? next * 1000 : INTERVAL));
 	tick();
 });</script>
-<script src="{{ media }}/resources/js/widget.js?v=5e4f1b67818bfb57ad1e90c3ce5ca7a7"></script>
+<script src="{{ media }}/resources/js/widget.js?v=1e2ce5cd359ec0c8f167bedbc2964cfd"></script>
 {% include('footer') %}

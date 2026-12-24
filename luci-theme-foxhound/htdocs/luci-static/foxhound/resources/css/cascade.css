@@ -181,8 +181,7 @@ table {
 
 a {
     color: var(--fh-accent-text);
-    text-decoration: none;
-    transition: color var(--fh-dur) var(--fh-ease)
+    text-decoration: none
 }
 
 a:hover {
@@ -684,19 +683,37 @@ input.fh-search-input:focus {
 .fh-dash-indicator .fh-dash-dot,
 .fh-toolbar .indi span:before {
     content: "";
+    position: relative;
     flex: 0 0 auto;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--dash-online-color, var(--fh-ok));
-    box-shadow: 0 0 0 0 var(--dash-online-pulse-start, rgba(76, 175, 80, .5));
+    background: var(--dash-online-color, var(--fh-ok))
+}
+
+.fh-dash-indicator .fh-dash-dot:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    will-change: transform, opacity;
     animation: fh-dash-pulse 1.8s ease-out infinite
 }
 
+.fh-toolbar .indi span:before {
+    will-change: transform, opacity;
+    animation: fh-dash-dot-pulse 1.8s ease-out infinite
+}
+
 @keyframes fh-dash-pulse {
-    0% { box-shadow: 0 0 0 0 var(--dash-online-pulse-start, rgba(76, 175, 80, .5)) }
-    70% { box-shadow: 0 0 0 7px var(--dash-online-pulse-end, rgba(76, 175, 80, 0)) }
-    to { box-shadow: 0 0 0 0 var(--dash-online-pulse-end, rgba(76, 175, 80, 0)) }
+    0% { transform: scale(1); opacity: .5 }
+    70%, to { transform: scale(2.75); opacity: 0 }
+}
+
+@keyframes fh-dash-dot-pulse {
+    0%, to { transform: scale(1); opacity: 1 }
+    50% { transform: scale(1.2); opacity: .55 }
 }
 
 .fh-dash-indicator.paused .fh-dash-dot,
@@ -707,30 +724,20 @@ input.fh-search-input:focus {
     background: var(--fh-text-muted);
     -webkit-mask: var(--fh-i-pause) center / contain no-repeat;
     mask: var(--fh-i-pause) center / contain no-repeat;
-    box-shadow: none;
+    will-change: auto;
     animation: none
 }
 
-.fh-toolbar .indi span[data-style=active]:before {
-    background: var(--fh-accent);
-    animation-name: fh-dash-pulse-accent
+.fh-dash-indicator.paused .fh-dash-dot:after {
+    display: none
 }
 
-@keyframes fh-dash-pulse-accent {
-    0% { box-shadow: 0 0 0 0 rgba(var(--fh-accent-rgb), .5) }
-    70% { box-shadow: 0 0 0 7px rgba(var(--fh-accent-rgb), 0) }
-    to { box-shadow: 0 0 0 0 rgba(var(--fh-accent-rgb), 0) }
+.fh-toolbar .indi span[data-style=active]:before {
+    background: var(--fh-accent)
 }
 
 .fh-toolbar .indi span[data-indicator=uci-changes]:before {
-    background: var(--fh-bad);
-    animation-name: fh-dash-pulse-bad
-}
-
-@keyframes fh-dash-pulse-bad {
-    0% { box-shadow: 0 0 0 0 rgba(var(--error-color-high-rgb), .5) }
-    70% { box-shadow: 0 0 0 7px rgba(var(--error-color-high-rgb), 0) }
-    to { box-shadow: 0 0 0 0 rgba(var(--error-color-high-rgb), 0) }
+    background: var(--fh-bad)
 }
 
 .menu-toggle,
@@ -811,8 +818,7 @@ input.fh-search-input:focus {
 .nav>li>a {
     position: relative;
     border-radius: var(--fh-r-sm);
-    font-weight: 550;
-    transition: background var(--fh-dur) var(--fh-ease), color var(--fh-dur) var(--fh-ease)
+    font-weight: 550
 }
 
 .nav>li>a:hover,
@@ -838,8 +844,7 @@ input.fh-search-input:focus {
     background: currentColor;
     opacity: .78;
     -webkit-mask: var(--fh-i, var(--fh-i-dot)) center / contain no-repeat;
-    mask: var(--fh-i, var(--fh-i-dot)) center / contain no-repeat;
-    transition: opacity var(--fh-dur) var(--fh-ease), transform var(--fh-dur-lg) var(--fh-ease)
+    mask: var(--fh-i, var(--fh-i-dot)) center / contain no-repeat
 }
 
 .nav>li.active>a:before,
@@ -884,16 +889,16 @@ input.fh-search-input:focus {
     pointer-events: none;
     background: transparent;
     box-shadow: none;
-    transition: max-height var(--fh-dur-lg) var(--fh-ease), opacity var(--fh-dur) var(--fh-ease), visibility 0s linear var(--fh-dur-lg)
+    transition: max-height var(--fh-dur-lg) var(--fh-ease), margin-top var(--fh-dur-lg) var(--fh-ease), opacity var(--fh-dur) var(--fh-ease), visibility 0s linear var(--fh-dur-lg)
 }
 
 .nav>li.dropdown.open>.dropdown-menu {
-	margin-top:10px;
+    margin-top: 10px;
     max-height: var(--fh-sub-h, 1200px);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transition: max-height var(--fh-dur-lg) var(--fh-ease), opacity var(--fh-dur-lg) var(--fh-ease), visibility 0s
+    transition: max-height var(--fh-dur-lg) var(--fh-ease), margin-top var(--fh-dur-lg) var(--fh-ease), opacity var(--fh-dur-lg) var(--fh-ease), visibility 0s
 }
 
 .nav:not(.fh-menu-ready) .dropdown-menu,
@@ -921,8 +926,7 @@ input.fh-search-input:focus {
     padding: 0 12px;
     border-radius: var(--fh-r-xs);
     font-weight: 450;
-    color: var(--fh-text-muted);
-    transition: background var(--fh-dur) var(--fh-ease), color var(--fh-dur) var(--fh-ease)
+    color: var(--fh-text-muted)
 }
 
 .nav .dropdown-menu li a:before {
@@ -933,8 +937,7 @@ input.fh-search-input:focus {
     margin-left: -4px;
     border-radius: 50%;
     background: currentColor;
-    opacity: .35;
-    transition: opacity var(--fh-dur) var(--fh-ease), background var(--fh-dur) var(--fh-ease), transform var(--fh-dur) var(--fh-ease)
+    opacity: .35
 }
 
 .nav .dropdown-menu li a:hover {
@@ -972,8 +975,7 @@ input.fh-search-input:focus {
 .taskbar li {
     padding: 0;
     border-radius: var(--fh-r-sm);
-    font-size: 13.5px;
-    transition: background var(--fh-dur) var(--fh-ease)
+    font-size: 13.5px
 }
 
 .taskbar li:before {
@@ -989,8 +991,7 @@ input.fh-search-input:focus {
     font-size: 13.5px;
     font-weight: 500;
     color: var(--fh-text);
-    text-decoration: none;
-    transition: color var(--fh-dur) var(--fh-ease)
+    text-decoration: none
 }
 
 .taskbar li>a:hover {
@@ -1036,7 +1037,8 @@ input.fh-search-input:focus {
 .nav-reboot a:before,
 .logout a:before {
     width: 16px;
-    height: 16px
+    height: 16px;
+    transition: opacity var(--fh-dur) var(--fh-ease), transform var(--fh-dur-lg) var(--fh-ease)
 }
 
 .nav-reboot a:hover {
@@ -1101,6 +1103,7 @@ input.fh-search-input:focus {
 .container {
     grid-column: 2;
     grid-row: 2 / 4;
+    isolation: isolate;
     min-width: 0;
     min-height: 480px;
     padding: 28px 32px 32px;
@@ -2018,8 +2021,7 @@ button[disabled] {
 }
 
 .cbi-dropdown[open]>ul.dropdown>li {
-    border-radius: var(--fh-r-xs);
-    transition: background var(--fh-dur) var(--fh-ease)
+    border-radius: var(--fh-r-xs)
 }
 
 .cbi-dropdown[open]>ul.dropdown>li.focus,
@@ -2358,10 +2360,6 @@ button[disabled] {
     border-bottom-right-radius: calc(var(--fh-r-md) - 1px)
 }
 
-.table .tr:not(.cbi-section-table-titles):not(.table-titles):hover>.td {
-    background: var(--fh-tint)
-}
-
 .table .td[width="33%"] {
     width: 33%;
     font-weight: 500;
@@ -2586,14 +2584,14 @@ th[data-sort-direction=desc]:after {
 }
 
 .alert-message.info {
-    background: var(--fh-accent-soft);
+    background: var(--card-bg);
     border-color: rgba(var(--fh-accent-rgb), .45);
     border-left-color: var(--fh-accent)
 }
 
 .alert-message.warning {
-    background: rgba(245, 158, 11, .14);
-    border-color: rgba(245, 158, 11, .45);
+    background: rgba(179,89,0,0.54);
+    border-color: rgba(179,89,0,0.74);
     border-left-color: #f59e0b
 }
 
@@ -2995,8 +2993,6 @@ div.cbi-value var.cbi-tooltip-container {
 
 body.modal-overlay-active {
     overflow: hidden;
-	height: 100vh;
-
 }
 
 body.modal-overlay-active #modal_overlay {
@@ -3329,12 +3325,20 @@ body.modal-overlay-active .modal {
 }
 
 .controls {
-    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 16px;
     margin-bottom: 16px
 }
 
+.controls > *:first-child,
+.controls > * > label {
+  min-width: auto !important;
+}
+
+.controls > * {
+        min-width: 0;
+    }
+	
 .controls>div:not(.pager) {
     padding: 16px;
     background: var(--fh-tint);
@@ -3343,6 +3347,9 @@ body.modal-overlay-active .modal {
 }
 
 .controls label {
+	overflow-wrap: anywhere;
+	white-space:normal;
+	word-break:break-word;
     font-weight: 600;
 	margin-bottom:10px;
 }
@@ -3357,6 +3364,41 @@ body.modal-overlay-active .modal {
     margin-bottom: 16px;
     font-family: var(--fh-mono);
     color: var(--fh-text-strong)
+}
+
+#content_syslog>div:has(>input) {
+    display: grid;
+    grid-template-columns: max-content max-content 9em minmax(0, 360px);
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px !important
+}
+
+#content_syslog>div>label {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    margin: 0 !important
+}
+
+#content_syslog>div>input[type=checkbox] {
+    --fh-check-size: 20px;
+    margin: 0
+}
+
+#content_syslog>div>:is(select, input:not([type=checkbox])) {
+    grid-column: 4;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important
+}
+
+#content_syslog :is(#logFromTime, #logTextFilter)+label {
+    grid-column: 3
+}
+
+#content_syslog #logSeveritySelect+label {
+    grid-column: 4
 }
 
 #channel_graph,

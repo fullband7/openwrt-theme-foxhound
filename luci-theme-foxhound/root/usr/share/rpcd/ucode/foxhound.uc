@@ -10,9 +10,24 @@ const STATE_DIR = '/tmp/foxhound';
 const INTERNET_TTL = 30;
 const VPN_GEOIP_TTL = 300;
 const VPN_GEOIP_SETTLE_TTL = 15;
-const VPN_GEOIP_RETRY_TTL = 5;
+const VPN_GEOIP_RETRY_TTL = 15;
 const VPN_GEOIP_LOCK_TTL = 30;
 const VPN_GEOIP_MAX_BYTES = 16384;
+const VPN_GEOIP_PROVIDERS = [
+	'https://ifconfig.co/json',
+	'https://ipwho.is/',
+	'https://api.country.is/?fields=city'
+];
+const VPN_HELPERS = /\/bin\/(dnsmasq|chinadns-ng|dns2socks|haproxy|smartdns|ipt2socks)/;
+const VPN_APPS = [
+	{ package: 'passwall2', label: 'PassWall 2', config: 'passwall2', toggle: true, proc: /^\/tmp\/etc\/passwall2\/bin\//, skip: VPN_HELPERS },
+	{ package: 'passwall', label: 'PassWall', config: 'passwall', toggle: true, proc: /^\/tmp\/etc\/passwall\/bin\//, skip: VPN_HELPERS },
+	{ package: 'openclash', label: 'OpenClash', config: 'openclash', proc: /^\/etc\/openclash\/(clash|core\/)/ },
+	{ package: 'homeproxy', label: 'HomeProxy', config: 'homeproxy', proc: /sing-box run --config \/var\/run\/homeproxy\/sing-box-c\.json/ },
+	{ package: 'nikki', label: 'Nikki', config: 'nikki', proc: /mihomo -d \/etc\/nikki\// },
+	{ package: 'ssrplus', label: 'SSR Plus+', config: 'shadowsocksr', proc: /^\/var\/etc\/ssrplus\/bin\//, skip: VPN_HELPERS },
+	{ package: 'openvpn', label: 'OpenVPN', config: 'openvpn', proc: /^(\/usr\/sbin\/)?openvpn( |$)/ }
+];
 const ABOUT_MAX_LEN = 30;
 const ABOUT_MAX_BYTES = 120;
 const TASKBAR_MAX_ITEMS = 16;
@@ -440,45 +455,23 @@ function has_uci_config(name) {
 	return is_file('/etc/config/' + name);
 }
 
-function process_cmdline_contains(needle) {
-	for (let entry in lsdir('/proc') || []) {
-		if (!is_digits(entry))
+function scan_vpn_processes() {
+	let found = {};
+	for (let pid in lsdir('/proc') || []) {
+		if (!is_digits(pid))
 			continue;
-		let cmdline = readfile('/proc/' + entry + '/cmdline', 4096);
-		if (cmdline != null && index(cmdline, needle) >= 0)
-			return true;
-	}
-	return false;
-}
-
-function process_comm_equals(name) {
-	for (let entry in lsdir('/proc') || []) {
-		if (!is_digits(entry))
+		let raw = readfile('/proc/' + pid + '/cmdline', 4096);
+		if (!raw)
 			continue;
-		if (read_trimmed('/proc/' + entry + '/comm') == name)
-			return true;
+		let line = join(' ', split(raw, '\x00'));
+		for (let app in VPN_APPS) {
+			if (match(line, app.proc) && !(app.skip && match(line, app.skip))) {
+				found[app.package] ??= [];
+				push(found[app.package], int(pid));
+			}
+		}
 	}
-	return false;
-}
-
-function check_passwall2() {
-	let result = { installed: false, active: false };
-	if (!has_uci_config('passwall2'))
-		return result;
-	result.installed = true;
-	if (cursor().get('passwall2', '@global[0]', 'enabled') != '1')
-		return result;
-	result.active = process_cmdline_contains('passwall2');
-	return result;
-}
-
-function check_openvpn() {
-	let result = { installed: false, active: false };
-	if (!has_uci_config('openvpn'))
-		return result;
-	result.installed = true;
-	result.active = process_comm_equals('openvpn');
-	return result;
+	return found;
 }
 
 function cap_utf8(v, max_bytes) {
@@ -524,96 +517,78 @@ function is_valid_ip(v) {
 		match(v, /^[0-9A-Fa-f:.]+$/) != null;
 }
 
-function load_geoip_cache(path, pkg) {
-	let geo = { ip: '', country: '', city: '', expires: 0 };
-	let data = readfile(path, 4096);
-	if (data == null)
-		return geo;
-	let lines = split(data, '\n');
-	if (length(lines) < 5 || lines[0] != pkg || !is_digits(lines[1]))
-		return geo;
-	if (lines[2] != '' && !is_valid_ip(lines[2]))
-		return geo;
-	if (index(lines[3], '"') >= 0 || index(lines[3], '\\') >= 0 ||
-	    index(lines[4], '"') >= 0 || index(lines[4], '\\') >= 0)
-		return geo;
-	geo.expires = int(lines[1]);
-	geo.ip = lines[2];
-	geo.country = sanitize_geo(lines[3]);
-	geo.city = sanitize_geo(lines[4]);
-	return geo;
+function load_geoip_cache(path, key) {
+	let geo = null;
+	try {
+		geo = json(readfile(path, 4096) || '');
+	}
+	catch (e) {
+		geo = null;
+	}
+	return geo?.key == key ? geo : { ip: '', country: '', city: '', expires: 0 };
 }
 
-function fetch_geoip_async(pkg, cache_file, gen, previous) {
-	let ttl = previous.ip ? VPN_GEOIP_TTL : VPN_GEOIP_SETTLE_TTL;
-	let raw = run_fixed("uclient-fetch -q -O- --timeout=6 --header='Accept: application/json' 'https://ifconfig.co/json' 2>/dev/null", VPN_GEOIP_MAX_BYTES).out;
-	let ip = '';
-	let country = '';
-	let city = '';
-	let parsed = null;
-	if (raw) {
+function lookup_geoip() {
+	for (let url in VPN_GEOIP_PROVIDERS) {
+		let raw = run_fixed("uclient-fetch -4 -q -O- --timeout=4 --header='Accept: application/json' '" + url + "' 2>/dev/null", VPN_GEOIP_MAX_BYTES).out;
+		let data = null;
 		try {
-			parsed = json(raw);
+			data = json(raw);
 		}
 		catch (e) {
-			parsed = null;
+			data = null;
 		}
+		if (type(data) != 'object' || !is_valid_ip(data.ip))
+			continue;
+		let country = data.country_iso ?? data.country_code ?? data.country;
+		return {
+			ip: data.ip,
+			country: type(country) == 'string' && match(country, /^[A-Z]{2}$/) ? country : '',
+			city: sanitize_geo(data.city)
+		};
 	}
-	if (type(parsed) == 'object' && is_valid_ip(parsed.ip)) {
-		ip = parsed.ip;
-		country = sanitize_geo(parsed.country_iso);
-		city = sanitize_geo(parsed.city);
-	}
-	else {
-		ip = previous.ip;
-		country = previous.country;
-		city = previous.city;
-		ttl = VPN_GEOIP_RETRY_TTL;
-	}
-	let state_line = read_trimmed(STATE_DIR + '/vpn_active_state') || '';
-	let parts = split(state_line, ':');
-	if (parts[length(parts) - 1] != gen)
-		return;
-	write_atomic(cache_file, pkg + '\n' + (time() + ttl) + '\n' + ip + '\n' + country + '\n' + city + '\n');
+	return null;
+}
+
+function fetch_geoip(cache_file, key, previous) {
+	let found = lookup_geoip();
+	let ttl = !found ? VPN_GEOIP_RETRY_TTL : previous.ip ? VPN_GEOIP_TTL : VPN_GEOIP_SETTLE_TTL;
+	let geo = found ?? previous;
+	write_atomic(cache_file, sprintf('%J', {
+		key: key,
+		ip: geo.ip,
+		country: geo.country,
+		city: geo.city,
+		expires: time() + ttl
+	}));
 }
 
 function vpn_reply(vpn, now) {
 	let geo = { ip: '', country: '', city: '', expires: 0 };
-	if (ensure_state_dir()) {
-		let state_file = STATE_DIR + '/vpn_active_state';
-		let current_state = vpn.package + ':' + (vpn.active ? '1' : '0');
-		let state_line = read_trimmed(state_file) || '';
-		let split_at = rindex(state_line, ':');
-		let previous_state = split_at >= 0 ? substr(state_line, 0, split_at) : '';
-		let gen = split_at >= 0 ? substr(state_line, split_at + 1) : '';
-		if (previous_state != current_state || !gen) {
-			gen = now + '.' + (++seq);
-			unlink(STATE_DIR + '/vpn_geoip_cache');
-			write_atomic(state_file, current_state + ':' + gen);
+	let busy = false;
+	if (vpn.active && ensure_state_dir()) {
+		let cache_file = STATE_DIR + '/vpn_geoip_cache';
+		let lock_dir = cache_file + '.lock';
+		geo = load_geoip_cache(cache_file, vpn.key);
+		let lock_st = stat(lock_dir);
+		if (lock_st && now - lock_st.mtime > VPN_GEOIP_LOCK_TTL) {
+			rmdir(lock_dir);
+			lock_st = null;
 		}
-		if (vpn.active) {
-			let cache_file = STATE_DIR + '/vpn_geoip_cache';
-			geo = load_geoip_cache(cache_file, vpn.package);
-			if (!(now < geo.expires && geo.expires - now <= VPN_GEOIP_TTL)) {
-				let lock_dir = cache_file + '.lock';
-				let lock_st = stat(lock_dir);
-				if (lock_st && now - lock_st.mtime > VPN_GEOIP_LOCK_TTL)
-					rmdir(lock_dir);
-				if (mkdir(lock_dir, 0o700)) {
-					let previous = geo;
-					let started = task(() => {
-						try {
-							fetch_geoip_async(vpn.package, cache_file, gen, previous);
-						}
-						catch (e) {
-						}
-						rmdir(lock_dir);
-						return null;
-					}, () => {});
-					if (!started)
-						rmdir(lock_dir);
+		busy = !!lock_st;
+		if (!busy && !(now < geo.expires && geo.expires - now <= VPN_GEOIP_TTL) && mkdir(lock_dir, 0o700)) {
+			let previous = geo;
+			busy = !!task(() => {
+				try {
+					fetch_geoip(cache_file, vpn.key, previous);
 				}
-			}
+				catch (e) {
+				}
+				rmdir(lock_dir);
+				return null;
+			}, () => {});
+			if (!busy)
+				rmdir(lock_dir);
 		}
 	}
 	return {
@@ -622,57 +597,76 @@ function vpn_reply(vpn, now) {
 		active: vpn.active,
 		ip: geo.ip,
 		country_iso: geo.country,
-		city: geo.city
+		city: geo.city,
+		pending: busy && !geo.ip
 	};
 }
 
-function select_vpn_finish(pw2, wg, request, now) {
-	let vpn = { package: '', label: '', active: false };
-	if (wg.active) {
-		vpn = { package: 'wireguard', label: 'WireGuard', active: true };
-		request.reply(vpn_reply(vpn, now));
-		return;
+function peer_endpoint(c, iface) {
+	let endpoint = null;
+	c.foreach('network', iface.proto + '_' + iface.interface, (peer) => {
+		if (peer.disabled != '1' && peer.endpoint_host)
+			endpoint ??= peer.endpoint_host;
+	});
+	return endpoint;
+}
+
+function find_tunnel(reply) {
+	let c = cursor();
+	let idle = null;
+	for (let iface in reply?.interface ?? []) {
+		if (iface?.proto != 'wireguard' && iface?.proto != 'amneziawg')
+			continue;
+		let endpoint = peer_endpoint(c, iface);
+		if (!endpoint)
+			continue;
+		let vpn = {
+			package: iface.proto,
+			label: iface.proto == 'wireguard' ? 'WireGuard' : 'AmneziaWG',
+			active: iface.up == true,
+			key: iface.proto + ':' + iface.interface + ':' + endpoint
+		};
+		if (vpn.active)
+			return vpn;
+		idle ??= vpn;
 	}
-	let ovpn = check_openvpn();
-	if (ovpn.active)
-		vpn = { package: 'openvpn', label: 'OpenVPN', active: true };
-	else if (pw2.installed)
-		vpn = { package: 'passwall2', label: 'PassWall 2', active: false };
-	else if (wg.installed)
-		vpn = { package: 'wireguard', label: 'WireGuard', active: false };
-	else if (ovpn.installed)
-		vpn = { package: 'openvpn', label: 'OpenVPN', active: false };
-	request.reply(vpn_reply(vpn, now));
+	return idle;
+}
+
+function select_vpn(tunnel) {
+	let processes = scan_vpn_processes();
+	let active = null;
+	let idle = null;
+	for (let app in VPN_APPS) {
+		if (!has_uci_config(app.config))
+			continue;
+		let pids = processes[app.package];
+		if (pids && (!app.toggle || cursor().get(app.config, '@global[0]', 'enabled') == '1')) {
+			active = {
+				package: app.package,
+				label: app.label,
+				active: true,
+				key: app.package + ':' + join(',', slice(sort(pids), 0, 8))
+			};
+			break;
+		}
+		idle ??= { package: app.package, label: app.label, active: false };
+	}
+	if (active && active.package != 'openvpn')
+		return active;
+	if (tunnel?.active)
+		return tunnel;
+	if (active)
+		return active;
+	if (tunnel && (!idle || idle.package == 'openvpn'))
+		return tunnel;
+	return idle ?? { package: '', label: '', active: false };
 }
 
 function rpc_vpn_status(request) {
-	let now = time();
-	let pw2 = check_passwall2();
-	if (pw2.active)
-		return vpn_reply({ package: 'passwall2', label: 'PassWall 2', active: true }, now);
-	if (!has_uci_config('network')) {
-		let ovpn = check_openvpn();
-		let vpn = { package: '', label: '', active: false };
-		if (ovpn.active)
-			vpn = { package: 'openvpn', label: 'OpenVPN', active: true };
-		else if (pw2.installed)
-			vpn = { package: 'passwall2', label: 'PassWall 2', active: false };
-		else if (ovpn.installed)
-			vpn = { package: 'openvpn', label: 'OpenVPN', active: false };
-		return vpn_reply(vpn, now);
-	}
 	return ubus.defer('network.interface', 'dump', {}, (code, reply) => {
-		let wg = { installed: false, active: false };
-		if (code == 0 && type(reply) == 'object' && type(reply.interface) == 'array') {
-			for (let iface in reply.interface) {
-				if (type(iface) == 'object' && iface.proto == 'wireguard') {
-					wg.installed = true;
-					if (iface.up == true)
-						wg.active = true;
-				}
-			}
-		}
-		select_vpn_finish(pw2, wg, request, now);
+		let tunnel = find_tunnel(code == 0 ? reply : null);
+		request.reply(vpn_reply(select_vpn(tunnel), time()));
 	});
 }
 

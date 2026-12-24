@@ -300,6 +300,7 @@
 
     :where(#view) .table:not(.cbi-section-table) .tr>.td[data-title] {
         display: block;
+		text-align: left !important;
         width: auto;
         padding: 0;
         overflow-wrap: anywhere;
@@ -419,6 +420,14 @@
     [data-page=admin-network-wireless] #cbi-wireless-wifi-device .td[data-name=_badge] {
         width: auto
     }
+	.controls {
+		display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+    }
+	
+	.table .tr:not(.cbi-section-table-titles):not(.table-titles):hover>.td {
+    background:none;
+}
 }
 
 @media screen and (max-width: 700px) {
@@ -528,10 +537,22 @@
         text-align: center
     }
 	
-	body[data-page="admin-status-logs-syslog"] select {
-	margin-top:10px
+    #content_syslog>div:has(>input) {
+        grid-template-columns: max-content max-content minmax(0, 1fr);
+        row-gap: 4px;
+        margin-bottom: 12px !important
+    }
+
+    #content_syslog>div>:is(select, input:not([type=checkbox])),
+    #content_syslog :is(#logFromTime, #logSeveritySelect, #logTextFilter)+label {
+        grid-column: 1 / -1
+    }
+
+    #content_syslog :is(#logFacilitySelect, #logFromTime, #logTextFilter)~:is(label, input[type=checkbox]) {
+        margin-top: 8px !important
     }
     .cbi-section-table-row td > em {padding:10px}
+	
 
 }
 

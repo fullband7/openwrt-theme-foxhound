@@ -20,27 +20,33 @@
     --fh-i-menu: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M4 12h16M4 17h16'/></svg>")
 }
 
-.menu-status {
+.menu-status,
+.nav-sec-status {
     --fh-i: var(--fh-i-status)
 }
 
-.menu-system {
+.menu-system,
+.nav-sec-system {
     --fh-i: var(--fh-i-system)
 }
 
-.menu-network {
+.menu-network,
+.nav-sec-network {
     --fh-i: var(--fh-i-network)
 }
 
-.menu-services {
+.menu-services,
+.nav-sec-services {
     --fh-i: var(--fh-i-services)
 }
 
-.menu-vpn {
+.menu-vpn,
+.nav-sec-vpn {
     --fh-i: var(--fh-i-vpn)
 }
 
-.menu-statistics {
+.menu-statistics,
+.nav-sec-statistics {
     --fh-i: var(--fh-i-statistics)
 }
 

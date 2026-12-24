@@ -18,10 +18,11 @@
     }
     const l = new WeakSet;
 
-    function g(i, r) {
+    function g(i, r, s) {
         const a = i.querySelector(":scope > a.menu"),
-            u = i.querySelector(":scope > .dropdown-menu");
-        if (u && r && u.scrollHeight > 0) u.style.setProperty("--fh-sub-h", u.scrollHeight + "px");
+            u = i.querySelector(":scope > .dropdown-menu"),
+            h = r && u ? (s != null ? s : u.scrollHeight) : 0;
+        if (u && h > 0) u.style.setProperty("--fh-sub-h", h + "px");
         i.classList.toggle("open", r), a && a.setAttribute("aria-expanded", r ? "true" : "false")
     }
 
@@ -39,8 +40,10 @@
             const u = a.closest("li.dropdown");
             if (!u) return;
             r.preventDefault();
-            const w = u.classList.contains("open");
-            f(u, i), g(u, !w)
+            const w = u.classList.contains("open"),
+                m = !w ? u.querySelector(":scope > .dropdown-menu") : null,
+                s = m ? m.scrollHeight : 0;
+            f(u, i), g(u, !w, s)
         }, !0))
     }
 
