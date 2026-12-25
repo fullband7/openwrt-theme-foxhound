@@ -1,0 +1,74 @@
+name: Deploy Demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/demo/**"
+      - "luci-theme-foxhound/htdocs/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout docs and theme assets
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            docs/demo
+            luci-theme-foxhound/htdocs
+
+      - name: Prepare site
+        run: |
+          test -f docs/demo/index.html || { echo "::error::docs/demo/index.html not found"; exit 1; }
+          mkdir _site
+          cp -R docs/demo _site/demo
+          mkdir -p _site/demo/luci-static
+          cp -R luci-theme-foxhound/htdocs/luci-static/foxhound _site/demo/luci-static/
+          printf '%s\n' \
+            '<!doctype html>' \
+            '<meta charset="utf-8">' \
+            '<meta http-equiv="refresh" content="0; url=demo/">' \
+            '<title>FoxHound demo</title>' \
+            '<a href="demo/">Open the FoxHound demo</a>' > _site/index.html
+
+      - name: Check local links in the demo
+        working-directory: _site/demo
+        run: |
+          missing=0
+          for ref in $(grep -ohE '(href|src)="[^":#?]+\.(html|js|css|svg|png|jpg)' *.html | cut -d'"' -f2 | sort -u); do
+            [ -f "$ref" ] || { echo "::error::Missing file in demo: $ref"; missing=1; }
+          done
+          exit $missing
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
