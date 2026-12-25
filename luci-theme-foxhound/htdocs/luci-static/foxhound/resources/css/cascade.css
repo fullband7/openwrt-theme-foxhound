@@ -3341,8 +3341,8 @@ body.modal-overlay-active .modal {
 	
 .controls>div:not(.pager) {
     padding: 16px;
-    background: var(--fh-tint);
-    border: 1px solid var(--fh-line);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: var(--fh-r-md)
 }
 

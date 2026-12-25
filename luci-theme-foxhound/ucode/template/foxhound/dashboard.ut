@@ -411,5 +411,5 @@ body{background-color:var(--body-bg)}body:before{background-color:transparent;ba
 		.then((next) => setTimeout(tick, next ? next * 1000 : INTERVAL));
 	tick();
 });</script>
-<script src="{{ media }}/resources/js/widget.js?v=1e2ce5cd359ec0c8f167bedbc2964cfd"></script>
+<script src="{{ media }}/resources/js/widget.js?v=e9634b9b5ad99e5a5b0013955bd598cd"></script>
 {% include('footer') %}
