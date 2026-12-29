@@ -147,6 +147,14 @@ html {
 	  overflow: hidden
 }
 
+html body::before,
+#bg-overlay,
+#fh-animations-bg {
+    bottom: auto !important;
+    height: 100vh !important;
+    height: 100lvh !important;
+}
+
 body {
     display: grid;
     grid-template-columns: var(--fh-nav-w) minmax(0, 1fr);

@@ -258,6 +258,11 @@ body .block h4 {
     padding: 0
 }
 
+.up-modal {
+background: var(--pw-panel-bg)!important;
+	
+}
+
 [data-page=admin-services-passwall2-acl] #cbi-passwall2-global .cbi-value {
     display: block !important
 }
@@ -540,7 +545,7 @@ body[data-page=admin-services-passwall2-node_list] #reassign_group_div {
     padding: 20px;
     background: var(--pw-panel-bg);
     border: 1px solid var(--pw-border);
-    border-radius: 28px;
+    border-radius: 8px;
     box-shadow: 0 20px 35px var(--passwall-panel-shadow)
 }
 
@@ -563,7 +568,6 @@ body[data-page=admin-services-passwall2-node_list] #nodes_link {
 body[data-page=admin-services-passwall2-node_list] #add_link_button_container .btn,
 body[data-page=admin-services-passwall2-node_list] #reassign_group_button_container .btn {
     padding: .4rem 1rem;
-    border-radius: 40px
 }
 
 body[data-page=admin-services-passwall2-node_list] .custom-dropdown {
