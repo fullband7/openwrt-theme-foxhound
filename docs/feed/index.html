@@ -34,7 +34,7 @@ pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regu
 #status{color:var(--fox);min-height:1.5em;margin:6px 0 0}
 </style>
 </head>
-<body data-feed="" data-apk-index="apk/packages.adb" data-apk-key="foxhound.pem" data-opkg-dir="opkg" data-keys-dir="keys" data-opkg-key="foxhound.pub" data-anim="luci-foxhound-animations">
+<body data-feed="" data-apk-index="apk/packages.adb" data-apk-key="foxhound.pem" data-opkg-dir="opkg" data-keys-dir="keys" data-opkg-key="foxhound.pub" data-anim="foxhound-theme-animated">
 <main>
 <header>
 <h1 data-i18n="title">FoxHound Theme Feed</h1>
@@ -99,7 +99,7 @@ $("[data-i18n]").forEach(e=>en[e.dataset.i18n]=e.textContent);
 const auto=new URL(".",location.href).href;
 const feed=(d.feed||(location.protocol==="https:"?auto:"")).replace(/\/+$/,"");
 const safe=(v,f)=>/^[A-Za-z0-9._\/-]+$/.test(v)?v:f;
-const vars={FEED:/^https:\/\/[A-Za-z0-9._~\/-]+$/.test(feed)?feed:"https://USER.github.io/REPO",APK_INDEX:safe(d.apkIndex,"apk/packages.adb"),APK_KEY:safe(d.apkKey,"foxhound.pem"),OPKG_DIR:safe(d.opkgDir,"opkg"),KEYS_DIR:safe(d.keysDir,"keys"),OPKG_KEY:safe(d.opkgKey,"foxhound.pub"),ANIM:safe(d.anim,"luci-foxhound-animations")};
+const vars={FEED:/^https:\/\/[A-Za-z0-9._~\/-]+$/.test(feed)?feed:"https://USER.github.io/REPO",APK_INDEX:safe(d.apkIndex,"apk/packages.adb"),APK_KEY:safe(d.apkKey,"foxhound.pem"),OPKG_DIR:safe(d.opkgDir,"opkg"),KEYS_DIR:safe(d.keysDir,"keys"),OPKG_KEY:safe(d.opkgKey,"foxhound.pub"),ANIM:safe(d.anim,"foxhound-theme-animated")};
 let current=en,fa=null;
 $("pre").forEach(pre=>{
 pre.textContent=pre.textContent.replace(/\{([A-Z_]+)\}/g,(m,k)=>vars[k]??m);
