@@ -1,32 +1,51 @@
-name: Deploy Demo
+name: Deploy Site
 
 on:
   push:
     branches: [main]
     paths:
       - "docs/demo/**"
+      - "docs/feed/**"
       - "luci-theme-foxhound/htdocs/**"
       - ".github/workflows/pages.yml"
+  release:
+    types: [published, edited, deleted]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'release' && 'trigger' || 'deploy' }}
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build Site
+  trigger:
+    name: Trigger Deploy
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Run this workflow on the default branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+
+  build:
+    name: Build Site
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout docs and theme assets
         uses: actions/checkout@v7
         with:
           sparse-checkout: |
             docs/demo
+            docs/feed
             luci-theme-foxhound/htdocs
 
       - name: Prepare site
@@ -51,6 +70,45 @@ jobs:
             [ -f "$ref" ] || { echo "::error::Missing file in demo: $ref"; missing=1; }
           done
           exit $missing
+
+      - name: Add the latest release packages to the feed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d docs/feed ] || exit 0
+
+          if grep -rqE -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' -e '^untrusted comment: .*(private|secret) key' docs/feed; then
+            echo "::error::Private key found in docs/feed"
+            exit 1
+          fi
+
+          cp -R docs/feed _site/feed
+          release="$RUNNER_TEMP/release"
+          gh release download --repo "$GITHUB_REPOSITORY" --dir "$release" --pattern '*.apk' --pattern '*.ipk'
+
+          for index in $(find _site/feed -name Packages); do
+            dir=$(dirname "$index")
+            if [ -f "$dir/Packages.gz" ]; then
+              gunzip -c "$dir/Packages.gz" | cmp - "$index"
+            fi
+            awk '$1 == "Filename:" { f = $2 } $1 == "SHA256sum:" { s = $2 } /^$/ { if (f) print s, f; f = s = "" } END { if (f) print s, f }' "$index" > "$RUNNER_TEMP/files"
+            while read -r sum file; do
+              cp "$release/${file##*/}" "$dir/$file"
+              echo "$sum  $dir/$file" | sha256sum -c -
+            done < "$RUNNER_TEMP/files"
+          done
+
+          for index in $(find _site/feed -name packages.adb); do
+            cp "$release"/*.apk "$(dirname "$index")/"
+            docker run --rm -v "$PWD/_site/feed:/feed:ro" alpine:3.23 sh -ec '
+              mkdir /tmp/keys /tmp/out
+              cp /feed/keys/*.pem /tmp/keys/
+              names=$(apk --allow-untrusted adbdump "/feed/$1" | sed -n "s/^  - name: //p")
+              test -n "$names"
+              apk --keys-dir /tmp/keys --repositories-file /dev/null --repository "/feed/$1" --no-cache fetch -o /tmp/out $names
+            ' sh "${index#_site/feed/}"
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
