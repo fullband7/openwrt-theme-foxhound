@@ -1,0 +1,33 @@
+{%
+	import { cursor } from 'uci';
+	const config = cursor();
+	const raw_effect = config.get('fh-animations', 'settings', 'effect');
+	const on_dashboard = config.get('fh-animations', 'settings', 'dashboard') != '0';
+	const on_login = config.get('fh-animations', 'settings', 'login') != '0';
+	const effect = (raw_effect in [ 'waves', 'birds', 'net', 'rings' ]) ? raw_effect : 'none';
+	const effect_label = (effect == 'none') ? _('None') : `${uc(substr(effect, 0, 1))}${substr(effect, 1)}`;
+-%}
+<div class="cbi-value">
+	<div class="cbi-value-header">{{ _('Background Animations') }}</div>
+	<div class="cbi-value-field">
+		<div style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 24px">
+			<label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;white-space:nowrap">
+				<input type="checkbox" id="fh-animations-dashboard"{% if (on_dashboard): %} checked{% endif %}>
+				<span>{{ _('Dashboard') }}</span>
+			</label>
+			<label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;white-space:nowrap">
+				<input type="checkbox" id="fh-animations-login"{% if (on_login): %} checked{% endif %}>
+				<span>{{ _('Login Page') }}</span>
+			</label>
+		</div>
+		<select id="fh-animations-select" class="cbi-input-select" data-current="{{ entityencode(effect, true) }}" data-dashboard="{{ on_dashboard ? 1 : 0 }}" aria-label="{{ entityencode(_('Background Animations'), true) }}">
+			<option value="{{ entityencode(effect, true) }}" selected>{{ entityencode(effect_label, true) }}</option>
+		</select>
+		<p id="fh-animations-error" role="alert" style="margin:0;font-size:14px;font-weight:600;line-height:1.5;color:var(--error-text-color)" hidden></p>
+		<p id="fh-animations-note" role="status" style="margin:0;font-size:13px;line-height:1.6;color:var(--upload-note-color)" hidden></p>
+		<div style="margin-top:auto">
+			<button type="button" id="fh-animations-apply" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply" disabled>{{ _('Apply') }}</button>
+		</div>
+	</div>
+</div>
+<script src="/luci-static/fh_animated/settings.js?v={# PKG_VERSION #}"></script>

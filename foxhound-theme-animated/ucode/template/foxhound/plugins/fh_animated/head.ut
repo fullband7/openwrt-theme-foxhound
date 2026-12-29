@@ -1,0 +1,12 @@
+{%
+	import { cursor } from 'uci';
+	const config = cursor();
+	const effect = config.get('fh-animations', 'settings', 'effect');
+	const target = blank_page ? 'login' : 'dashboard';
+-%}
+{% if ((effect in [ 'waves', 'birds', 'net', 'rings' ]) && config.get('fh-animations', 'settings', target) != '0'): %}
+<style id="fh-animations-veil">html body:before{background-image:none!important}</style>
+<script src="/luci-static/fh_animated/three.min.js?v={# PKG_VERSION #}"></script>
+<script src="/luci-static/fh_animated/vanta.{{ effect }}.min.js?v={# PKG_VERSION #}"></script>
+<script src="/luci-static/fh_animated/loader.js?v={# PKG_VERSION #}" data-effect="{{ entityencode(effect, true) }}"{% if (!blank_page): %} data-overlay{% endif %} onerror="document.getElementById('fh-animations-veil')?.remove();document.documentElement.setAttribute('data-fh-animations','load-failed')"></script>
+{% endif %}

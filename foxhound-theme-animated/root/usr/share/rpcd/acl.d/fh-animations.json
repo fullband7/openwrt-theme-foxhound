@@ -1,0 +1,15 @@
+{
+	"fh-animations": {
+		"description": "Manage the FoxHound background animation",
+		"read": {
+			"ubus": {
+				"fh-animations": [ "list" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"fh-animations": [ "set" ]
+			}
+		}
+	}
+}
