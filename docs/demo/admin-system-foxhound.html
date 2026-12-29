@@ -5,6 +5,7 @@
 		<link rel="stylesheet" href="luci-static/foxhound/resources/css/cascade.css">
 		<link id="fh-theme-css" rel="stylesheet" href="luci-static/foxhound/resources/css/palette/dark.css">
 		<script src="luci-static/resources/theme-mode.js"></script>
+		<script src="luci-static/resources/theme-animations.js"></script>
 		<link rel="stylesheet" href="luci-static/foxhound/resources/css/mobile.css">
 		<link rel="stylesheet" href="luci-static/foxhound/resources/css/icons.css">
 		<link rel="stylesheet" href="luci-static/foxhound/resources/css/passwall.css">
@@ -202,6 +203,29 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
                     <div>
                         <button type="button" id="upload_bg_login_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
                         <button type="button" id="reset_bg_login_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Remove</button>
+                    </div>
+                </div>
+            </div>
+            <div class="cbi-value">
+                <div class="cbi-value-header">Background Animations</div>
+                <div class="cbi-value-field">
+                    <div style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 24px">
+                        <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;white-space:nowrap">
+                            <input type="checkbox" id="fh-animations-dashboard" checked>
+                            <span>Dashboard</span>
+                        </label>
+                        <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;white-space:nowrap">
+                            <input type="checkbox" id="fh-animations-login" checked>
+                            <span>Login Page</span>
+                        </label>
+                    </div>
+                    <select id="fh-animations-select" class="cbi-input-select" data-current="none" data-dashboard="1" aria-label="Background Animations">
+                        <option value="none" selected>None</option>
+                    </select>
+                    <p id="fh-animations-error" role="alert" style="margin:0;font-size:14px;font-weight:600;line-height:1.5;color:var(--error-text-color)" hidden></p>
+                    <p id="fh-animations-note" role="status" style="margin:0;font-size:13px;line-height:1.6;color:var(--upload-note-color)" hidden></p>
+                    <div style="margin-top:auto">
+                        <button type="button" id="fh-animations-apply" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply" disabled>Apply</button>
                     </div>
                 </div>
             </div>
