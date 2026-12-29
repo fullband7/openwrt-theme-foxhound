@@ -28,6 +28,7 @@ FoxHound rebuilds the default LuCI Bootstrap look from the ground up. You get a 
 | 🔌 **PassWall2 ready** | PassWall2 pages are detected and styled to match, with no broken layouts. |
 | 🔄 **Update notifications** | the theme tells you when a new release is available and shows the release notes inside LuCI. |
 | 🚀 **Fast and light** | A rewritten stylesheet built on modern CSS, with smooth and lightweight animations. |
+| ✨ **Animated backgrounds** | Install the optional FoxHound Background Animations plugin to add Waves, Birds, Net or Rings effects to the dashboard and login page. |
 
 ## 📱 Fully Responsive
 
@@ -54,28 +55,20 @@ FoxHound is built for personal use and may look slightly different on some devic
 
 ## 📥 Installation
 
-Connect to your router over SSH and run :
+Connect to your router over SSH and add the FoxHound feed once :
 
 ```sh
-wget -qO /tmp/foxhound-installer.sh https://raw.githubusercontent.com/fullband7/openwrt-theme-foxhound/main/installer.sh && sh /tmp/foxhound-installer.sh; rm -f /tmp/foxhound-installer.sh
+wget -qO /tmp/fh-feed.sh https://raw.githubusercontent.com/fullband7/openwrt-theme-foxhound/main/feed.sh && sh /tmp/fh-feed.sh; rm -f /tmp/fh-feed.sh
 ```
 
-The installer does everything for you :
+Then install the theme :
 
-- Detects your OpenWrt version and picks the right package (`.apk` or `.ipk`)
-- Downloads and installs the latest release
-- Activates FoxHound as your LuCI theme
+| OpenWrt | Install | Update |
+|---------|---------|--------|
+| 25.12   | `apk add luci-theme-foxhound` | `apk update && apk upgrade luci-theme-foxhound` |
+| 24.10   | `opkg install luci-theme-foxhound` | `opkg update && opkg upgrade luci-theme-foxhound` |
 
-The APK packages are signed. If you wish to install the theme manually, use the public key once so `apk` can verify the package :
-
-```sh
-cat > /etc/apk/keys/foxhound.pem <<'EOF'
------BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwaxp/dkyRae6qdyLckVmyiS4lRCS
-NjKGpEhDaGDD8P6YFic1rO6pIrapaUS20Iyyf4ovJ+Ttv1WQcli0nbSp6g==
------END PUBLIC KEY-----
-EOF
-```
+The script detects your package manager, installs the matching public key and adds the feed, Visit the [Feed](https://fullband7.github.io/openwrt-theme-foxhound/feed/) page for full instructions.
 
 When it finishes, reload LuCI in your browser (`Ctrl + F5`) and log in.
 
@@ -87,6 +80,7 @@ Open **System → Theme Settings** in LuCI to :
 - Change the subtitle text under your router name
 - Upload a logo and wallpaper for the dashboard and for the login page
 - Enable, disable and reorder dashboard widgets
+- Pick an animated background (requires the optional plugin)
 
 Logos support PNG, JPG, GIF and WEBP. Wallpapers support JPG. The maximum upload size is 4MB.
 
@@ -101,6 +95,26 @@ rm -rf /tmp/luci-modulecache
 ```
 
 Then hard-refresh the page in your browser. For another size, replace `8388608` and `8 MB`/`8MB` in the commands above with the byte value and label you want. Theme updates overwrite both files, so repeat this after updating if you still want the higher limit.
+
+### Animated backgrounds
+
+The optional **FoxHound Background Animations** plugin (`luci-foxhound-animations`) adds live WebGL backgrounds to the theme. It is powered by [Vanta.js](https://www.vantajs.com/?effect=birds) and [three.js](https://threejs.org).
+
+Add the feed and install the theme first, then install the plugin package for your OpenWrt version.
+
+```sh
+apk add luci-foxhound-animated
+```
+
+```sh
+opkg install luci-foxhound-animated
+```
+
+Then open **System → Theme Settings → Look & Feel**, find **Background Animations**, choose Waves, Birds, Net or Rings, select **Dashboard**, **Login Page** or both, and click **Apply**. Choose **None** to turn the animation off.
+
+> [!NOTE]
+> * Some WebGL effects are slow on older computers/phones.
+> * Not all effects work on mobile devices. Set a background image or color as a fallback.
 
 ### Create your own palette
 
