@@ -1,0 +1,62 @@
+name: Publish Pages
+
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages-publish
+      queue: max
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download the built files
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.artifact }}
+          path: part
+
+      - name: Update the gh-pages branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ inputs.artifact }}
+        run: |
+          git init -q site
+          cd site
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          old=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
+          if [ -n "$old" ]; then
+            git fetch -q --depth=1 origin "$old"
+            git checkout -q "$old"
+          fi
+          git checkout -q --orphan publish
+          for item in ../part/*; do
+            rm -rf "./${item##*/}"
+            cp -R "$item" .
+          done
+          git add -A -f
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Publish $ARTIFACT from $GITHUB_SHA"
+          git push -q --force-with-lease="refs/heads/gh-pages:$old" origin publish:gh-pages
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
