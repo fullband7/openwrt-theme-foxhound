@@ -16,7 +16,6 @@
 			push(fh_order, id);
 %}
 <style>
-body{background-color:var(--body-bg)}body:before{background-color:transparent;background-image:radial-gradient(circle at 90% 70%,rgba(var(--glow-gradient),.2),transparent 70%);opacity:0;animation:softGlow 4s ease-out forwards}@keyframes softGlow{to{opacity:1}}
 #maincontent:has(.dashboard){min-height:0;padding:0;background:none;border:0;box-shadow:none;animation:none}
 .dashboard{--card-radius:12px;--fh-fade-dash:linear-gradient(90deg,transparent,var(--dash-tr-border) 12%,var(--dash-tr-border) 88%,transparent);--fh-fade-client:linear-gradient(90deg,transparent,var(--fh-client-row-border) 12%,var(--fh-client-row-border) 88%,transparent);padding:0 0 20px;font-size:13px;line-height:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#e0e0e0}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
@@ -375,8 +374,8 @@ body{background-color:var(--body-bg)}body:before{background-color:transparent;ba
 	const [ui, rpc, fs] = libs;
 	const INTERVAL = 20 * 60 * 1000;
 	const HIDDEN = "/tmp/foxhound/update-hidden";
-	const call = rpc.declare({ object: "foxhound", method: "check_update", params: ["force"] });
-	const read = (tries) => call(false).then((r) => r && r.pending && tries > 0
+	const call = rpc.declare({ object: "foxhound", method: "check_update" });
+	const read = (tries) => call().then((r) => r && r.pending && tries > 0
 		? new Promise((done) => setTimeout(done, 1500)).then(() => read(tries - 1))
 		: r);
 	let version, note;
@@ -386,12 +385,11 @@ body{background-color:var(--body-bg)}body:before{background-color:transparent;ba
 			version = r.latest_version;
 			if (note) note.remove();
 			note = ui.addNotification(_("Theme Update Available"), [
-				E("p", {}, [ _("Version %s is available. Installed version: %s").format(r.latest_version, r.current_version) ]),
+				E("p", {}, [ _("Version %s is available. Go to Software page and update lists.").format(r.latest_version) ]),
 				E("a", {
 					class: "btn cbi-button-action",
-					href: L.url("admin/system/foxhound"),
-					click: () => { try { localStorage.setItem("foxhound_active_tab", "update"); } catch {} }
-				}, [ _("View Update") ])
+					href: L.url("admin/system/package-manager")
+				}, [ _("Go to Software page") ])
 			], "info");
 			note.style.flexWrap = "wrap";
 			note.lastElementChild.append(E("button", {
@@ -411,5 +409,5 @@ body{background-color:var(--body-bg)}body:before{background-color:transparent;ba
 		.then((next) => setTimeout(tick, next ? next * 1000 : INTERVAL));
 	tick();
 });</script>
-<script src="{{ media }}/resources/js/widget.js?v=e9634b9b5ad99e5a5b0013955bd598cd"></script>
+<script src="{{ media }}/resources/js/widget.js?v=7a6c429fd4761a45dfb39fae101e5bc4"></script>
 {% include('footer') %}

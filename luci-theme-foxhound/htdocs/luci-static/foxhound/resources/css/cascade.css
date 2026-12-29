@@ -138,6 +138,15 @@ html {
     text-size-adjust: 100%;
 }
 
+#bg-overlay {
+
+      position:fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+	  overflow: hidden
+}
+
 body {
     display: grid;
     grid-template-columns: var(--fh-nav-w) minmax(0, 1fr);

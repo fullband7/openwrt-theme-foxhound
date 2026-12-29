@@ -1,7 +1,6 @@
 :root {
 	color-scheme: light;
     --fixed-gradient: rgba(34, 34, 34, 0.18);
-    --glow-gradient: 34, 34, 34;
     --c-white: #ffffff;
     --c-black: #000000;
     --c-slate-50: #eeeeee;
@@ -264,11 +263,6 @@
 	--widget-spin-top:#d97757;
     --widget-loading: var(--c-black);
     --widget-ft-color: var(--c-black);
-    --fh-update-bg: rgba(35, 140, 0, .26);
-    --fhup-head: #666666;
-    --fhup-body: var(--c-slate-300);
-    --fhup-status: rgba(0, 179, 45, 0.4);
-    --fhup-color: var(--c-black);
     --dash-tr-border: rgba(170, 170, 170, .8);
     --fh-client-row-border: rgba(152, 152, 152, .82);
     --logout-bg: #4d0f10;
@@ -308,7 +302,6 @@
     --zone-wan-alt-bg: #70070a;
     --login-shadow-ambient-color: #00000080;
     --alert-message-color: #131313;
-    --success-upload-bg: #008c69;
     --error-upload-bg: #66001a;
     --error-upload-border: #8c0023;
     --table-header-bg: #ffffff0d;
@@ -358,50 +351,11 @@
     --widget-icon-vpn: #26C6DA;
     --widget-icon-wireless: #AB47BC;
     --widget-icon-network: #FF5722;
-    --dashboard-text-color: var(--c-black);
     --dashboard-progress-track: rgba(187, 187, 187, 0.8);
-    --update-badge-bg: rgba(38, 198, 218, 0.2);
     --skip-button-border: rgba(255, 255, 255, 0.2);
     --internet-status-color: #2693ff;
     --drag-handle-hover-bg: rgba(255, 255, 255, .08);
     --dragging-shadow-color: rgba(0, 0, 0, .3);
-    --update-svg-text-color: #000;
-    --update-check-btn-bg: #006cd9;
-    --update-cyan-border-a30: rgba(38, 198, 218, .3);
-    --update-cyan-border-a50: rgba(38, 198, 218, .5);
-    --update-cyan-border-a45: rgba(38, 198, 218, .45);
-    --update-cyan-border-a70: rgba(38, 198, 218, .7);
-    --update-status-ok-border: rgba(76, 175, 80, .25);
-    --update-status-pending-border: rgba(255, 152, 0, .25);
-    --update-status-error-bg: rgba(244, 67, 54, .06);
-    --update-status-error-border: rgba(244, 67, 54, .25);
-    --update-muted-text: var(--c-slate-600);
-    --update-dim-text: var(--c-slate-500);
-    --update-row-bg: rgba(187, 187, 187, 0.2);
-    --update-row-border: rgba(204, 204, 204, 0.44);
-    --update-badge-gray-bg: rgba(136, 136, 136, 0.2);
-    --update-badge-border: rgba(255, 255, 255, .12);
-    --update-badge-green-bg: rgba(76, 175, 80, .12);
-    --update-badge-green-border: rgba(76, 175, 80, .35);
-    --update-badge-green-color: #81C784;
-    --update-badge-cyan-bg: rgba(38, 198, 218, .12);
-    --update-badge-cyan-border: rgba(38, 198, 218, .4);
-    --update-arrow-color: #555;
-    --update-patch-border: rgba(255, 255, 255, .06);
-    --update-patch-ver-border: rgba(38, 198, 218, .35);
-    --update-code-border: #777777;
-    --update-output-bg: rgba(0, 0, 0, .25);
-    --update-output-border: rgba(255, 255, 255, .05);
-    --update-md-heading-color: #111111;
-    --update-md-code-bg: rgba(110, 118, 129, .3);
-    --update-md-pre-bg: rgba(136, 136, 136, 0.6);
-    --update-md-pre-code-color: #111111;
-    --update-md-quote-color: #8b949e;
-    --update-md-quote-border: #3b434b;
-    --update-md-link-color: #58a6ff;
-    --update-error-title-color: #ef9a9a;
-    --update-pending-title-color: #FFB74D;
-    --update-pkg-label-color: #666;
     --upload-textarea-bg: rgba(17, 17, 17, 0.57) !important;
     --value-header-color: var(--card-title-color);
     --net-port-empty-color: var(--c-slate-600);
@@ -462,15 +416,6 @@ body#cbi-passwall2 * {
     color: var(--c-white) !important
 }
 
-.fh-status-title {
-    color: var(--c-black) !important
-}
-
-.fh-status-sub,
-.fh-ver-label {
-    color: var(--c-black) !important
-}
-
 .save-theme {
     background: var(--button-apply);
     border: var(--button-apply-border);
@@ -483,10 +428,6 @@ body#cbi-passwall2 * {
 
 body[data-page^=admin-services-passwall2] .honor li:first-child {
     color: #222 !important
-}
-
-.fh-card p {
-    color: var(--c-black) !important
 }
 
 body:before {

@@ -164,6 +164,8 @@ html.fh-tb-drag-cursor,html.fh-tb-drag-cursor *{cursor:grabbing !important}
                 </div>
             </div>
 
+            {% include('foxhound/plugin-hook', { hook: 'settings' }) %}
+
         </div>
     </div>
 

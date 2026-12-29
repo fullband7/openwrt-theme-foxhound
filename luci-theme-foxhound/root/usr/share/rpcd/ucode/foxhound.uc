@@ -34,7 +34,6 @@ const TASKBAR_MAX_ITEMS = 16;
 const TASKBAR_PATH_MAX_LEN = 128;
 const GITHUB_MAX_BYTES = 262144;
 const RELEASE_FIELD_MAX_BYTES = 128;
-const RELEASE_BODY_MAX_BYTES = 10000;
 const UPDATE_LOCK_TTL = 45;
 const UPDATE_CACHE_TTL = 1200;
 const UPDATE_ERROR_TTL = 60;
@@ -455,8 +454,10 @@ function has_uci_config(name) {
 	return is_file('/etc/config/' + name);
 }
 
-function scan_vpn_processes() {
+function scan_vpn_processes(apps) {
 	let found = {};
+	if (!length(apps))
+		return found;
 	for (let pid in lsdir('/proc') || []) {
 		if (!is_digits(pid))
 			continue;
@@ -464,7 +465,7 @@ function scan_vpn_processes() {
 		if (!raw)
 			continue;
 		let line = join(' ', split(raw, '\x00'));
-		for (let app in VPN_APPS) {
+		for (let app in apps) {
 			if (match(line, app.proc) && !(app.skip && match(line, app.skip))) {
 				found[app.package] ??= [];
 				push(found[app.package], int(pid));
@@ -634,12 +635,11 @@ function find_tunnel(reply) {
 }
 
 function select_vpn(tunnel) {
-	let processes = scan_vpn_processes();
+	let apps = filter(VPN_APPS, (app) => has_uci_config(app.config));
+	let processes = scan_vpn_processes(apps);
 	let active = null;
 	let idle = null;
-	for (let app in VPN_APPS) {
-		if (!has_uci_config(app.config))
-			continue;
+	for (let app in apps) {
 		let pids = processes[app.package];
 		if (pids && (!app.toggle || cursor().get(app.config, '@global[0]', 'enabled') == '1')) {
 			active = {
@@ -667,7 +667,7 @@ function rpc_vpn_status(request) {
 	return ubus.defer('network.interface', 'dump', {}, (code, reply) => {
 		let tunnel = find_tunnel(code == 0 ? reply : null);
 		request.reply(vpn_reply(select_vpn(tunnel), time()));
-	});
+	}) ?? vpn_reply(select_vpn(null), time());
 }
 
 function normalize_mac(v) {
@@ -968,8 +968,6 @@ function release_version(tag, assets, pkg_ext) {
 
 function fetch_release() {
 	let raw = run_fixed("uclient-fetch -q -O- --timeout=15 --header='Accept: application/vnd.github+json' --user-agent='OpenWrt-LuCI-Updater/1.0' 'https://api.github.com/repos/fullband7/openwrt-theme-foxhound/releases/latest' 2>/dev/null", GITHUB_MAX_BYTES).out;
-	if (!raw)
-		return { error: 'Cannot reach GitHub API. Check internet connectivity.' };
 	let release = null;
 	try {
 		release = json(raw);
@@ -978,7 +976,7 @@ function fetch_release() {
 		release = null;
 	}
 	if (type(release) != 'object' || type(release.tag_name) != 'string' || !release.tag_name)
-		return { error: 'GitHub API responded but release data could not be parsed.' };
+		return { error: true };
 	let assets = [];
 	if (type(release.assets) == 'array') {
 		for (let asset in release.assets) {
@@ -991,8 +989,6 @@ function fetch_release() {
 	}
 	return {
 		tag: cap_utf8(release.tag_name, RELEASE_FIELD_MAX_BYTES),
-		name: cap_utf8(release.name, RELEASE_FIELD_MAX_BYTES),
-		body: cap_utf8(release.body, RELEASE_BODY_MAX_BYTES),
 		assets: assets
 	};
 }
@@ -1015,19 +1011,9 @@ function start_update_fetch(result_file, lock_dir) {
 	return !!started;
 }
 
-function update_error(msg) {
-	let pkg_mgr = get_pkg_manager();
-	return {
-		error: msg,
-		update_available: false,
-		current_version: get_current_version(pkg_mgr) || 'unknown',
-		pkg_manager: pkg_mgr
-	};
-}
-
-function rpc_check_update(args) {
+function rpc_check_update() {
 	if (!ensure_state_dir())
-		return update_error('Temporary state directory is unavailable.');
+		return { update_available: false };
 	let result_file = STATE_DIR + '/update_cache.json';
 	let lock_dir = STATE_DIR + '/update.lock';
 	let lock_st = stat(lock_dir);
@@ -1039,7 +1025,7 @@ function rpc_check_update(args) {
 		return { pending: true };
 	let st = stat(result_file);
 	let result = null;
-	if (args.force != true && st) {
+	if (st) {
 		try {
 			result = json(readfile(result_file, 1048576) || '');
 		}
@@ -1051,25 +1037,17 @@ function rpc_check_update(args) {
 	let age = st ? time() - st.mtime : 0;
 	if (type(result) != 'object' || age < 0 || age >= ttl) {
 		if (!start_update_fetch(result_file, lock_dir))
-			return update_error('Could not start the update check.');
+			return { update_available: false };
 		return { pending: true };
 	}
 	if (result.error)
-		return update_error(result.error);
+		return { update_available: false };
 	let pkg_mgr = get_pkg_manager();
-	let pkg_ext = pkg_mgr == 'apk' ? 'apk' : 'ipk';
 	let current_ver = get_current_version(pkg_mgr) || 'unknown';
-	let latest_ver = release_version(result.tag, result.assets, pkg_ext);
-	let download_url = filter(result.assets, (url) => substr(url, -4) == '.' + pkg_ext)[0] ?? '';
+	let latest_ver = release_version(result.tag, result.assets, pkg_mgr == 'apk' ? 'apk' : 'ipk');
 	return {
-		current_version: current_ver,
 		latest_version: latest_ver,
-		release_title: result.name || result.tag,
-		release_notes: result.body,
-		assets: result.assets,
-		download_url: download_url,
 		update_available: is_newer(latest_ver, current_ver),
-		pkg_manager: pkg_mgr,
 		next_check: ttl - age
 	};
 }
@@ -1244,10 +1222,7 @@ return {
 			call: (request) => rpc_set_taskbar(request.args)
 		},
 		reset_taskbar: { call: (request) => rpc_reset_taskbar() },
-		check_update: {
-			args: { force: false },
-			call: (request) => rpc_check_update(request.args)
-		},
+		check_update: { call: (request) => rpc_check_update() },
 		finalize_logo: { call: (request) => finalize_upload(TMP_LOGO, 'logo', 'logo_url', false) },
 		finalize_login_logo: { call: (request) => finalize_upload(TMP_LOGIN_LOGO, 'login-logo', 'login_logo_url', false) },
 		finalize_bg_main: { call: (request) => finalize_upload(TMP_BG_MAIN, 'bg-main', 'bg_main_url', true) },

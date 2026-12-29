@@ -1,0 +1,14 @@
+{%
+	import { access, lsdir } from 'fs';
+	const plugin_root = '/usr/share/ucode/luci/template/foxhound/plugins';
+	for (let plugin in sort(lsdir(plugin_root) ?? [])) {
+		if (!match(plugin, /^[A-Za-z0-9_-]+$/) || !access(`${plugin_root}/${plugin}/${hook}.ut`))
+			continue;
+		try {
+			include(`foxhound/plugins/${plugin}/${hook}`);
+		}
+		catch (e) {
+			warn(`foxhound: plugin ${plugin} failed: ${e}\n`);
+		}
+	}
+-%}
