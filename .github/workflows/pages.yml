@@ -7,6 +7,7 @@ on:
       - "docs/demo/**"
       - "docs/feed/**"
       - "luci-theme-foxhound/htdocs/**"
+      - "foxhound-theme-animated/htdocs/**"
       - ".github/workflows/pages.yml"
   release:
     types: [published, edited, deleted]
@@ -47,6 +48,7 @@ jobs:
             docs/demo
             docs/feed
             luci-theme-foxhound/htdocs
+            foxhound-theme-animated/htdocs
 
       - name: Prepare site
         run: |
@@ -55,6 +57,7 @@ jobs:
           cp -R docs/demo _site/demo
           mkdir -p _site/demo/luci-static
           cp -R luci-theme-foxhound/htdocs/luci-static/foxhound _site/demo/luci-static/
+          cp -R foxhound-theme-animated/htdocs/luci-static/fh_animated _site/demo/luci-static/
           printf '%s\n' \
             '<!doctype html>' \
             '<meta charset="utf-8">' \
