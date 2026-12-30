@@ -20,7 +20,7 @@ URL: https://github.com/openwrt/luci
 Architecture: all
 Installed-Size: 389120
 Filename: luci-theme-foxhound_2.6.8-r10_all.ipk
-Size: 113372
-SHA256sum: ded6eb319e4880c77e663babb908713134513f6db563b039e73ea5a7440e4932
+Size: 113506
+SHA256sum: 58613aab36576f9f737a24ebf1d9586c8129c1817344e33c1b3bec735885a6e3
 Description:  FoxHound is a dashboard-focused theme for the LuCI web interface.
 
