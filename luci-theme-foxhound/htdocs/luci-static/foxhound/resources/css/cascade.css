@@ -838,7 +838,14 @@ input.fh-search-input:focus {
     font-weight: 550
 }
 
-.nav>li>a:hover,
+@media (hover: hover) {
+    .nav>li>a:hover {
+        background: var(--fh-tint-strong);
+        color: var(--fh-text-strong);
+        text-decoration: none
+    }
+}
+
 .nav li.dropdown.open>a {
     background: var(--fh-tint-strong);
     color: var(--fh-text-strong);
@@ -957,10 +964,12 @@ input.fh-search-input:focus {
     opacity: .35
 }
 
-.nav .dropdown-menu li a:hover {
-    background: var(--fh-tint);
-    color: var(--fh-text-strong);
-    text-decoration: none
+@media (hover: hover) {
+    .nav .dropdown-menu li a:hover {
+        background: var(--fh-tint);
+        color: var(--fh-text-strong);
+        text-decoration: none
+    }
 }
 
 .nav .dropdown-menu li.active a {
@@ -1016,12 +1025,14 @@ input.fh-search-input:focus {
     text-decoration: none
 }
 
-.taskbar li:hover {
-    background: var(--fh-tint-strong)
-}
+@media (hover: hover) {
+    .taskbar li:hover {
+        background: var(--fh-tint-strong)
+    }
 
-.taskbar li:hover:before {
-    opacity: 1
+    .taskbar li:hover:before {
+        opacity: 1
+    }
 }
 
 .nav-reboot,
@@ -1541,9 +1552,11 @@ input[type=radio] {
     border-radius: 50%
 }
 
-input[type=checkbox]:hover,
-input[type=radio]:hover {
-    border-color: var(--fh-text-muted)
+@media (hover: hover) {
+    input[type=checkbox]:hover,
+    input[type=radio]:hover {
+        border-color: var(--fh-text-muted)
+    }
 }
 
 input[type=checkbox]:before {
@@ -2041,9 +2054,11 @@ button[disabled] {
     border-radius: var(--fh-r-xs)
 }
 
-.cbi-dropdown[open]>ul.dropdown>li.focus,
-.cbi-dropdown[open]>ul.dropdown>li:hover {
-    background: var(--fh-tint-strong)
+@media (hover: hover) {
+    .cbi-dropdown[open]>ul.dropdown>li.focus,
+    .cbi-dropdown[open]>ul.dropdown>li:hover {
+        background: var(--fh-tint-strong)
+    }
 }
 
 .cbi-dropdown[open]>ul.dropdown>li[selected] {
@@ -2052,9 +2067,11 @@ button[disabled] {
     font-weight: 600
 }
 
-.cbi-dropdown[open]>ul.dropdown>li[selected].focus,
-.cbi-dropdown[open]>ul.dropdown>li[selected]:hover {
-    background: rgba(var(--fh-accent-rgb), .22)
+@media (hover: hover) {
+    .cbi-dropdown[open]>ul.dropdown>li[selected].focus,
+    .cbi-dropdown[open]>ul.dropdown>li[selected]:hover {
+        background: rgba(var(--fh-accent-rgb), .22)
+    }
 }
 
 .cbi-dropdown[open]>ul.dropdown>li[unselectable] {
@@ -2240,10 +2257,12 @@ button[disabled] {
     transition: transform var(--fh-dur-lg) var(--fh-ease)
 }
 
-.cbi-tabmenu>li:hover,
-.tabs>li:hover {
-    color: var(--fh-text-strong);
-    background: var(--fh-tint)
+@media (hover: hover) {
+    .cbi-tabmenu>li:hover,
+    .tabs>li:hover {
+        color: var(--fh-text-strong);
+        background: var(--fh-tint)
+    }
 }
 
 .cbi-tabmenu>li.cbi-tab,
@@ -3265,8 +3284,10 @@ body.modal-overlay-active .modal {
     border-radius: var(--fh-r-xs)
 }
 
-.cbi-filebrowser>ul>li:hover {
-    background: var(--fh-tint-strong)
+@media (hover: hover) {
+    .cbi-filebrowser>ul>li:hover {
+        background: var(--fh-tint-strong)
+    }
 }
 
 .cbi-filebrowser>ul>li>div:first-child {
@@ -3970,4 +3991,24 @@ body ._now_use_bg {
 [data-page=admin-network-wireless] .td[data-name=_stat] .nowrap>strong {
     font-weight: 600;
     color: var(--fh-text-muted)
+}
+
+html {
+    -webkit-tap-highlight-color: transparent
+}
+
+@media (hover: none) {
+    .cbi-dropdown:not(.btn):not(.cbi-button):focus:not([open]) {
+        border-color: var(--fh-line-strong)
+    }
+
+    #cbi-passwall2-global .cbi-input-value.lv-dropdown-display:hover {
+        background: var(--passwall-dropdown-bg)
+    }
+
+    .lv-dropdown-panel li[data-key]:hover:not(.is-selected),
+    .v-dropdown-panel li[data-key]:hover:not(.is-selected),
+    .cbi-dynamiclist-panel li[data-key]:hover:not(.is-selected) {
+        background-color: transparent
+    }
 }
