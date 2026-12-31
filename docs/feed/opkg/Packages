@@ -1,4 +1,4 @@
-Package: foxhound-theme-animated
+Package: luci-app-foxhound-animated
 Version: 1.2.5-r1
 Depends: libc, luci-theme-foxhound
 License: Apache-2.0 MIT
@@ -6,10 +6,23 @@ Section: luci
 URL: https://github.com/openwrt/luci
 Architecture: all
 Installed-Size: 747520
-Filename: foxhound-theme-animated_1.2.5-r1_all.ipk
-Size: 176588
-SHA256sum: a07b0114ab6e25b80f880a5a89f0d6ee7eb5bc5271d12b243a04fedd84f4e80c
+Filename: luci-app-foxhound-animated_1.2.5-r1_all.ipk
+Size: 176603
+SHA256sum: 1b4c80c0e6c50702d465ffa741d38619dc2b478a065f97ffb82fb0172723ff44
 Description:  Animated background plugin for the FoxHound LuCI theme.
+
+Package: luci-app-foxhound-config
+Version: 2.6.9-r10
+Depends: libc, luci-theme-foxhound, luci-base, rpcd-mod-ucode, ucode-mod-fs, ucode-mod-uci
+License: Apache-2.0
+Section: luci
+URL: https://github.com/openwrt/luci
+Architecture: all
+Installed-Size: 71680
+Filename: luci-app-foxhound-config_2.6.9-r10_all.ipk
+Size: 15557
+SHA256sum: 71cf9961e9e48779544f908bb7e7f14f9407116d45a6e03f559af5ff09faa80f
+Description:  LuCI settings page for the FoxHound theme.
 
 Package: luci-theme-foxhound
 Version: 2.6.9-r10
@@ -18,9 +31,9 @@ License: Apache-2.0
 Section: luci
 URL: https://github.com/openwrt/luci
 Architecture: all
-Installed-Size: 389120
+Installed-Size: 337920
 Filename: luci-theme-foxhound_2.6.9-r10_all.ipk
-Size: 112115
-SHA256sum: bdf53ea6e4efc6c6bac5e1feb86d8186df17386e3ff8e50794362df07adcbbf4
+Size: 99914
+SHA256sum: 195af3cbbde1bbd0fcf16961e91ebbbb2ec03bca581018459fb3d0639860a080
 Description:  FoxHound is a dashboard-focused theme for the LuCI web interface.
 
