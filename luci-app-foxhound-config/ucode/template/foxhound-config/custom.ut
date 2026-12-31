@@ -1,0 +1,132 @@
+{%
+	import { cursor } from "uci";
+	const uci = cursor();
+	const taskbar_default = [ 'admin/status/logs', 'admin/system/package-manager', 'admin/services/passwall2' ];
+	const taskbar_path_re = /^admin\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)?$/;
+	const taskbar_max_items = 16;
+	const taskbar_custom = (uci.get("foxhound", "settings", "taskbar_custom") == "1");
+	let taskbar_paths = taskbar_default;
+	if (taskbar_custom) {
+		let raw_taskbar = uci.get("foxhound", "settings", "taskbar_item") ?? [];
+		if (type(raw_taskbar) != "array") raw_taskbar = [raw_taskbar];
+		taskbar_paths = [];
+		for (let raw_path in raw_taskbar) {
+			if (type(raw_path) == "string" && length(raw_path) <= 128 && match(raw_path, taskbar_path_re) && index(taskbar_paths, raw_path) == -1)
+				push(taskbar_paths, raw_path);
+		}
+	}
+%}
+<div class="cbi-map">
+    <div class="cbi-map-descr">
+	<span style="color:var(--upload-note-color);">Note :</span> Logos support PNG, JPG/JPEG, GIF and WEBP. Backgrounds support only JPG/JPEG.
+	</div>
+
+    <div class="cbi-section">
+        <div class="cbi-section-node">
+
+            <div class="cbi-value">
+            <div class="cbi-value-header">Header Bio</div>
+            <div class="cbi-value-field">
+       <input type="text"
+       id="about_text_input"
+       class="cbi-input-text"
+       maxlength="30"
+       style="width:100%;color:inherit"
+       value="{{ entityencode(about_text ?? "", true) }}">
+                <div style="margin-top: 8px;">
+                    <button type="button" id="save_about_btn"
+                            style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)"
+                            class="cbi-button cbi-button-apply">Apply Changes</button>
+                </div>
+            </div>
+            </div>
+
+            <div class="cbi-value">
+            <div class="cbi-value-header">Color Mode</div>
+            <div class="cbi-value-field">
+                {%
+                    let default_palette_id = theme_mode ?? "dark";
+                    let default_palette_label = length(default_palette_id)
+                        ? `${uc(substr(default_palette_id, 0, 1))}${substr(default_palette_id, 1)}`
+                        : "Dark";
+                %}
+                <select id="theme_mode_select" class="cbi-input-select" data-current-palette="{{ entityencode(default_palette_id, true) }}">
+                    <option value="{{ entityencode(default_palette_id, true) }}" selected>{{ entityencode(default_palette_label, true) }}</option>
+                </select>
+                <div style="margin-top: 8px;">
+                    <button type="button" id="theme_apply_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Apply</button>
+                </div>
+            </div>
+            </div>
+
+            <div class="cbi-value">
+                <div class="cbi-value-header">Header Logo</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_main_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_main_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cbi-value">
+                <div class="cbi-value-header">Login Page Logo</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_login_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_login_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cbi-value">
+                <div class="cbi-value-header">Dashboard Wallpaper</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_bg_main_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_bg_main_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cbi-value">
+                <div class="cbi-value-header">Login Wallpaper</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_bg_login_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_bg_login_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            {% include('foxhound/plugin-hook', { hook: 'settings' }) %}
+
+        </div>
+    </div>
+
+</div>
+<div class="cbi-map fh-tb" id="fh-tb" data-items="{{ entityencode(join(' ', taskbar_paths), true) }}" data-max="{{ taskbar_max_items }}">
+    <div class="cbi-section">
+        <div class="cbi-section-node">
+            <div class="cbi-value fh-tb-card">
+                <div class="cbi-value-header">{{ _('Taskbar') }}</div>
+                <div class="cbi-value-field">
+                    <p class="fh-tb-descr">{{ _('Choose which pages appear in the sidebar taskbar and drag the handle to change their order.') }}</p>
+                    <div class="fh-tb-toolbar">
+                        <button type="button" id="fh-tb-add" class="cbi-button cbi-button-action fh-tb-btn-primary">+ {{ _('Add new menu') }}</button>
+                        <div class="fh-tb-status">
+                            <span id="fh-tb-dirty" class="fh-tb-dirty" hidden>{{ _('Unsaved changes') }}</span>
+                            <span id="fh-tb-count" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <ul id="fh-tb-list" class="fh-tb-list" aria-label="{{ _('Taskbar items') }}"></ul>
+                    <p id="fh-tb-empty" class="fh-tb-empty" hidden>{{ _('The taskbar is empty. Use "Add new menu" to add a page.') }}</p>
+                    <div class="fh-tb-actions">
+                        <button type="button" id="fh-tb-save" class="cbi-button cbi-button-apply fh-tb-btn-primary">{{ _('Save & Apply') }}</button>
+                        <button type="button" id="fh-tb-reset" class="cbi-button cbi-button-remove" style="color:var(--color-white)">{{ _('Reset to Default') }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

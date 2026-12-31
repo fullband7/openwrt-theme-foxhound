@@ -1,0 +1,30 @@
+{% include('header') %}
+{%
+	import { cursor } from "uci";
+	import { access } from "fs";
+	const uci = cursor();
+	const raw_about_text = uci.get("foxhound", "settings", "about_text");
+	const about_text = (type(raw_about_text) == "string" && length(raw_about_text) > 0 && length(raw_about_text) <= 120) ? raw_about_text : "OpenWRT - Wireless Freedom";
+	const raw_theme_mode = uci.get("foxhound", "settings", "theme_mode") || "dark";
+	const theme_mode = (type(raw_theme_mode) == "string" && match(raw_theme_mode, /^[A-Za-z0-9_-]{1,64}$/)) ? raw_theme_mode : "dark";
+%}
+<link rel="stylesheet" href="{{ resource }}/foxhound-config/settings.css?v={{ pkgs_update_time }}">
+{% if (access(`/www/luci-static/resources/foxhound-config/palette/${theme_mode}.css`)): %}
+<link rel="stylesheet" href="{{ resource }}/foxhound-config/palette/{{ entityencode(theme_mode, true) }}.css?v={{ pkgs_update_time }}">
+{% endif %}
+
+<ul class="cbi-tabmenu">
+    <li id="subtab_theme" class="cbi-tab"><a href="#" data-fh-subtab="theme">{{ _('Look & Feel') }}</a></li>
+    <li id="subtab_widget" class="cbi-tab-disabled"><a href="#" data-fh-subtab="widget">{{ _('Widgets') }}</a></li>
+</ul>
+<div id="subcontainer_theme">
+    {% include('foxhound-config/custom', { about_text: about_text, theme_mode: theme_mode }) %}
+</div>
+<div id="subcontainer_widget" style="display:none;">
+    {% include('foxhound-config/widgets') %}
+</div>
+
+
+<script src="{{ resource }}/foxhound-config/settings.js?v={{ pkgs_update_time }}"></script>
+
+{% include('footer') %}

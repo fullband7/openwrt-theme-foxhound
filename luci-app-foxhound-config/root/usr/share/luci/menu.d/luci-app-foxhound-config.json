@@ -1,0 +1,11 @@
+{
+	"admin/system/foxhound": {
+		"title": "Theme Settings",
+		"order": 65,
+		"action": { "type": "template", "path": "foxhound-config/settings" },
+		"depends": {
+			"acl": [ "luci-app-foxhound-config" ],
+			"uci": { "luci": { "main": { "mediaurlbase": "/luci-static/foxhound" } } }
+		}
+	}
+}

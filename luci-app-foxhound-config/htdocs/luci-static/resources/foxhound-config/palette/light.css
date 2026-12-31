@@ -1,0 +1,14 @@
+:root {
+    --button-apply-border: var(--c-blue-600);
+    --value-header-bg: initial;
+    --upload-card-border: var(--card-border);
+}
+
+body .modal.success-upload,
+body .modal.error-upload,
+body .modal.success-upload > h4,
+body .modal.error-upload > h4,
+body .modal.success-upload p,
+body .modal.error-upload p {
+    color: var(--c-black)
+}
