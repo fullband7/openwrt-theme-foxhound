@@ -1,0 +1,4 @@
+config general 'settings'
+	option effect 'none'
+	option dashboard '1'
+	option login '1'
