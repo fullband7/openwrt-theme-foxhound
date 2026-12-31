@@ -1,0 +1,569 @@
+@media screen and (max-width: 1240px) {
+    :root {
+        --fh-pad: 20px
+    }
+}
+
+@media screen and (max-width: 1046px) {
+    :root {
+        --fh-pad: 16px;
+        --fh-bar-h: 56px;
+        --fh-control-h: 42px
+    }
+
+    body {
+        display: block;
+        padding: 0 0 24px;
+        max-width: none
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        min-height: var(--fh-bar-h);
+        margin: 0;
+        padding: 0 16px 0 60px;
+        background: var(--nav-mobile-bg, var(--fh-pop-bg));
+        border-width: 0 0 1px;
+        border-radius: 0;
+        box-shadow: var(--fh-shadow-1)
+    }
+
+    .left-head img {
+        width: 32px;
+        height: 32px
+    }
+
+    .left-head span {
+        font-size: 14.5px
+    }
+
+    .menu-overlay {
+        display: block
+    }
+
+    .menu-toggle {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 21;
+        height: var(--fh-bar-h);
+        background: transparent
+    }
+
+    .menu-toggle button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--fh-bar-h);
+        height: var(--fh-bar-h);
+        margin: 0;
+        padding: 0;
+        font-size: 0;
+        color: var(--fh-text-strong);
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: background var(--fh-dur) var(--fh-ease)
+    }
+
+    .menu-toggle button:active {
+        background: var(--fh-tint-strong)
+    }
+
+    .menu-toggle button:before {
+        width: 22px;
+        height: 22px
+    }
+
+    .fh-toolbar {
+        border-radius:0
+     }
+
+    #maincontent,
+    .container {
+        margin: 12px var(--fh-pad) 0;
+        min-height: 0;
+        padding: 22px 20px 24px
+    }
+
+    footer {
+        margin: 16px var(--fh-pad) 0;
+        padding: 0
+    }
+
+    .nav-wrapper {
+        position: fixed;
+        display: flex;
+        flex-direction: column;
+        top: 0;
+        bottom: auto;
+        left: 0;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh;
+        min-height: 100dvh;
+        max-height: none;
+        overflow: hidden;
+        z-index: 1100;
+        width: min(320px, 86vw);
+        background: var(--nav-mobile-bg, var(--fh-pop-bg));
+        border-right: 1px solid var(--fh-line);
+        box-shadow: var(--fh-shadow-3);
+        transform: translateX(-102%);
+        visibility: hidden;
+        transition: transform var(--fh-dur-lg) var(--fh-ease), visibility 0s linear var(--fh-dur-lg)
+    }
+
+    .nav-wrapper.active {
+        transform: none;
+        visibility: visible;
+        transition: transform var(--fh-dur-lg) var(--fh-ease)
+    }
+
+    .sticky-nav {
+        position: static;
+        flex: 1 1 0%;
+        min-height: 0;
+        height: auto;
+        max-height: none;
+        width: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        column-gap: 0;
+        padding: 14px 12px 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none
+    }
+
+    .nav a,
+    .taskbar li>a {
+        min-height: 44px
+    }
+
+    .nav .dropdown-menu li a {
+        min-height: 40px
+    }
+
+    .nav-reboot a,
+    .logout a {
+        min-height: 44px
+    }
+
+    .nav-actions {
+        display: flex;
+        flex: 0 0 auto;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+        margin-top: auto;
+        padding: 10px 15px calc(12px + env(safe-area-inset-bottom, 0px));
+        background: var(--nav-mobile-bg, var(--fh-pop-bg))
+    }
+
+    .btn,
+    .cbi-button,
+    button {
+        min-height: var(--fh-control-h)
+    }
+
+    input:where(:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=file]):not([type=range])),
+    select,
+    textarea {
+        font-size: 16px
+    }
+}
+
+@media screen and (min-width: 1047px) and (max-width: 1240px), screen and (max-width: 930px) {
+    :where(#view) .cbi-tblsection>table.table {
+        display: block;
+        margin: 10px 0 14px;
+        background: none;
+        border: 0;
+        border-radius: 0
+    }
+
+    :where(#view) .cbi-tblsection>table.table>thead {
+        display: none
+    }
+
+    :where(#view) .cbi-tblsection>table.table>tbody {
+        display: grid;
+        gap: 12px
+    }
+
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 12px 16px;
+        margin: 0;
+        padding: 16px;
+        background: var(--fh-tint);
+        border: 1px solid var(--fh-line);
+        border-radius: var(--fh-r-md)
+    }
+
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder)>.td {
+        display: block;
+        width: auto;
+        min-width: 0;
+        padding: 0;
+        overflow-wrap: anywhere;
+        background: transparent;
+        border: 0;
+        border-radius: 0
+    }
+
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder)>.td.cbi-section-table-titles {
+        grid-column: 1 / -1;
+        font-size: 15px;
+        font-weight: 700
+    }
+
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder)>.td[data-title]:before {
+        content: attr(data-title);
+        display: block;
+        margin-bottom: 3px;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: normal;
+        color: var(--fh-text-muted)
+    }
+
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder)>.td[data-name=_info],
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder)>.td[data-name=_match],
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder)>.td.cbi-section-actions {
+        grid-column: 1 / -1
+    }
+
+    :where(#view) .cbi-tblsection>table.table .td[data-widget="CBI.FlagValue"] {
+        text-align: left
+    }
+
+    :where(#view) .cbi-tblsection>table.table .td select {
+        width: 100%
+    }
+
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder)>.td.cbi-section-actions {
+        width: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--fh-line);
+        text-align: left
+    }
+
+    :where(#view) .cbi-tblsection>table.table .td.cbi-section-actions>div {
+        flex-wrap: wrap;
+        justify-content: flex-start
+    }
+
+    :where(#view) .cbi-tblsection>table.table .td.cbi-section-actions .cbi-button {
+        flex: 1 1 auto;
+        min-height: 40px
+    }
+
+    :where(#view) .cbi-tblsection>table.table .td.cbi-section-actions .cbi-button.drag-handle {
+        flex: 0 0 40px;
+        width: 40px
+    }
+
+    :where(#view) .table:not(.cbi-section-table):has(.td[data-title]) {
+        display: block
+    }
+
+    :where(#view) .table:not(.cbi-section-table):has(.td[data-title])>tbody,
+    :where(#view) .table:not(.cbi-section-table):has(.td[data-title])>thead {
+        display: block
+    }
+
+    :where(#view) .table .tr.table-titles {
+        display: none
+    }
+
+    :where(#view) .table:not(.cbi-section-table) .tr:has(>.td[data-title]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 16px;
+        padding: 14px;
+        border-bottom: 1px solid var(--fh-line)
+    }
+
+    :where(#view) .table:not(.cbi-section-table) .tr:has(>.td[data-title]):last-child {
+        border-bottom: 0
+    }
+
+    :where(#view) .table:not(.cbi-section-table) .tr>.td[data-title] {
+        display: block;
+		text-align: left !important;
+        width: auto;
+        padding: 0;
+        overflow-wrap: anywhere;
+        border: 0
+    }
+
+    :where(#view) .table:not(.cbi-section-table) .tr>.td[data-title]:before {
+        content: attr(data-title);
+        display: block;
+        margin-bottom: 2px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--fh-text-muted)
+    }
+
+    :where(#view) .zone-forwards {
+        flex-wrap: wrap
+    }
+
+    [data-page=admin-network-network] #cbi-network-interface .tr.cbi-section-table-row:not(.placeholder) {
+        grid-template-columns: minmax(150px, 200px) minmax(0, 1fr)
+    }
+
+    [data-page=admin-network-network] #cbi-network-interface .tr.cbi-section-table-row:not(.placeholder)>.td.cbi-section-actions {
+        grid-column: 1 / -1;
+        padding-top: 0;
+        border-top: 0
+    }
+
+    [data-page=admin-network-wireless] #cbi-wireless-wifi-device .td[data-name=_badge] {
+        width: auto;
+        align-self: center
+    }
+}
+
+@media screen and (max-width: 930px) {
+    .cbi-value {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px
+    }
+
+    .cbi-value label.cbi-value-title,
+    .cbi-value-title {
+        padding-top: 0
+    }
+
+    .cbi-dropdown:not(.btn):not(.cbi-button),
+    .cbi-dynlist,
+    .cbi-select,
+    .cbi-progressbar,
+    input:where(:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=file]):not([type=range])),
+    select,
+    .cbi-value-field .control-group {
+        width: 100%;
+        max-width: 100%
+    }
+
+    .cbi-section-create>input {
+        flex: 1 1 200px;
+        width: auto
+    }
+
+    .cbi-value-field>:is(input, select, .cbi-dropdown, .cbi-select, .cbi-dynlist):not(:last-child) {
+        margin-right: 0
+    }
+
+    .cbi-value-field>input+.cbi-button,
+    .cbi-value-field>select+.cbi-button {
+        margin-top: 2px
+    }
+
+    .hide-sm {
+        display: none !important
+    }
+
+    input.cbi-input-password {
+        width: calc(100% - 52px)
+    }
+
+    .cbi-tabmenu::-webkit-scrollbar,
+    .tabs::-webkit-scrollbar {
+        display: none
+    }
+
+    .cbi-tabmenu>li,
+    .tabs>li {
+        flex: 0 0 auto
+    }
+
+    [data-page=admin-network-network] #cbi-network-interface .tr.cbi-section-table-row:not(.placeholder) {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px
+    }
+
+    [data-page=admin-network-network] #cbi-network-interface .ifacebox {
+        flex-direction: row;
+        align-items: stretch
+    }
+
+    [data-page=admin-network-network] #cbi-network-interface .ifacebox .ifacebox-head {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 84px
+    }
+
+    [data-page=admin-network-network] #cbi-network-interface .ifacebox .ifacebox-body {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 10px 12px
+    }
+
+    [data-page=admin-network-network] #cbi-network-interface .td[data-name=_ifacestat]>div {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    [data-page=admin-network-wireless] #cbi-wireless-wifi-device .td[data-name=_badge] {
+        width: auto
+    }
+	.controls {
+		display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+    }
+	
+	.table .tr:not(.cbi-section-table-titles):not(.table-titles):hover>.td {
+    background:none;
+}
+}
+
+@media screen and (max-width: 700px) {
+    :root {
+        --fh-pad: 12px
+    }
+
+    .hide-xs {
+        display: none !important
+    }
+
+    #maincontent,
+    .container {
+        padding: 18px 16px 20px;
+        border-radius: var(--fh-r-md)
+    }
+
+    h2 {
+        font-size: 20px
+    }
+
+    .fh-toolbar {
+		border-radius:0;
+        border: 0;
+        box-shadow: none
+    }
+
+    .fh-toolbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .fh-search {
+        flex-basis: auto;
+        max-width: none
+    }
+
+    .fh-toolbar .indi {
+        width: 100%
+    }
+
+    .fh-toolbar .indi span,
+    .fh-dash-indicator {
+        width: 100%;
+        justify-content: center
+    }
+	
+    .cbi-page-actions,
+    .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 22px
+    }
+
+    .cbi-page-actions .cbi-button-apply {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        min-height: 46px
+    }
+
+    .cbi-page-actions .cbi-button-save,
+    .cbi-page-actions .cbi-button-reset {
+        grid-row: 2;
+        min-width: 0
+    }
+
+    .cbi-page-actions>:not(.cbi-button) {
+        grid-column: 1 / -1;
+        margin-right: 0
+    }
+
+    .modal {
+        margin: 3vh auto;
+        padding: 20px 18px 16px;
+        max-width: calc(100vw - 24px)
+    }
+
+    #modal_overlay {
+        padding: 12px
+    }
+
+    .modal>.right,
+    .modal>.button-row {
+        flex-direction: column-reverse;
+        align-items: stretch
+    }
+
+    .modal>.right .btn,
+    .modal>.right .cbi-button,
+    .modal>.button-row .btn {
+        width: 100%
+    }
+
+    .cbi-section {
+        margin-bottom: 22px
+    }
+
+    :where(#view) .cbi-tblsection>table.table .tr.cbi-section-table-row:not(.placeholder),
+    :where(#view) .table:not(.cbi-section-table) .tr:has(>.td[data-title]) {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center
+    }
+	
+    #content_syslog>div:has(>input) {
+        grid-template-columns: max-content max-content minmax(0, 1fr);
+        row-gap: 4px;
+        margin-bottom: 12px !important
+    }
+
+    #content_syslog>div>:is(select, input:not([type=checkbox])),
+    #content_syslog :is(#logFromTime, #logSeveritySelect, #logTextFilter)+label {
+        grid-column: 1 / -1
+    }
+
+    #content_syslog :is(#logFacilitySelect, #logFromTime, #logTextFilter)~:is(label, input[type=checkbox]) {
+        margin-top: 8px !important
+    }
+    .cbi-section-table-row td > em {padding:10px}
+	
+
+}
+
+@media screen and (max-width: 480px) {
+    .login,
+    #modal_overlay>.modal.login {
+        border-radius: 16px
+    }
+
+    .fh-login-wrap {
+        padding: 30px 22px 24px
+    }
+	
+}
