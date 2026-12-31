@@ -28,6 +28,8 @@
 	const bg_login_url = (type(raw_bg_login_url) == "string" && match(raw_bg_login_url, bg_path_re)) ? raw_bg_login_url : null;
 	const page_key = join('-', ctx.path);
 	const is_dashboard_page = (page_key == 'admin-status-dashboard');
+	const is_settings_page = (page_key == 'admin-system-foxhound');
+	const is_passwall_page = !!match(page_key, /^admin-[A-Za-z0-9_]+-passwall2?(-|$)/);
 	let admin_system_admin_ok = false;
 	try { admin_system_admin_ok = !!dispatcher.lookup("admin/system/admin"); } catch (e) {}
 	let admin_system_flash_ok = false;
@@ -89,11 +91,20 @@
 		<meta charset="utf-8">
 		<title>{{ striptags(`${boardinfo.hostname ?? '?'}${node ? ` - ${node.title}` : ''}`) }} - LuCI</title>
 		<meta name="viewport" content="initial-scale=1.0">
-		<link rel="stylesheet" href="{{ media }}/resources/css/{{ entityencode(theme_css, true) }}?v=77">
-		<link rel="stylesheet" href="{{ media }}/resources/css/cascade.css?v=7a6c429fd4761a45dfb39fae101e5bc4">
-		<link rel="stylesheet" href="{{ media }}/resources/css/mobile.css?v=7a6c429fd4761a45dfb39fae101e5bc4">
-		<link rel="stylesheet" href="{{ media }}/resources/css/icons.css?v=7a6c429fd4761a45dfb39fae101e5bc4">
-		<link rel="stylesheet" href="{{ media }}/resources/css/passwall.css?v=7a6c429fd4761a45dfb39fae101e5bc4">
+		<link rel="stylesheet" href="{{ media }}/resources/css/{{ entityencode(theme_css, true) }}?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
+		<link rel="stylesheet" href="{{ media }}/resources/css/cascade.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
+		<link rel="stylesheet" href="{{ media }}/resources/css/mobile.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
+		<link rel="stylesheet" href="{{ media }}/resources/css/icons.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
+		{% if (!blank_page): %}
+		{% if (is_passwall_page): %}
+		<link rel="stylesheet" href="{{ media }}/resources/css/passwall.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
+		{% endif %}
+		{% if (is_dashboard_page): %}
+		<link rel="stylesheet" href="{{ media }}/resources/css/dashboard.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
+		{% elif (is_settings_page): %}
+		<link rel="stylesheet" href="{{ media }}/resources/css/settings.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
+		{% endif %}
+		{% endif %}
 		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
 		{% if (node?.css): %}
@@ -106,9 +117,9 @@
 		<style>body:before{background-image:url("{{ entityencode(blank_page ? bg_login_url : bg_main_url, true) }}") !important}</style>
 		{% endif %}
 		<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
-		<script src="{{ resource }}/cbi.js?v=7a6c429fd4761a45dfb39fae101e5bc4"></script>
-		<script src="{{ media }}/resources/js/backbone.js?v=7a6c429fd4761a45dfb39fae101e5bc4"></script>
-		<script src="{{ media }}/resources/js/search.js?v=7a6c429fd4761a45dfb39fae101e5bc4" defer></script>
+		<script src="{{ resource }}/cbi.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}"></script>
+		<script src="{{ media }}/resources/js/backbone.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}"></script>
+		<script src="{{ media }}/resources/js/search.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}" defer></script>
 		{% include('foxhound/plugin-hook', { hook: 'head' }) %}
 	</head>
 

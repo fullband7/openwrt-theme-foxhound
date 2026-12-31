@@ -1045,11 +1045,19 @@ function rpc_check_update() {
 	let pkg_mgr = get_pkg_manager();
 	let current_ver = get_current_version(pkg_mgr) || 'unknown';
 	let latest_ver = release_version(result.tag, result.assets, pkg_mgr == 'apk' ? 'apk' : 'ipk');
+	let dismissed = cursor().get('foxhound', 'settings', 'update_dismissed');
 	return {
 		latest_version: latest_ver,
-		update_available: is_newer(latest_ver, current_ver),
+		update_available: latest_ver != dismissed && is_newer(latest_ver, current_ver),
 		next_check: ttl - age
 	};
+}
+
+function rpc_dismiss_update(args) {
+	let version = args.version;
+	if (type(version) != 'string' || !match(version, /^[A-Za-z0-9._+-]{1,64}$/))
+		return err_reply('invalid version');
+	return uci_write((c) => !!c.set('foxhound', 'settings', 'update_dismissed', version));
 }
 
 function magic_ext(path) {
@@ -1223,6 +1231,10 @@ return {
 		},
 		reset_taskbar: { call: (request) => rpc_reset_taskbar() },
 		check_update: { call: (request) => rpc_check_update() },
+		dismiss_update: {
+			args: { version: '' },
+			call: (request) => rpc_dismiss_update(request.args)
+		},
 		finalize_logo: { call: (request) => finalize_upload(TMP_LOGO, 'logo', 'logo_url', false) },
 		finalize_login_logo: { call: (request) => finalize_upload(TMP_LOGIN_LOGO, 'login-logo', 'login_logo_url', false) },
 		finalize_bg_main: { call: (request) => finalize_upload(TMP_BG_MAIN, 'bg-main', 'bg_main_url', true) },

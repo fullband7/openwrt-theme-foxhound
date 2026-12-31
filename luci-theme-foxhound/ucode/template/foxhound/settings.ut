@@ -25,6 +25,7 @@
     {% include('foxhound/widgets') %}
 </div>
 
-<script>(()=>{"use strict";const n=["theme","widget"],k="foxhound_active_subtab",g=()=>{try{return localStorage.getItem(k)}catch{return null}},p=t=>{try{localStorage.setItem(k,t)}catch{}},w=t=>{n.includes(t)||(t=n[0]);for(const a of n){const u=document.getElementById("subtab_"+a),h=document.getElementById("subcontainer_"+a);u&&(u.className=a===t?"cbi-tab":"cbi-tab-disabled"),h&&(h.style.display=a===t?"block":"none")}p(t)};document.addEventListener("click",t=>{const e=t.target.closest("a[data-fh-subtab]");e&&(t.preventDefault(),w(e.dataset.fhSubtab))}),document.addEventListener("DOMContentLoaded",()=>w(g()))})();</script>
+
+<script src="{{ media }}/resources/js/settings.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}"></script>
 
 {% include('footer') %}
