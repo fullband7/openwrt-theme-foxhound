@@ -15,14 +15,12 @@
 
 <ul class="cbi-tabmenu">
     <li id="subtab_theme" class="cbi-tab"><a href="#" data-fh-subtab="theme">{{ _('Look & Feel') }}</a></li>
-    <li id="subtab_widget" class="cbi-tab-disabled"><a href="#" data-fh-subtab="widget">{{ _('Widgets') }}</a></li>
+    {% include('foxhound/plugin-hook', { hook: 'settings-tab' }) %}
 </ul>
 <div id="subcontainer_theme">
     {% include('foxhound-config/custom', { about_text: about_text, theme_mode: theme_mode }) %}
 </div>
-<div id="subcontainer_widget" style="display:none;">
-    {% include('foxhound-config/widgets') %}
-</div>
+{% include('foxhound/plugin-hook', { hook: 'settings-panel' }) %}
 
 
 <script src="{{ resource }}/foxhound-config/settings.js?v={{ pkgs_update_time }}"></script>
