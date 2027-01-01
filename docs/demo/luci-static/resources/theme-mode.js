@@ -8,12 +8,18 @@
         var mode;
         try { mode = localStorage.getItem(STORAGE_KEY); } catch (e) {}
         if (MODES.indexOf(mode) < 0) mode = MODES[0];
-        link.href = link.href.replace(/[^\/]+\.css$/, mode + ".css");
+        var href = link.href.replace(/[^\/]+\.css$/, mode + ".css");
+        if (link.href !== href) link.href = href;
+        var extra = document.querySelectorAll("link[data-fh-palette]");
+        for (var i = 0; i < extra.length; i++) {
+            extra[i].media = extra[i].getAttribute("data-fh-palette") === mode ? "all" : "not all";
+        }
     }
     window.fhApplyTheme = apply;
     window.addEventListener("storage", function(e){ if (e.key === STORAGE_KEY) apply(); });
     window.addEventListener("pageshow", function(e){ if (e.persisted) apply(); });
     apply();
+    document.addEventListener("DOMContentLoaded", apply);
 
     var MAKEFILE_URL = "https://raw.githubusercontent.com/fullband7/openwrt-theme-foxhound/main/luci-theme-foxhound/Makefile";
     var VERSION_KEY = "foxhound_version";
