@@ -1,0 +1,39 @@
+#!/bin/sh
+
+uci -q get fh_dashboard.settings >/dev/null || uci set fh_dashboard.settings=general || exit 1
+
+set -f
+
+migrate_widgets() {
+	for option in widget_order widget_disabled; do
+		uci -q delete "fh_dashboard.settings.$option"
+		for id in $(uci -q get "$1.settings.$option"); do
+			case "$id" in
+				cpu|memory|storage|temp|vpn|wireless|network)
+					uci add_list "fh_dashboard.settings.$option=$id"
+					;;
+			esac
+		done
+	done
+}
+
+if uci -q get foxhound-dashboard.settings >/dev/null; then
+	migrate_widgets foxhound-dashboard
+elif [ -n "$(uci -q get foxhound.settings.widget_order)$(uci -q get foxhound.settings.widget_disabled)" ]; then
+	migrate_widgets foxhound
+fi
+
+dismissed=$(uci -q get foxhound.settings.update_dismissed)
+[ -n "$dismissed" ] && uci set "fh_dashboard.settings.update_dismissed=$dismissed"
+
+uci commit fh_dashboard || exit 1
+rm -f /etc/config/foxhound-dashboard
+
+if uci -q get foxhound.settings >/dev/null; then
+	uci -q delete foxhound.settings.widget_order
+	uci -q delete foxhound.settings.widget_disabled
+	uci -q delete foxhound.settings.update_dismissed
+	uci commit foxhound
+fi
+
+exit 0

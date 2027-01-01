@@ -1,0 +1,3 @@
+{% if (!blank_page && join('-', ctx.path) == 'admin-status-dashboard'): %}
+<span class="fh-dash-indicator" id="fhDashToggle" aria-pressed="false"><i class="fh-dash-dot" aria-hidden="true"></i><bdi id="fhDashIndicatorLabel">{{ _('Refreshing') }}</bdi></span>
+{% endif %}

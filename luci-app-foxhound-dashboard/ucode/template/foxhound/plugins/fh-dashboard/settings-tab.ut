@@ -1,0 +1,1 @@
+<li id="subtab_widget" class="cbi-tab-disabled"><a href="#" data-fh-subtab="widget">{{ _('Widgets') }}</a></li>

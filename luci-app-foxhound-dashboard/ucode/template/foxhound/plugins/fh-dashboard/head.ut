@@ -1,0 +1,3 @@
+{% if (!blank_page && join('-', ctx.path) == 'admin-status-dashboard'): %}
+<link rel="stylesheet" href="/luci-static/fh-dashboard/dashboard.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
+{% endif %}

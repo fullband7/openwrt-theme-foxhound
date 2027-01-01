@@ -1,0 +1,157 @@
+{% include('header') %}
+{%
+	import { cursor } from "uci";
+	const fh_uci = cursor();
+	let fh_disabled = fh_uci.get("fh_dashboard", "settings", "widget_disabled") ?? [];
+	if (type(fh_disabled) != "array") fh_disabled = [fh_disabled];
+	let fh_order_raw = fh_uci.get("fh_dashboard", "settings", "widget_order") ?? [];
+	if (type(fh_order_raw) != "array") fh_order_raw = [fh_order_raw];
+	const FH_DEFAULT_ORDER = ["cpu", "memory", "storage", "temp", "vpn", "wireless", "network"];
+	let fh_order = [];
+	for (let id in fh_order_raw)
+		if ((id in FH_DEFAULT_ORDER) && index(fh_order, id) == -1)
+			push(fh_order, id);
+	for (let id in FH_DEFAULT_ORDER)
+		if (index(fh_order, id) == -1)
+			push(fh_order, id);
+%}
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+    <div class="stat-icon model">
+	<svg height="64" width="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xml:space="preserve"><circle style="fill:#71e2ef" cx="256" cy="256" r="256"/><path style="fill:#38c6d9" d="M288.528 509.952c121.284-15.381 216.085-115.624 223.048-239.344L376.113 135.146l-1.52 115.9-1.648 13.574-84.706 16.544-146.017-146.018-3.167 165.783h91.195l21.135 21.135-154.352-3.608z"/><path style="fill:#fff" d="M139.055 288.696a6.55 6.55 0 0 1-6.549-6.549V140.876a6.549 6.549 0 1 1 13.098 0v141.271a6.55 6.55 0 0 1-6.549 6.549"/><path style="fill:#d0d1d3" d="M372.945 288.696a6.55 6.55 0 0 1-6.549-6.549V140.876a6.549 6.549 0 1 1 13.098 0v141.271a6.55 6.55 0 0 1-6.549 6.549"/><path style="fill:#3f3d3d" d="M379.494 335.007H132.506c-25.578 0-46.311-20.735-46.311-46.311s20.733-46.311 46.311-46.311h246.989c25.576 0 46.311 20.733 46.311 46.311-.001 25.575-20.735 46.311-46.312 46.311"/><path style="fill:#272525" d="M379.494 242.385H253.506v92.62h125.988c25.576 0 46.311-20.733 46.311-46.311 0-25.574-20.734-46.309-46.311-46.309"/><circle style="fill:#8bc180" cx="124.085" cy="288.702" r="8.42"/><circle style="fill:#8bc180" cx="154.962" cy="288.702" r="8.42"/><circle style="fill:#8bc180" cx="185.837" cy="288.702" r="8.42"/><circle style="fill:#8bc180" cx="216.712" cy="288.702" r="8.42"/><circle style="fill:#8bc180" cx="371.071" cy="288.702" r="8.42"/><circle style="fill:#e09112" cx="340.196" cy="288.702" r="8.42"/></svg>
+	</div>
+    <div class="stat-info">
+        <div class="stat-label">{{ _('Model') }}</div>
+        <div class="stat-value" id="model-value">Loading...</div>
+    </div>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon uptime">
+	<svg height="64" width="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511.996 511.996" xml:space="preserve"><circle style="fill:#f2ca7f" cx="255.998" cy="255.998" r="255.998"/><circle style="fill:#fff" cx="255.998" cy="255.998" r="197.977"/><path style="fill:#e0b76e" d="M256.001 464.134c-114.766 0-208.134-93.368-208.134-208.134S141.235 47.866 256.001 47.866 464.134 141.234 464.134 256s-93.368 208.134-208.133 208.134m0-395.943c-103.559 0-187.81 84.25-187.81 187.81s84.25 187.81 187.81 187.81 187.808-84.25 187.808-187.81-84.251-187.81-187.808-187.81"/><path style="fill:#898686" d="M303.55 266.163h-57.712V147.614h20.325v98.224h37.387z"/><path style="fill:#79b1d6" d="M256.001 111.728c-5.612 0-10.162-4.55-10.162-10.162V91.322c0-5.612 4.55-10.162 10.162-10.162 5.614 0 10.162 4.55 10.162 10.162v10.244c0 5.612-4.55 10.162-10.162 10.162m0 319.112c-5.612 0-10.162-4.55-10.162-10.162v-10.244c0-5.612 4.55-10.162 10.162-10.162 5.614 0 10.162 4.55 10.162 10.162v10.244c0 5.612-4.55 10.162-10.162 10.162m166.312-164.677h-11.879c-5.614 0-10.162-4.55-10.162-10.162s4.549-10.162 10.162-10.162h11.879c5.614 0 10.162 4.55 10.162 10.162.001 5.612-4.548 10.162-10.162 10.162m-320.747 0H89.687c-5.612 0-10.162-4.55-10.162-10.162s4.55-10.162 10.162-10.162h11.879c5.612 0 10.162 4.55 10.162 10.162s-4.55 10.162-10.162 10.162"/><circle style="fill:#79b1d6" cx="339.262" cy="111.773" r="10.162"/><circle style="fill:#79b1d6" cx="400.209" cy="172.734" r="10.162"/><circle style="fill:#79b1d6" cx="400.209" cy="339.262" r="10.162"/><circle style="fill:#79b1d6" cx="339.262" cy="400.223" r="10.162"/><circle style="fill:#79b1d6" cx="172.734" cy="400.223" r="10.162"/><circle style="fill:#79b1d6" cx="111.787" cy="339.262" r="10.162"/><circle style="fill:#79b1d6" cx="111.787" cy="172.734" r="10.162"/><circle style="fill:#79b1d6" cx="172.734" cy="111.773" r="10.162"/></svg>
+	</div>
+    <div class="stat-info">
+        <div class="stat-label">{{ _('Uptime') }}</div>
+        <div class="stat-value" id="uptime-value">Loading...</div>
+    </div>
+</div>
+   
+  <div class="stat-card">
+        <div class="stat-icon internet">
+            <span>
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286.91 286.91"><path style="color:#000;fill:#0059b3" d="M484.49 498.52c0 76.076-76.558 137.75-171 137.75-94.439 0-171-61.672-171-137.75 0-76.076 76.558-137.75 171-137.75 94.439 0 171 61.672 171 137.75" transform="matrix(.83895 0 0 1.0414 -119.54 -375.734)"/><g style="stroke:#fff"><path style="color:#000;stroke:#fff;stroke-linecap:round;stroke-width:14.992;fill:none" d="M422.86 483.79c0 56.806-46.69 102.86-104.29 102.86-57.595 0-104.29-46.051-104.29-102.86 0-56.806 46.69-102.86 104.29-102.86 57.595 0 104.29 46.051 104.29 102.86z" transform="matrix(.94025 0 0 .92745 -156.077 -305.239)"/><path style="stroke:#fff;stroke-width:14;fill:none" d="M230 442.36h168m-170 96.5h172m-182-47.5h188m-95.75 91.75v-184m0 184c-60.25-20.75-70.25-150.75 0-184m0 184c69.75-30.75 69.75-150.75 0-184" transform="translate(-168.486 -348.196)"/></g></svg>
+			</span>
+        </div>
+        <div class="stat-info">
+            <div class="stat-label">{{ entityencode(_('Internet'), true) }}</div>
+            <div class="stat-value" id="internet-value" data-state="checking">Checking...</div>
+        </div>
+    </div>
+	
+    </div>
+    <div class="widgets-grid">
+{% if (!('cpu' in fh_disabled)): %}
+        <div class="widget" style="order:{{ index(fh_order, 'cpu') }}">
+            <div class="widget-header">
+                <span class="widget-icon cpu"></span>
+                <span class="widget-title">{{ _('CPU Usage') }}</span>
+            </div>
+            <div class="widget-body" id="cpu-widget">
+                <div class="widget-loading">
+                    <div class="widget-spinner"></div>
+                    {{ _('Loading CPU data...') }}
+                </div>
+            </div>
+        </div>
+{% endif %}
+{% if (!('memory' in fh_disabled)): %}
+        <div class="widget" style="order:{{ index(fh_order, 'memory') }}">
+            <div class="widget-header">
+                <span class="widget-icon memory"></span>
+                <span class="widget-title">{{ _('Memory') }}</span>
+            </div>
+            <div class="widget-body" id="memory-widget">
+                <div class="widget-loading">
+                    <div class="widget-spinner"></div>
+                    {{ _('Loading memory data...') }}
+                </div>
+            </div>
+        </div>
+{% endif %}
+{% if (!('storage' in fh_disabled)): %}
+        <div class="widget" style="order:{{ index(fh_order, 'storage') }}">
+            <div class="widget-header">
+                <span class="widget-icon storage"></span>
+                <span class="widget-title">{{ _('Storage') }}</span>
+            </div>
+            <div class="widget-body" id="storage-widget">
+                <div class="widget-loading">
+                    <div class="widget-spinner"></div>
+                    {{ _('Loading storage data...') }}
+                </div>
+            </div>
+        </div>
+{% endif %}
+{% if (!('temp' in fh_disabled)): %}
+<div class="widget" style="order:{{ index(fh_order, 'temp') }}">
+    <div class="widget-header">
+        <span class="widget-icon" style="background: #FF7043; box-shadow: 0 0 8px #FF7043;"></span>
+        <span class="widget-title">{{ _('Temperature') }}</span>
+    </div>
+    <div class="widget-body" id="temp-widget">
+        <div class="widget-loading">
+            <div class="widget-spinner"></div>
+            {{ _('Loading temperature data...') }}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% if (!('vpn' in fh_disabled)): %}
+<div class="widget" style="order:{{ index(fh_order, 'vpn') }}">
+    <div class="widget-header">
+        <span class="widget-icon" style="background: var(--widget-icon-vpn); box-shadow: 0 0 8px var(--widget-icon-vpn);"></span>
+        <span class="widget-title">{{ _('VPN Status') }}</span>
+    </div>
+    <div class="widget-body" id="vpn-widget" style="color:var(--card-value-color)">
+        <div class="widget-loading">
+            <div class="widget-spinner"></div>
+            {{ _('Loading...') }}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% if (!('wireless' in fh_disabled)): %}
+<div class="widget widget-full" id="wireless-widget-container" style="order:{{ index(fh_order, 'wireless') }}">
+    <div class="widget-header">
+        <span class="widget-icon" style="background: #AB47BC; box-shadow: 0 0 8px #AB47BC;"></span>
+        <span class="widget-title">{{ _('Wireless') }}</span>
+    </div>
+    <div class="widget-body" id="wireless-widget">
+        <div class="widget-loading">
+            <div class="widget-spinner"></div>
+            {{ _('Loading...') }}
+        </div>
+    </div>
+</div>		
+{% endif %}
+{% if (!('network' in fh_disabled)): %}
+<div class="widget widget-full" id="network-widget-container" style="order:{{ index(fh_order, 'network') }}">
+    <div class="widget-header">
+        <span class="widget-icon" style="background: #FF5722; box-shadow: 0 0 8px #FF5722;"></span>
+        <span class="widget-title">{{ _('Ethernet Ports') }}</span>
+    </div>
+    <div class="widget-body" id="network-widget">
+        <div class="widget-loading">
+            <div class="widget-spinner"></div>
+            {{ _('Loading...') }}
+        </div>
+    </div>
+</div>
+		
+{% endif %}
+    </div>
+</div>
+<script src="/luci-static/fh-dashboard/dashboard.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}"></script>
+<script src="/luci-static/fh-dashboard/update.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}"></script>
+{% include('footer') %}

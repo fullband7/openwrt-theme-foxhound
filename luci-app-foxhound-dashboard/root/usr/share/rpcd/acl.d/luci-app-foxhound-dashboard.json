@@ -1,0 +1,24 @@
+{
+	"luci-app-foxhound-dashboard": {
+		"description": "Grant access to the FoxHound dashboard",
+		"read": {
+			"ubus": {
+				"system": [ "board", "info" ],
+				"network.device": [ "status" ],
+				"network.wireless": [ "status" ],
+				"iwinfo": [ "devices", "info", "assoclist" ],
+				"luci-rpc": [ "getDHCPLeases" ],
+				"file": [ "read" ],
+				"fh_dashboard": [ "temp", "storage", "cpu", "internet", "vpn_status", "lan_clients", "check_update" ]
+			},
+			"file": {
+				"/proc/meminfo": [ "read" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"fh_dashboard": [ "set_widgets", "dismiss_update" ]
+			}
+		}
+	}
+}

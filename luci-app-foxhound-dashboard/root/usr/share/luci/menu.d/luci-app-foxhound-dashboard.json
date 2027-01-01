@@ -1,0 +1,11 @@
+{
+	"admin/status/dashboard": {
+		"title": "Dashboard",
+		"order": 0,
+		"action": { "type": "template", "path": "fh-dashboard/dashboard" },
+		"depends": {
+			"acl": [ "luci-app-foxhound-dashboard" ],
+			"uci": { "luci": { "main": { "mediaurlbase": "/luci-static/foxhound" } } }
+		}
+	}
+}
