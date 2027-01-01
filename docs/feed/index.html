@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>FoxHound Theme Feed</title>
+<link rel="icon" href="luci-static/foxhound/logo_48.png" sizes="48x48">
+<link rel="icon" href="luci-static/foxhound/logo.svg" sizes="any">
 <style>
 :root{color-scheme:light;--bg:#fff;--fg:#1f2328;--dim:#59636e;--line:#d1d9e0;--code:#f6f8fa;--link:#0969da;--fox:#e8701a}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1117;--fg:#f0f6fc;--dim:#9198a1;--line:#3d444d;--code:#151b23;--link:#4493f8}}
@@ -48,15 +50,15 @@ pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regu
 </nav>
 
 <h2 data-i18n="install">Install</h2>
-<p data-i18n="installText">Add the signing key and the feed, then install the theme and its settings page. The theme is activated automatically.</p>
+<p data-i18n="installText">Add the signing key and the feed, then install the theme, its settings page and the dashboard. The theme is activated automatically.</p>
 <div data-pm="apk"><pre>wget -qO /etc/apk/keys/{APK_KEY} {FEED}/{KEYS_DIR}/{APK_KEY}
 echo '{FEED}/{APK_INDEX}' &gt; /etc/apk/repositories.d/foxhound.list
 apk update
-apk add luci-theme-foxhound luci-app-foxhound-config</pre></div>
+apk add luci-theme-foxhound luci-app-foxhound-config luci-app-foxhound-dashboard</pre></div>
 <div data-pm="opkg"><pre>wget -qO /tmp/{OPKG_KEY} {FEED}/{KEYS_DIR}/{OPKG_KEY} &amp;&amp; opkg-key add /tmp/{OPKG_KEY}
 grep -q '^src/gz foxhound ' /etc/opkg/customfeeds.conf || echo 'src/gz foxhound {FEED}/{OPKG_DIR}' &gt;&gt; /etc/opkg/customfeeds.conf
 opkg update
-opkg install luci-theme-foxhound luci-app-foxhound-config</pre></div>
+opkg install luci-theme-foxhound luci-app-foxhound-config luci-app-foxhound-dashboard</pre></div>
 <p class="note" data-i18n="configNote">The settings page under System → Theme Settings comes from luci-app-foxhound-config. For the theme alone, leave that name out of the commands.</p>
 <p class="note" data-i18n="reload">When it finishes, press Ctrl + F5 in your browser and log in again.</p>
 
@@ -68,9 +70,9 @@ opkg install luci-theme-foxhound luci-app-foxhound-config</pre></div>
 <h2 data-i18n="update">Update</h2>
 <p data-i18n="updateText">You can update from the LuCI Software page&nbsp;: click Update lists, then upgrade the packages. Or run&nbsp;:</p>
 <div data-pm="apk"><pre>apk update
-apk add --upgrade luci-theme-foxhound luci-app-foxhound-config</pre></div>
+apk add --upgrade luci-theme-foxhound luci-app-foxhound-config luci-app-foxhound-dashboard</pre></div>
 <div data-pm="opkg"><pre>opkg update
-opkg upgrade luci-theme-foxhound luci-app-foxhound-config</pre></div>
+opkg upgrade luci-theme-foxhound luci-app-foxhound-config luci-app-foxhound-dashboard</pre></div>
 <h3 data-i18n="anim">Animation plugin</h3>
 <div data-pm="apk"><pre>apk update
 apk add --upgrade {ANIM}</pre></div>
@@ -82,13 +84,13 @@ opkg upgrade {ANIM}</pre></div>
 <h3 data-i18n="removeTheme">Theme only</h3>
 <div data-pm="apk"><pre>apk del luci-theme-foxhound</pre></div>
 <div data-pm="opkg"><pre>opkg remove luci-theme-foxhound</pre></div>
-<h3 data-i18n="removeConfig">Theme and settings page</h3>
-<div data-pm="apk"><pre>apk del luci-app-foxhound-config luci-theme-foxhound</pre></div>
-<div data-pm="opkg"><pre>opkg remove luci-app-foxhound-config luci-theme-foxhound</pre></div>
-<h3 data-i18n="removeBoth">Theme, settings page and animation plugin</h3>
-<p data-i18n="removeBothText">If you installed the animation plugin, remove all three packages in one command.</p>
-<div data-pm="apk"><pre>apk del {ANIM} luci-app-foxhound-config luci-theme-foxhound</pre></div>
-<div data-pm="opkg"><pre>opkg remove {ANIM} luci-app-foxhound-config luci-theme-foxhound</pre></div>
+<h3 data-i18n="removeConfig">Theme, settings page and dashboard</h3>
+<div data-pm="apk"><pre>apk del luci-app-foxhound-config luci-app-foxhound-dashboard luci-theme-foxhound</pre></div>
+<div data-pm="opkg"><pre>opkg remove luci-app-foxhound-config luci-app-foxhound-dashboard luci-theme-foxhound</pre></div>
+<h3 data-i18n="removeBoth">Theme, settings page, dashboard and animation plugin</h3>
+<p data-i18n="removeBothText">If you installed the animation plugin, remove all four packages in one command.</p>
+<div data-pm="apk"><pre>apk del {ANIM} luci-app-foxhound-config luci-app-foxhound-dashboard luci-theme-foxhound</pre></div>
+<div data-pm="opkg"><pre>opkg remove {ANIM} luci-app-foxhound-config luci-app-foxhound-dashboard luci-theme-foxhound</pre></div>
 <h3 data-i18n="removeFeed">Remove the feed (optional)</h3>
 <div data-pm="apk"><pre>rm -f /etc/apk/repositories.d/foxhound.list /etc/apk/keys/{APK_KEY}
 [ ! -f /etc/apk/repositories.d/customfeeds.list ] || sed -i '\|{FEED}/|d' /etc/apk/repositories.d/customfeeds.list
