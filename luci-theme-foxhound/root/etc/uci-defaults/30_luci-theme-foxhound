@@ -9,9 +9,14 @@ if [ "$PKG_UPGRADE" != "1" ] && ! uci -q get luci.themes.FoxHound >/dev/null; th
 fi
 
 FH_UPLOAD=/luci-static/foxhound/resources/upload
-if [ "$(uci -q get foxhound.settings.bg_login_url)" = "$FH_UPLOAD/bg-login.jpg" ] && [ ! -f "/www$FH_UPLOAD/bg-login.jpg" ]; then
-	uci set foxhound.settings.bg_login_url="$FH_UPLOAD/default-bg-login.jpg"
-	uci commit foxhound
-fi
+FH_BG=$(uci -q get foxhound.settings.bg_login_url)
+case "$FH_BG" in
+	"$FH_UPLOAD/bg-login.jpg"|"$FH_UPLOAD/default_bg_login.jpg")
+		if [ ! -f "/www$FH_BG" ]; then
+			uci set foxhound.settings.bg_login_url="$FH_UPLOAD/default-bg-login.jpg"
+			uci commit foxhound
+		fi
+		;;
+esac
 
 exit 0

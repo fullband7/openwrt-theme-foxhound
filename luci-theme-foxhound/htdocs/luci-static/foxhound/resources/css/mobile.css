@@ -470,8 +470,7 @@
         width: 100%
     }
 
-    .fh-toolbar .indi span,
-    .fh-dash-indicator {
+    .fh-toolbar .indi span {
         width: 100%;
         justify-content: center
     }

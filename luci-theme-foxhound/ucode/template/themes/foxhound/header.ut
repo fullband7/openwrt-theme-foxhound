@@ -25,9 +25,9 @@
 	const raw_bg_main_url = uci.get("foxhound", "settings", "bg_main_url");
 	const raw_bg_login_url = uci.get("foxhound", "settings", "bg_login_url");
 	const bg_main_url = (type(raw_bg_main_url) == "string" && match(raw_bg_main_url, bg_path_re)) ? raw_bg_main_url : null;
-	const bg_login_url = (type(raw_bg_login_url) == "string" && match(raw_bg_login_url, bg_path_re)) ? raw_bg_login_url : null;
+	const bg_login_url = uci.get("foxhound", "settings") == null ? `${media}/resources/upload/default-bg-login.jpg` :
+		((type(raw_bg_login_url) == "string" && match(raw_bg_login_url, bg_path_re)) ? raw_bg_login_url : null);
 	const page_key = join('-', ctx.path);
-	const is_dashboard_page = (page_key == 'admin-status-dashboard');
 	const is_passwall_page = !!match(page_key, /^admin-[A-Za-z0-9_]+-passwall2?(-|$)/);
 	let admin_system_admin_ok = false;
 	try { admin_system_admin_ok = !!dispatcher.lookup("admin/system/admin"); } catch (e) {}
@@ -98,9 +98,6 @@
 		{% if (is_passwall_page): %}
 		<link rel="stylesheet" href="{{ media }}/resources/css/passwall.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
 		{% endif %}
-		{% if (is_dashboard_page): %}
-		<link rel="stylesheet" href="{{ media }}/resources/css/dashboard.css?v={# PKG_VERSION #}-{{ pkgs_update_time }}">
-		{% endif %}
 		{% endif %}
 		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
@@ -148,12 +145,7 @@
 				</div>
 
 				<div id="indicators" class="indi">
-				{% if (is_dashboard_page): %}
-				<div type="button" class="fh-dash-indicator" id="fhDashToggle" aria-pressed="false">
-					<div class="fh-dash-dot" id="fhDashDot" aria-hidden="true"></div>
-					<div class="fh-dash-indicator-label" id="fhDashIndicatorLabel">{{ _('Refreshing') }}</div>
-				</div>
-				{% endif %}
+				{% include('foxhound/plugin-hook', { hook: 'indicators' }) %}
 				</div>
 			</div>
 		</div>

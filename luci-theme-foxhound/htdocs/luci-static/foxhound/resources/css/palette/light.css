@@ -347,6 +347,12 @@
     --net-port-inactive-bg: var(--c-black-a03);
     --net-port-active-border: rgba(76, 175, 80, .5);
     --net-port-inactive-border: var(--c-black-a08);
+    --dash-text: var(--c-slate-700);
+    --dash-tile-name: var(--card-title-color);
+    --dash-tile-bg: var(--net-port-inactive-bg);
+    --dash-tile-border: var(--net-port-inactive-border);
+    --dash-tile-kind: var(--c-slate-600);
+    --dash-tile-muted: var(--c-slate-500);
     --net-port-active-status-color: #4CAF50;
     --net-port-inactive-status-color: var(--c-slate-500);
     --net-port-label-color: var(--c-slate-600);
@@ -416,32 +422,6 @@ body:before {
     pointer-events: none;
     background-color: var(--body-bg);
     background-image: radial-gradient(circle at 90% 70%, var(--fixed-gradient), transparent 40%);
-}
-
-body .dashboard {
-    color: var(--c-slate-700)
-}
-
-body .fh-radio-band,
-body .fh-port-name {
-    color: var(--card-title-color)
-}
-
-body .fh-port,
-body .fh-radio {
-    background: var(--net-port-inactive-bg);
-    border-color: var(--net-port-inactive-border)
-}
-
-body .fh-port-kind,
-body .fh-radio-kind {
-    color: var(--c-slate-600)
-}
-
-body .fh-port-state,
-body .fh-radio-state,
-body .fh-port-speed {
-    color: var(--c-slate-500)
 }
 
 body .cbi-button-remove,

@@ -71,11 +71,6 @@
     to { opacity: 1 }
 }
 
-@keyframes fh-rise {
-    from { opacity: 0; transform: translateY(8px) }
-    to { opacity: 1; transform: none }
-}
-
 @keyframes fh-pop {
     from { opacity: 0; transform: translateY(-4px) scale(.985) }
     to { opacity: 1; transform: none }
@@ -104,11 +99,6 @@
 @keyframes fade-out {
     0% { opacity: 1 }
     to { opacity: 0 }
-}
-
-@keyframes spin {
-    0% { transform: rotate(0) }
-    to { transform: rotate(360deg) }
 }
 
 *,
@@ -662,12 +652,7 @@ input.fh-search-input:focus {
     display: flex
 }
 
-.fh-toolbar .indi:has(.fh-dash-indicator) {
-    display: flex
-}
-
-.fh-toolbar .indi span,
-.fh-dash-indicator {
+.fh-toolbar .indi span {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -690,14 +675,12 @@ input.fh-search-input:focus {
     user-select: none
 }
 
-.fh-toolbar .indi span:hover,
-.fh-dash-indicator:hover {
+.fh-toolbar .indi span:hover {
     background: var(--fh-tint-strong);
     border-color: var(--fh-line-strong);
     color: var(--fh-text-strong)
 }
 
-.fh-dash-indicator .fh-dash-dot,
 .fh-toolbar .indi span:before {
     content: "";
     position: relative;
@@ -708,24 +691,9 @@ input.fh-search-input:focus {
     background: var(--dash-online-color, var(--fh-ok))
 }
 
-.fh-dash-indicator .fh-dash-dot:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: inherit;
-    will-change: transform, opacity;
-    animation: fh-dash-pulse 1.8s ease-out infinite
-}
-
 .fh-toolbar .indi span:before {
     will-change: transform, opacity;
     animation: fh-dash-dot-pulse 1.8s ease-out infinite
-}
-
-@keyframes fh-dash-pulse {
-    0% { transform: scale(1); opacity: .5 }
-    70%, to { transform: scale(2.75); opacity: 0 }
 }
 
 @keyframes fh-dash-dot-pulse {
@@ -733,7 +701,6 @@ input.fh-search-input:focus {
     50% { transform: scale(1.2); opacity: .55 }
 }
 
-.fh-dash-indicator.paused .fh-dash-dot,
 .fh-toolbar .indi span[data-style=inactive]:before {
     width: 8px;
     height: 10px;
@@ -743,10 +710,6 @@ input.fh-search-input:focus {
     mask: var(--fh-i-pause) center / contain no-repeat;
     will-change: auto;
     animation: none
-}
-
-.fh-dash-indicator.paused .fh-dash-dot:after {
-    display: none
 }
 
 .fh-toolbar .indi span[data-style=active]:before {
