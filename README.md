@@ -62,22 +62,23 @@ Connect to your router over SSH and add the FoxHound feed once :
 wget -qO /tmp/fh-feed.sh https://raw.githubusercontent.com/fullband7/openwrt-theme-foxhound/main/feed.sh && sh /tmp/fh-feed.sh; rm -f /tmp/fh-feed.sh
 ```
 
-Then install the theme and its settings page :
+Then install the theme and its dashboard :
 
 | OpenWrt | Install | Update |
 |---------|---------|--------|
-| 25.12   | `apk add luci-theme-foxhound luci-app-foxhound-config` | `apk update && apk add --upgrade luci-theme-foxhound luci-app-foxhound-config` |
-| 24.10   | `opkg install luci-theme-foxhound luci-app-foxhound-config` | `opkg update && opkg upgrade luci-theme-foxhound luci-app-foxhound-config` |
+| 25.12   | `apk add luci-theme-foxhound luci-app-foxhound-dashboard` | `apk update && apk add --upgrade luci-theme-foxhound luci-app-foxhound-dashboard` |
+| 24.10   | `opkg install luci-theme-foxhound luci-app-foxhound-dashboard` | `opkg update && opkg upgrade luci-theme-foxhound luci-app-foxhound-dashboard` |
 
 | Package | Provides |
 |---------|----------|
-| `luci-theme-foxhound` | The theme and the live dashboard |
-| `luci-app-foxhound-config` | The **Theme Settings** page (optional) |
-| `luci-app-foxhound-animated` | Animated backgrounds (optional) |
+| `luci-theme-foxhound` | The base theme |
+| `luci-app-foxhound-dashboard` | The live dashboard |
+| `luci-app-foxhound-config` | The **Theme Settings** page |
+| `luci-app-foxhound-animated` | Animated backgrounds |
 
-For the theme alone, leave `luci-app-foxhound-config` out of the commands above.
+For the theme alone, leave `luci-app-foxhound-config` or `luci-app-foxhound-daahboard` out of the commands above.
 
-The script detects your package manager, installs the matching public key and adds the feed, Visit the [Feed](https://fullband7.github.io/openwrt-theme-foxhound/feed/) page for full instructions.
+The feed.sh script detects your package manager, installs the matching public key and adds the feed, Visit the [Feed](https://fullband7.github.io/openwrt-theme-foxhound/feed/) page for full instructions.
 
 When it finishes, reload LuCI in your browser (`Ctrl + F5`) and log in.
 
@@ -107,19 +108,7 @@ Then hard-refresh the page in your browser. For another size, replace `8388608` 
 
 ### Animated backgrounds
 
-The optional **FoxHound Background Animations** plugin (`luci-app-foxhound-animated`) adds live WebGL backgrounds to the theme. It is powered by [Vanta.js](https://www.vantajs.com/?effect=birds) and [three.js](https://threejs.org).
-
-Add the feed first, then install the plugin together with the settings page :
-
-```sh
-apk add luci-app-foxhound-config luci-app-foxhound-animated
-```
-
-```sh
-opkg install luci-app-foxhound-config luci-app-foxhound-animated
-```
-
-Then open **System → Theme Settings → Look & Feel**, find **Background Animations**, choose Waves, Birds, Net or Rings, select **Dashboard**, **Login Page** or both, and click **Apply**. Choose **None** to turn the animation off.
+The **FoxHound Background Animations** plugin (`luci-app-foxhound-animated`) adds live WebGL backgrounds to the theme. It is powered by [Vanta.js](https://www.vantajs.com/?effect=birds) and [three.js](https://threejs.org).
 
 > [!NOTE]
 > * Some WebGL effects are slow on older computers/phones.
