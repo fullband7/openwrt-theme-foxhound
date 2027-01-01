@@ -1,0 +1,6 @@
+:root {
+    --button-apply-border: #1d4ed8;
+    --upload-card-border: rgba(255, 255, 255, .08);
+    --upload-card-shadow: rgba(0, 0, 0, .15);
+    --upload-note-color: #fb923c;
+}

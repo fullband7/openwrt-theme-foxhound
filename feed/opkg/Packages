@@ -1,0 +1,52 @@
+Package: luci-app-foxhound-animated
+Version: 1.2.5-r11
+Depends: luci-theme-foxhound (>=2.7.0-r11), libc, luci-theme-foxhound, luci-app-foxhound-config, rpcd-mod-ucode, ucode-mod-fs, ucode-mod-uci
+License: Apache-2.0 MIT
+Section: luci
+URL: https://github.com/openwrt/luci
+Architecture: all
+Installed-Size: 747520
+Filename: luci-app-foxhound-animated_1.2.5-r11_all.ipk
+Size: 176856
+SHA256sum: bf0b538f246b628ec0c192e1d37c200d9669885e4559cd9ad81cb3f91c8ca4b1
+Description:  Animated background plugin for the FoxHound LuCI theme.
+
+Package: luci-app-foxhound-config
+Version: 2.7.0-r11
+Depends: luci-theme-foxhound (>=2.7.0-r11), libc, luci-theme-foxhound, luci-base, rpcd-mod-ucode, ucode-mod-fs, ucode-mod-uci
+License: Apache-2.0
+Section: luci
+URL: https://github.com/openwrt/luci
+Architecture: all
+Installed-Size: 61440
+Filename: luci-app-foxhound-config_2.7.0-r11_all.ipk
+Size: 13513
+SHA256sum: b0ff0ff3fa21bad1f7e2fcf6552f4d38574e7c6ee0c9a4dca036eab1a520bc1a
+Description:  LuCI settings page for the FoxHound theme.
+
+Package: luci-app-foxhound-dashboard
+Version: 1.4.2-r11
+Depends: luci-theme-foxhound (>=2.7.0-r11), libc, luci-theme-foxhound, luci-base, rpcd-mod-ucode, rpcd-mod-iwinfo, ucode-mod-fs, ucode-mod-uci, ucode-mod-ubus, ucode-mod-uloop, uclient-fetch
+License: Apache-2.0
+Section: luci
+URL: https://github.com/openwrt/luci
+Architecture: all
+Installed-Size: 122880
+Filename: luci-app-foxhound-dashboard_1.4.2-r11_all.ipk
+Size: 29991
+SHA256sum: dadd1b7aa77054f8bf43e1ff797ccdfdf89dca50833c1149e378bc2b908f84a8
+Description:  Dashboard plugin for the FoxHound LuCI theme.
+
+Package: luci-theme-foxhound
+Version: 2.7.0-r11
+Depends: libc, luci-base, ucode-mod-fs, ucode-mod-uci
+License: Apache-2.0
+Section: luci
+URL: https://github.com/openwrt/luci
+Architecture: all
+Installed-Size: 245760
+Filename: luci-theme-foxhound_2.7.0-r11_all.ipk
+Size: 75265
+SHA256sum: 117eaa2ac3328646babc8ab1632cbfb46c1220f0b874ce8afb53d42aa0e774e8
+Description:  FoxHound is a dashboard-focused theme for the LuCI web interface.
+

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FoxHound Theme Feed</title>
+<link rel="icon" href="luci-static/foxhound/logo_48.png" sizes="48x48">
+<link rel="icon" href="luci-static/foxhound/logo.svg" sizes="any">
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#1f2328;--dim:#59636e;--line:#d1d9e0;--code:#f6f8fa;--link:#0969da;--fox:#e8701a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1117;--fg:#f0f6fc;--dim:#9198a1;--line:#3d444d;--code:#151b23;--link:#4493f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+[dir=rtl] body{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95}
+main{max-width:800px;margin:auto;padding:20px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid var(--fox);padding-bottom:12px}
+h1{font-size:1.75rem;margin:0}
+h2{font-size:1.4rem;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 8px}
+a{color:var(--link)}
+button{font:inherit;font-size:.875rem;color:var(--fg);background:var(--code);border:1px solid var(--line);border-radius:6px;padding:5px 14px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:20px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 12px}
+nav button[aria-pressed=true]{border-bottom-color:var(--fox);font-weight:600}
+[data-active=apk] [data-pm=opkg],[data-active=opkg] [data-pm=apk]{display:none}
+.code{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:6px;margin:8px 0 16px}
+.bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:4px 6px 4px 14px;color:var(--dim);font-size:.8rem}
+.bar button{font-size:.75rem;padding:2px 10px;background:var(--bg)}
+pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note{border-inline-start:4px solid var(--link);padding:2px 14px;color:var(--dim)}
+.warn{border-color:var(--fox)}
+#status{color:var(--fox);min-height:1.5em;margin:6px 0 0}
+</style>
+</head>
+<body data-feed="" data-apk-index="apk/packages.adb" data-apk-key="foxhound.pem" data-opkg-dir="opkg" data-keys-dir="keys" data-opkg-key="foxhound.pub" data-anim="luci-app-foxhound-animated">
+<main>
+<header>
+<h1 data-i18n="title">FoxHound Theme Feed</h1>
+<button type="button" id="lang" lang="fa">فارسی</button>
+</header>
+<p id="status" role="status"></p>
+<p data-i18n="intro">Install and update the FoxHound LuCI theme from this feed. Connect to your router over SSH as root, then run the commands for your OpenWrt version.</p>
+<nav>
+<button type="button" data-tab="apk" dir="ltr">OpenWrt 25.12 (apk)</button>
+<button type="button" data-tab="opkg" dir="ltr">OpenWrt 24.10 (opkg)</button>
+</nav>
+
+<h2 data-i18n="install">Install</h2>
+<p data-i18n="installText">Add the signing key and the feed, then install the theme, its settings page and the dashboard. The theme is activated automatically.</p>
+<div data-pm="apk"><pre>wget -qO /etc/apk/keys/{APK_KEY} {FEED}/{KEYS_DIR}/{APK_KEY}
+echo '{FEED}/{APK_INDEX}' &gt; /etc/apk/repositories.d/foxhound.list
+apk update
+apk add luci-theme-foxhound luci-app-foxhound-config luci-app-foxhound-dashboard</pre></div>
+<div data-pm="opkg"><pre>wget -qO /tmp/{OPKG_KEY} {FEED}/{KEYS_DIR}/{OPKG_KEY} &amp;&amp; opkg-key add /tmp/{OPKG_KEY}
+grep -q '^src/gz foxhound ' /etc/opkg/customfeeds.conf || echo 'src/gz foxhound {FEED}/{OPKG_DIR}' &gt;&gt; /etc/opkg/customfeeds.conf
+opkg update
+opkg install luci-theme-foxhound luci-app-foxhound-config luci-app-foxhound-dashboard</pre></div>
+<p class="note" data-i18n="configNote">The settings page under System → Theme Settings comes from luci-app-foxhound-config. For the theme alone, leave that name out of the commands.</p>
+<p class="note" data-i18n="reload">When it finishes, press Ctrl + F5 in your browser and log in again.</p>
+
+<h3 data-i18n="anim">Animation plugin</h3>
+<p data-i18n="animText">After installing it, choose an effect under System → Theme Settings → Look &amp; Feel.</p>
+<div data-pm="apk"><pre>apk add luci-app-foxhound-config {ANIM}</pre></div>
+<div data-pm="opkg"><pre>opkg install luci-app-foxhound-config {ANIM}</pre></div>
+
+<h2 data-i18n="update">Update</h2>
+<p data-i18n="updateText">You can update from the LuCI Software page&nbsp;: click Update lists, then upgrade the packages. Or run&nbsp;:</p>
+<div data-pm="apk"><pre>apk update
+apk add --upgrade luci-theme-foxhound luci-app-foxhound-config luci-app-foxhound-dashboard</pre></div>
+<div data-pm="opkg"><pre>opkg update
+opkg upgrade luci-theme-foxhound luci-app-foxhound-config luci-app-foxhound-dashboard</pre></div>
+<h3 data-i18n="anim">Animation plugin</h3>
+<div data-pm="apk"><pre>apk update
+apk add --upgrade {ANIM}</pre></div>
+<div data-pm="opkg"><pre>opkg update
+opkg upgrade {ANIM}</pre></div>
+
+<h2 data-i18n="remove">Uninstall</h2>
+<p class="note warn" data-i18n="removeWarn">Uninstalling restores the default Bootstrap theme and deletes the FoxHound settings. Run only the command that matches the packages you installed.</p>
+<h3 data-i18n="removeTheme">Theme only</h3>
+<div data-pm="apk"><pre>apk del luci-theme-foxhound</pre></div>
+<div data-pm="opkg"><pre>opkg remove luci-theme-foxhound</pre></div>
+<h3 data-i18n="removeConfig">Theme, settings page and dashboard</h3>
+<div data-pm="apk"><pre>apk del luci-app-foxhound-config luci-app-foxhound-dashboard luci-theme-foxhound</pre></div>
+<div data-pm="opkg"><pre>opkg remove luci-app-foxhound-config luci-app-foxhound-dashboard luci-theme-foxhound</pre></div>
+<h3 data-i18n="removeBoth">Theme, settings page, dashboard and animation plugin</h3>
+<p data-i18n="removeBothText">If you installed the animation plugin, remove all four packages in one command.</p>
+<div data-pm="apk"><pre>apk del {ANIM} luci-app-foxhound-config luci-app-foxhound-dashboard luci-theme-foxhound</pre></div>
+<div data-pm="opkg"><pre>opkg remove {ANIM} luci-app-foxhound-config luci-app-foxhound-dashboard luci-theme-foxhound</pre></div>
+<h3 data-i18n="removeFeed">Remove the feed (optional)</h3>
+<div data-pm="apk"><pre>rm -f /etc/apk/repositories.d/foxhound.list /etc/apk/keys/{APK_KEY}
+[ ! -f /etc/apk/repositories.d/customfeeds.list ] || sed -i '\|{FEED}/|d' /etc/apk/repositories.d/customfeeds.list
+apk update</pre></div>
+<div data-pm="opkg"><pre>sed -i '/^src\/gz foxhound /d' /etc/opkg/customfeeds.conf
+wget -qO /tmp/{OPKG_KEY} {FEED}/{KEYS_DIR}/{OPKG_KEY} &amp;&amp; opkg-key remove /tmp/{OPKG_KEY}
+opkg update</pre></div>
+
+<p><a href="https://github.com/fullband7/openwrt-theme-foxhound" rel="noopener noreferrer" data-i18n="source">Source code on GitHub</a></p>
+</main>
+<script>
+(()=>{
+"use strict";
+const $=s=>document.querySelectorAll(s),root=document.documentElement,body=document.body,d=body.dataset;
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const text={copy:"Copy",copied:"Copied",failed:"Select and copy"};
+const en={...text};
+$("[data-i18n]").forEach(e=>en[e.dataset.i18n]=e.textContent);
+const auto=new URL(".",location.href).href;
+const feed=(d.feed||(location.protocol==="https:"?auto:"")).replace(/\/+$/,"");
+const safe=(v,f)=>/^[A-Za-z0-9._\/-]+$/.test(v)?v:f;
+const vars={FEED:/^https:\/\/[A-Za-z0-9._~\/-]+$/.test(feed)?feed:"https://USER.github.io/REPO",APK_INDEX:safe(d.apkIndex,"apk/packages.adb"),APK_KEY:safe(d.apkKey,"foxhound.pem"),OPKG_DIR:safe(d.opkgDir,"opkg"),KEYS_DIR:safe(d.keysDir,"keys"),OPKG_KEY:safe(d.opkgKey,"foxhound.pub"),ANIM:safe(d.anim,"luci-app-foxhound-animated")};
+let current=en,fa=null;
+$("pre").forEach(pre=>{
+pre.textContent=pre.textContent.replace(/\{([A-Z_]+)\}/g,(m,k)=>vars[k]??m);
+const box=document.createElement("div"),bar=document.createElement("div"),name=document.createElement("span"),btn=document.createElement("button");
+box.className="code";bar.className="bar";name.textContent="sh";btn.type="button";btn.className="copy";btn.textContent=en.copy;
+bar.append(name,btn);pre.before(box);box.append(bar,pre);
+btn.addEventListener("click",async()=>{
+try{await navigator.clipboard.writeText(pre.textContent+"\n");btn.textContent=current.copied}
+catch{getSelection().selectAllChildren(pre);btn.textContent=current.failed}
+setTimeout(()=>btn.textContent=current.copy,2000);
+});
+});
+const tab=p=>{body.dataset.active=p;$("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===p)));store.set("fh_pm",p)};
+$("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+tab(store.get("fh_pm")==="opkg"?"opkg":"apk");
+const toggle=document.getElementById("lang"),status=document.getElementById("status");
+const font=()=>{
+if(document.getElementById("vazir"))return;
+const l=document.createElement("link");
+l.id="vazir";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap";
+document.head.append(l);
+};
+const apply=async lang=>{
+status.textContent="";
+if(lang==="fa"){
+try{
+if(!fa){const r=await fetch("fa.json",{cache:"no-cache",credentials:"same-origin"});if(!r.ok)throw new Error();fa=await r.json()}
+}catch{status.textContent="Could not load the Persian text. Try again.";return}
+font();
+}
+current=lang==="fa"?{...en,...fa}:en;
+root.lang=lang;root.dir=lang==="fa"?"rtl":"ltr";
+$("[data-i18n]").forEach(e=>e.textContent=current[e.dataset.i18n]);
+$(".copy").forEach(b=>b.textContent=current.copy);
+document.title=current.title;
+toggle.textContent=lang==="fa"?"English":"فارسی";
+toggle.lang=lang==="fa"?"en":"fa";
+store.set("fh_lang",lang);
+};
+toggle.addEventListener("click",()=>apply(root.lang==="fa"?"en":"fa"));
+if((store.get("fh_lang")||navigator.language.slice(0,2))==="fa")apply("fa");
+})();
+</script>
+</body>
+</html>

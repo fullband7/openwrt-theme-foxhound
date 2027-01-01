@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+		<meta charset="utf-8">
+		<title>FoxHound - LuCI</title>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="luci-static/foxhound/resources/css/cascade.css">
+		<link id="fh-theme-css" rel="stylesheet" href="luci-static/foxhound/resources/css/palette/dark.css">
+		<script src="luci-static/resources/theme-mode.js"></script>
+		<script src="luci-static/resources/theme-animations.js"></script>
+		<link rel="stylesheet" href="luci-static/foxhound/resources/css/mobile.css">
+		<link rel="stylesheet" href="luci-static/foxhound/resources/css/icons.css">
+		<link rel="stylesheet" href="luci-static/foxhound/resources/css/passwall.css">
+		<link rel="icon" href="luci-static/foxhound/logo_48.png" sizes="48x48">
+		<link rel="icon" href="luci-static/foxhound/logo.svg" sizes="any">
+		<script src="luci-static/foxhound/resources/js/backbone.js"></script>
+		<link rel="stylesheet" href="luci-static/fh-dashboard/dashboard.css">
+	</head>
+	<body class="lang_en " data-page="admin-status-dashboard">
+		<header>
+			<div class="left-head">
+				<a href="index.html">
+					<img src="luci-static/foxhound/resources/icons/logo.svg" id="theme-logo" alt="Main Logo">
+					<span>FoxHound<p>OpenWRT - Wireless Freedom</p></span>
+				</a>
+			</div>
+		</header>
+		<div class="fh-toolbar" id="fhToolbar">
+			<div class="fh-toolbar-inner">
+				<div class="fh-search" id="fhSearch">
+					<span class="fh-search-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="m21 21-4.3-4.3"></path>
+						</svg>
+					</span>
+					<input type="text" id="fhSearchInput" class="fh-search-input" autocomplete="off" spellcheck="false" placeholder="Search..." aria-label="Search settings">
+					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
+					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
+				</div>
+				<div id="indicators" class="indi">
+				<span class="fh-dash-indicator" id="fhDashToggle" aria-pressed="false"><i class="fh-dash-dot" aria-hidden="true"></i><bdi id="fhDashIndicatorLabel">Refreshing</bdi></span>
+				</div>
+			</div>
+		</div>
+		<script>(()=>{const e=document.querySelector(".indi");if(!e)return;const r=()=>e.querySelector("span")&&(e.style.display="flex");r()||new MutationObserver((s,t)=>r()&&t.disconnect()).observe(e,{childList:!0,subtree:!0})})();</script>
+		<div class="menu-toggle">
+			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
+		</div>
+		<div class="menu-overlay" id="menuOverlay"></div>
+		<div class="main-wrapper">
+			<div class="nav-wrapper" id="sideMenu">
+				<div class="sticky-nav">
+					<ul class="nav fh-menu" id="topmenu"><li class="fh-menu-item dropdown fh-menu-item--dropdown active fh-menu-item--active"><a class="fh-menu-link menu menu-status" href="#" aria-expanded="false">Status</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item active fh-submenu-item--active"><a class="fh-submenu-link" href="index.html">Dashboard</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-overview.html">Overview</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-routesj.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-nftables.html">Firewall</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-logs.html">System Log</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-processes.html">Processes</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-channel-analysis.html">Channel Analysis</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-realtime.html">Realtime Graphs</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-system" href="#" aria-expanded="false">System</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-system.html">System</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-admin.html">Administration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-package-manager.html">Software</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-startup.html">Startup</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-crontab.html">Scheduled Tasks</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">LED Configuration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-foxhound.html">Theme Settings</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-flash.html">Backup / Flash Firmware</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Reboot</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-services" href="#" aria-expanded="false">Services</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-services-passwall2.html">PassWall 2</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Quota Manager</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-network" href="#" aria-expanded="false">Network</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-network.html">Interfaces</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-wireless.html">Wireless</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-routes.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dhcp.html">DHCP and DNS</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-diagnostics.html">Diagnostics</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-firewall.html">Firewall</a></li></ul></li><li class="fh-menu-item"><a class="fh-menu-link" href="#">Log out</a></li></ul>
+					<div class="taskbar-heading">Taskbar</div>
+					<ul class="taskbar" aria-label="Taskbar">
+						<li class="taskbar-item nav-syslog" data-menu-path="admin/status/logs">
+							<a href="admin-status-logs.html">System Log</a>
+						</li>
+						<li class="taskbar-item nav-software" data-menu-path="admin/system/package-manager">
+							<a href="admin-system-package-manager.html">Software</a>
+						</li>
+						<li class="taskbar-item nav-passwall" data-menu-path="admin/services/passwall2">
+							<a href="admin-services-passwall2.html">PassWall 2</a>
+						</li>
+					</ul>
+					<div class="nav-actions">
+						<span class="nav-reboot">
+							<a href="#">Reboot</a>
+						</span>
+						<span class="logout">
+							<a href="#">Log Out</a>
+						</span>
+					</div>
+				</div>
+			</div>
+			<div id="maincontent" class="container">
+				<noscript>
+					<div class="alert-message warning">
+						<h4>JavaScript required!</h4>
+						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+					</div>
+				</noscript>
+				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+    <div class="stat-icon model">
+	<svg height="64" width="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xml:space="preserve"><circle style="fill:#71e2ef" cx="256" cy="256" r="256"></circle><path style="fill:#38c6d9" d="M288.528 509.952c121.284-15.381 216.085-115.624 223.048-239.344L376.113 135.146l-1.52 115.9-1.648 13.574-84.706 16.544-146.017-146.018-3.167 165.783h91.195l21.135 21.135-154.352-3.608z"></path><path style="fill:#fff" d="M139.055 288.696a6.55 6.55 0 0 1-6.549-6.549V140.876a6.549 6.549 0 1 1 13.098 0v141.271a6.55 6.55 0 0 1-6.549 6.549"></path><path style="fill:#d0d1d3" d="M372.945 288.696a6.55 6.55 0 0 1-6.549-6.549V140.876a6.549 6.549 0 1 1 13.098 0v141.271a6.55 6.55 0 0 1-6.549 6.549"></path><path style="fill:#3f3d3d" d="M379.494 335.007H132.506c-25.578 0-46.311-20.735-46.311-46.311s20.733-46.311 46.311-46.311h246.989c25.576 0 46.311 20.733 46.311 46.311-.001 25.575-20.735 46.311-46.312 46.311"></path><path style="fill:#272525" d="M379.494 242.385H253.506v92.62h125.988c25.576 0 46.311-20.733 46.311-46.311 0-25.574-20.734-46.309-46.311-46.309"></path><circle style="fill:#8bc180" cx="124.085" cy="288.702" r="8.42"></circle><circle style="fill:#8bc180" cx="154.962" cy="288.702" r="8.42"></circle><circle style="fill:#8bc180" cx="185.837" cy="288.702" r="8.42"></circle><circle style="fill:#8bc180" cx="216.712" cy="288.702" r="8.42"></circle><circle style="fill:#8bc180" cx="371.071" cy="288.702" r="8.42"></circle><circle style="fill:#e09112" cx="340.196" cy="288.702" r="8.42"></circle></svg>
+	</div>
+    <div class="stat-info">
+        <div class="stat-label">Model</div>
+        <div class="stat-value" id="model-value">Banana Pi BPI-R3</div>
+    </div>
+</div>
+<div class="stat-card">
+    <div class="stat-icon uptime">
+	<svg height="64" width="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511.996 511.996" xml:space="preserve"><circle style="fill:#f2ca7f" cx="255.998" cy="255.998" r="255.998"></circle><circle style="fill:#fff" cx="255.998" cy="255.998" r="197.977"></circle><path style="fill:#e0b76e" d="M256.001 464.134c-114.766 0-208.134-93.368-208.134-208.134S141.235 47.866 256.001 47.866 464.134 141.234 464.134 256s-93.368 208.134-208.133 208.134m0-395.943c-103.559 0-187.81 84.25-187.81 187.81s84.25 187.81 187.81 187.81 187.808-84.25 187.808-187.81-84.251-187.81-187.808-187.81"></path><path style="fill:#898686" d="M303.55 266.163h-57.712V147.614h20.325v98.224h37.387z"></path><path style="fill:#79b1d6" d="M256.001 111.728c-5.612 0-10.162-4.55-10.162-10.162V91.322c0-5.612 4.55-10.162 10.162-10.162 5.614 0 10.162 4.55 10.162 10.162v10.244c0 5.612-4.55 10.162-10.162 10.162m0 319.112c-5.612 0-10.162-4.55-10.162-10.162v-10.244c0-5.612 4.55-10.162 10.162-10.162 5.614 0 10.162 4.55 10.162 10.162v10.244c0 5.612-4.55 10.162-10.162 10.162m166.312-164.677h-11.879c-5.614 0-10.162-4.55-10.162-10.162s4.549-10.162 10.162-10.162h11.879c5.614 0 10.162 4.55 10.162 10.162.001 5.612-4.548 10.162-10.162 10.162m-320.747 0H89.687c-5.612 0-10.162-4.55-10.162-10.162s4.55-10.162 10.162-10.162h11.879c5.612 0 10.162 4.55 10.162 10.162s-4.55 10.162-10.162 10.162"></path><circle style="fill:#79b1d6" cx="339.262" cy="111.773" r="10.162"></circle><circle style="fill:#79b1d6" cx="400.209" cy="172.734" r="10.162"></circle><circle style="fill:#79b1d6" cx="400.209" cy="339.262" r="10.162"></circle><circle style="fill:#79b1d6" cx="339.262" cy="400.223" r="10.162"></circle><circle style="fill:#79b1d6" cx="172.734" cy="400.223" r="10.162"></circle><circle style="fill:#79b1d6" cx="111.787" cy="339.262" r="10.162"></circle><circle style="fill:#79b1d6" cx="111.787" cy="172.734" r="10.162"></circle><circle style="fill:#79b1d6" cx="172.734" cy="111.773" r="10.162"></circle></svg>
+	</div>
+    <div class="stat-info">
+        <div class="stat-label">Uptime</div>
+        <div class="stat-value" id="uptime-value">17h 19m 11s</div>
+    </div>
+</div>
+  <div class="stat-card">
+        <div class="stat-icon internet">
+            <span>
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286.91 286.91"><path style="color:#000;fill:#0059b3" d="M484.49 498.52c0 76.076-76.558 137.75-171 137.75-94.439 0-171-61.672-171-137.75 0-76.076 76.558-137.75 171-137.75 94.439 0 171 61.672 171 137.75" transform="matrix(.83895 0 0 1.0414 -119.54 -375.734)"></path><g style="stroke:#fff"><path style="color:#000;stroke:#fff;stroke-linecap:round;stroke-width:14.992;fill:none" d="M422.86 483.79c0 56.806-46.69 102.86-104.29 102.86-57.595 0-104.29-46.051-104.29-102.86 0-56.806 46.69-102.86 104.29-102.86 57.595 0 104.29 46.051 104.29 102.86z" transform="matrix(.94025 0 0 .92745 -156.077 -305.239)"></path><path style="stroke:#fff;stroke-width:14;fill:none" d="M230 442.36h168m-170 96.5h172m-182-47.5h188m-95.75 91.75v-184m0 184c-60.25-20.75-70.25-150.75 0-184m0 184c69.75-30.75 69.75-150.75 0-184" transform="translate(-168.486 -348.196)"></path></g></svg>
+			</span>
+        </div>
+        <div class="stat-info">
+            <div class="stat-label">Internet</div>
+            <div class="stat-value" id="internet-value" data-state="online">Online</div>
+        </div>
+    </div>
+    </div>
+    <div class="widgets-grid">
+        <div class="widget" style="order:0">
+            <div class="widget-header">
+                <span class="widget-icon cpu"></span>
+                <span class="widget-title">CPU Usage</span>
+            </div>
+            <div class="widget-body" id="cpu-widget"><div class="stat-split"><div class="ring-wrap"><svg class="ring" viewBox="0 0 104 104"><circle class="ring-track" cx="52" cy="52" r="44"></circle><circle class="ring-progress" cx="52" cy="52" r="44" style="stroke-dasharray: 276.46; stroke-dashoffset: 270.931; stroke: var(--card-success);"></circle></svg><div class="ring-label"><b>2%</b><small>Used</small></div></div><div><div class="stat-rows"><div class="stat-row"><span class="k">Load Average</span><span class="v">0.06 0.02 0.00</span></div><div class="stat-row"><span class="k">Cores</span><span class="v">4</span></div></div><svg class="cpu-spark" viewBox="0 0 160 42" preserveAspectRatio="none" aria-hidden="true"><path class="cpu-spark-fill" d="M0.00,17.40C1.16,20.40,4.64,32.40,6.96,35.40C9.28,38.40,11.59,37.80,13.91,35.40C16.23,33.00,18.55,21.00,20.87,21.00C23.19,21.00,25.51,32.40,27.83,35.40C30.14,38.40,32.46,39.60,34.78,39.00C37.10,38.40,39.42,31.80,41.74,31.80C44.06,31.80,46.38,38.40,48.70,39.00C51.01,39.60,53.33,35.40,55.65,35.40C57.97,35.40,60.29,39.60,62.61,39.00C64.93,38.40,67.25,31.80,69.57,31.80C71.88,31.80,74.20,37.80,76.52,39.00C78.84,40.20,81.16,39.00,83.48,39.00C85.80,39.00,88.12,39.60,90.43,39.00C92.75,38.40,95.07,35.40,97.39,35.40C99.71,35.40,102.03,38.40,104.35,39.00C106.67,39.60,108.99,39.00,111.30,39.00C113.62,39.00,115.94,39.00,118.26,39.00C120.58,39.00,122.90,39.60,125.22,39.00C127.54,38.40,129.86,35.40,132.17,35.40C134.49,35.40,136.81,40.20,139.13,39.00C141.45,37.80,143.77,28.20,146.09,28.20C148.41,28.20,150.72,38.40,153.04,39.00C155.36,39.60,158.84,33.00,160.00,31.80L160.00,42.00L0,42.00Z" style="fill: var(--card-success);"></path><path class="cpu-spark-line" d="M0.00,17.40C1.16,20.40,4.64,32.40,6.96,35.40C9.28,38.40,11.59,37.80,13.91,35.40C16.23,33.00,18.55,21.00,20.87,21.00C23.19,21.00,25.51,32.40,27.83,35.40C30.14,38.40,32.46,39.60,34.78,39.00C37.10,38.40,39.42,31.80,41.74,31.80C44.06,31.80,46.38,38.40,48.70,39.00C51.01,39.60,53.33,35.40,55.65,35.40C57.97,35.40,60.29,39.60,62.61,39.00C64.93,38.40,67.25,31.80,69.57,31.80C71.88,31.80,74.20,37.80,76.52,39.00C78.84,40.20,81.16,39.00,83.48,39.00C85.80,39.00,88.12,39.60,90.43,39.00C92.75,38.40,95.07,35.40,97.39,35.40C99.71,35.40,102.03,38.40,104.35,39.00C106.67,39.60,108.99,39.00,111.30,39.00C113.62,39.00,115.94,39.00,118.26,39.00C120.58,39.00,122.90,39.60,125.22,39.00C127.54,38.40,129.86,35.40,132.17,35.40C134.49,35.40,136.81,40.20,139.13,39.00C141.45,37.80,143.77,28.20,146.09,28.20C148.41,28.20,150.72,38.40,153.04,39.00C155.36,39.60,158.84,33.00,160.00,31.80" style="stroke: var(--card-success);"></path></svg></div></div></div>
+        </div>
+        <div class="widget" style="order:1">
+            <div class="widget-header">
+                <span class="widget-icon memory"></span>
+                <span class="widget-title">Memory</span>
+            </div>
+            <div class="widget-body" id="memory-widget"><div class="stat-split"><div class="ring-wrap"><svg class="ring" viewBox="0 0 104 104"><circle class="ring-track" cx="52" cy="52" r="44"></circle><circle class="ring-progress" cx="52" cy="52" r="44" style="stroke-dasharray: 276.46; stroke-dashoffset: 146.524; stroke: var(--card-success);"></circle></svg><div class="ring-label"><b>47%</b><small>Used</small></div></div><div><div class="stat-rows"><div class="stat-row"><span class="k">Available</span><span class="v">2.05 GB</span></div><div class="stat-row"><span class="k">Used</span><span class="v">1.88 GB</span></div><div class="stat-row"><span class="k">Buffered</span><span class="v">5.2 MB</span></div><div class="stat-row"><span class="k">Cached</span><span class="v">40.9 MB</span></div></div><div class="meter-stack"><i style="width: 47.2362%; background: var(--card-success);"></i><i style="width: 0.13%; background: var(--card-warning);"></i><i style="width: 1%; background: var(--primary-color-high);"></i></div><div class="legend"><span><i class="sw" style="background:var(--card-success);"></i>Used</span><span><i class="sw" style="background:var(--card-warning);"></i>Buffered</span><span><i class="sw" style="background:var(--primary-color-high);"></i>Cached</span><span><i class="sw" style="background:var(--dashboard-progress-track);"></i>Available</span></div></div></div></div>
+        </div>
+        <div class="widget" style="order:2">
+            <div class="widget-header">
+                <span class="widget-icon storage"></span>
+                <span class="widget-title">Storage</span>
+            </div>
+            <div class="widget-body" id="storage-widget"><table class="table"><tbody><tr class="tr"><td class="td left" width="33%">Disk space</td><td class="td left"><div class="cbi-progressbar" title="26%"><div style="width: 26%; background: linear-gradient(90deg, rgb(255, 152, 0), rgb(255, 193, 7));">26%</div></div><small>12.4 GB / 62.5 GB</small></td></tr><tr class="tr"><td class="td left" width="33%">Temp space</td><td class="td left"><div class="cbi-progressbar" title="0%"><div style="width: 0%; background: linear-gradient(90deg, rgb(33, 150, 243), rgb(100, 181, 246));">0%</div></div><small>1008 KB / 62.5 GB</small></td></tr></tbody></table></div>
+        </div>
+<div class="widget" style="order:4">
+    <div class="widget-header">
+        <span class="widget-icon" style="background: #FF7043; box-shadow: 0 0 8px #FF7043;"></span>
+        <span class="widget-title">Temperature</span>
+    </div>
+    <div class="widget-body" id="temp-widget"><div class="temp-card"><svg class="temp-thermo" viewBox="0 0 110 232" fill="none" role="meter" aria-label="CPU Temp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58°C, Normal"><defs><lineargradient id="fh-temp-mercury" gradientUnits="userSpaceOnUse" x1="0" y1="28" x2="0" y2="222"><stop class="temp-stop-a" offset="0"></stop><stop class="temp-stop-b" offset="1"></stop></lineargradient></defs><path class="temp-tube" d="M16 168.5V22a20 20 0 0 1 40 0v146.5a34 34 0 1 1-40 0Z"></path><g class="temp-glow" fill="url(#fh-temp-mercury)"><rect class="temp-fill" x="26" width="20" rx="10" y="91.84" height="108.16"></rect><circle cx="36" cy="196" r="24"></circle></g><line class="temp-tick" x1="76" x2="98" y1="28" y2="28"></line><line class="temp-tick crit" x1="76" x2="88" y1="43.19999999999999" y2="43.19999999999999"></line><line class="temp-tick hot" x1="76" x2="88" y1="73.60000000000001" y2="73.60000000000001"></line><line class="temp-tick" x1="76" x2="98" y1="104" y2="104"></line><line class="temp-tick" x1="76" x2="88" y1="142" y2="142"></line><line class="temp-mark" x1="76" x2="98" y1="99.84" y2="99.84"></line></svg><span class="temp-sep" aria-hidden="true"></span><div class="temp-info"><span class="temp-label">CPU Temp</span><div class="temp-value"><span class="temp-num">58</span><span class="temp-unit">°C</span></div></div></div></div>
+</div>
+<div class="widget widget-full" id="wireless-widget-container" style="order:5">
+    <div class="widget-header">
+        <span class="widget-icon" style="background: #AB47BC; box-shadow: 0 0 8px #AB47BC;"></span>
+        <span class="widget-title">Wireless</span>
+    </div>
+    <div class="widget-body" id="wireless-widget"><div class="fh-wireless-content"><div class="fh-empty" style="display: none;">No wireless radios found</div><div class="fh-tiles fh-tiles-radios"><div class="fh-radio is-up"><div class="fh-radio-kind">WiFi</div><div class="fh-radio-band">2.4GHz</div><div class="fh-radio-state">● Active</div></div><div class="fh-radio is-up"><div class="fh-radio-kind">WiFi</div><div class="fh-radio-band">5GHz</div><div class="fh-radio-state">● Active</div></div></div><div class="fh-empty" style="display: none;">No connected clients</div><div class="fh-wireless-clients"><div class="fh-clients"><div class="fh-clients-head"><span class="fh-chip fh-chip-ssid">FullBand</span><span class="fh-chip fh-band-24">2.4GHz</span><span class="fh-clients-count">1 clients</span></div><div class="fh-clients-scroll"><table class="table fh-clients-table"><thead><tr class="tr"><th class="th">Hostname</th><th class="th">IP Address</th><th class="th">MAC</th><th class="th">Signal</th></tr></thead><tbody><tr class="tr"><td class="td fh-c-host">Client-01</td><td class="td fh-c-ip">192.168.88.21</td><td class="td fh-c-mac">000-000-000</td><td class="td fh-c-sig"><div class="fh-signal" title="-61 dBm" style="--fh-sig: rgb(94,173,72);"><div class="is-on"></div><div class="is-on"></div><div class="is-on"></div><div class=""></div></div></td></tr></tbody></table></div></div><div class="fh-clients"><div class="fh-clients-head"><span class="fh-chip fh-chip-ssid">FullBand</span><span class="fh-chip fh-band-5">5GHz</span><span class="fh-clients-count">1 clients</span></div><div class="fh-clients-scroll"><table class="table fh-clients-table"><thead><tr class="tr"><th class="th">Hostname</th><th class="th">IP Address</th><th class="th">MAC</th><th class="th">Signal</th></tr></thead><tbody><tr class="tr"><td class="td fh-c-host">Client-02</td><td class="td fh-c-ip">192.168.88.20</td><td class="td fh-c-mac">000-000-000</td><td class="td fh-c-sig"><div class="fh-signal" title="-56 dBm" style="--fh-sig: rgb(76,175,80);"><div class="is-on"></div><div class="is-on"></div><div class="is-on"></div><div class="is-on"></div></div></td></tr></tbody></table></div></div></div></div></div>
+</div>
+<div class="widget widget-full" id="network-widget-container" style="order:6">
+    <div class="widget-header">
+        <span class="widget-icon" style="background: #FF5722; box-shadow: 0 0 8px #FF5722;"></span>
+        <span class="widget-title">Ethernet Ports</span>
+    </div>
+    <div class="widget-body" id="network-widget"><div class="fh-network-content"><div class="fh-empty" style="display: none;">No Ethernet ports found</div><div class="fh-tiles"><div class="fh-port is-up"><div class="fh-port-kind">LAN</div><div class="fh-port-name">eth0</div><div class="fh-port-state">● Online</div><div class="fh-port-speed">2.5 Gbps</div></div><div class="fh-port is-up"><div class="fh-port-kind">LAN</div><div class="fh-port-name">lan2</div><div class="fh-port-state">● Online</div><div class="fh-port-speed">1.0 Gbps</div></div><div class="fh-port"><div class="fh-port-kind">LAN</div><div class="fh-port-name">lan3</div><div class="fh-port-state">○ No Link</div><div class="fh-port-speed" style="display: none;"></div></div><div class="fh-port"><div class="fh-port-kind">LAN</div><div class="fh-port-name">lan4</div><div class="fh-port-state">○ No Link</div><div class="fh-port-speed" style="display: none;"></div></div><div class="fh-port is-up"><div class="fh-port-kind">WAN</div><div class="fh-port-name">wan</div><div class="fh-port-state">● Online</div><div class="fh-port-speed">1.0 Gbps</div></div></div><div class="fh-clients fh-clients-lan"><div class="fh-clients-head"><span class="fh-chip fh-chip-lan">LAN</span><span class="fh-clients-count">2 clients</span></div><div class="fh-clients-scroll"><table class="table fh-clients-table"><thead><tr class="tr"><th class="th">Hostname</th><th class="th">IP Address</th><th class="th">MAC</th></tr></thead><tbody><tr class="tr"><td class="td fh-c-host">Client-03</td><td class="td fh-c-ip">192.168.88.31</td><td class="td fh-c-mac">8C:3B:AD:41:9E:2F</td></tr><tr class="tr"><td class="td fh-c-host">Client-04</td><td class="td fh-c-ip">192.168.88.45</td><td class="td fh-c-mac">42:7C:1D:90:3B:66</td></tr></tbody></table></div></div><div class="fh-empty" style="display: none;">Failed to load LAN clients</div></div></div>
+</div>
+    </div>
+</div>
+		</div>
+		</div>
+		<script>
+(function() {
+    var widgets = document.querySelectorAll('.widget-body');
+    setTimeout(function() {
+        for (var i = 0; i < widgets.length; i++) {
+            var loader = widgets[i].querySelector('.widget-loading');
+            var content = widgets[i].querySelector('.widget-content');
+            if (loader) loader.style.display = 'none';
+            if (content) content.style.display = '';
+        }
+    }, 1000);
+    var UPTIME_STORAGE_KEY = 'fh_dashboard_uptime_boot';
+    var UPTIME_BASE_SECONDS = 17 * 3600 + 19 * 60 + 11;
+    var uptimeBoot = null;
+    var uptimeTimer = null;
+    var uptimeText = '';
+    function getUptimeBoot() {
+        var stored = null;
+        try { stored = localStorage.getItem(UPTIME_STORAGE_KEY); } catch (e) {}
+        var ts = stored ? parseInt(stored, 10) : NaN;
+        if (!ts || isNaN(ts) || ts > Date.now()) {
+            ts = Date.now() - UPTIME_BASE_SECONDS * 1000;
+            try { localStorage.setItem(UPTIME_STORAGE_KEY, String(ts)); } catch (e) {}
+        }
+        return ts;
+    }
+    function formatUptime(total) {
+        total = Math.max(0, Math.floor(total));
+        var days = Math.floor(total / 86400);
+        var hours = Math.floor(total % 86400 / 3600);
+        var minutes = Math.floor(total % 3600 / 60);
+        var seconds = total % 60;
+        return (days > 0 ? days + ' day ' : '') + hours + 'h ' + minutes + 'm ' + seconds + 's';
+    }
+    function updateUptime() {
+        var el = document.getElementById('uptime-value');
+        if (!el) return;
+        var text = formatUptime((Date.now() - uptimeBoot) / 1000);
+        if (text !== uptimeText) { uptimeText = text; el.textContent = text; }
+    }
+    function stopUptime() {
+        if (uptimeTimer) { clearTimeout(uptimeTimer); uptimeTimer = null; }
+    }
+    function startUptime() {
+        stopUptime();
+        if (document.hidden) return;
+        if (uptimeBoot === null) uptimeBoot = getUptimeBoot();
+        updateUptime();
+        uptimeTimer = setTimeout(startUptime, 1020 - (Date.now() - uptimeBoot) % 1000);
+    }
+    function onVisibilityChange() {
+        if (document.hidden) stopUptime(); else startUptime();
+    }
+    function randomValue(min, max, current) {
+        var value;
+        do { value = Math.floor(Math.random() * (max - min + 1)) + min; } while (value === current);
+        return value;
+    }
+    function findMemStatValue(label) {
+        var rows = document.querySelectorAll('#memory-widget .stat-row');
+        for (var i = 0; i < rows.length; i++) {
+            var k = rows[i].querySelector('.k');
+            if (k && k.textContent.trim() === label) {
+                return rows[i].querySelector('.v');
+            }
+        }
+        return null;
+    }
+    var RING_R = 44, RING_C = 2 * Math.PI * RING_R;
+    var CPU_HIST_LEN = 24, CPU_SPARK_W = 160, CPU_SPARK_H = 42, CPU_SPARK_PAD = 3, CPU_SPARK_MIN_RANGE = 45, CPU_SPARK_HEADROOM = 0.15;
+    var CPU_SPARK_STORAGE_KEY = 'foxhound:cpuSparkHistory';
+    function loadCpuHistory() {
+        try {
+            var raw = localStorage.getItem(CPU_SPARK_STORAGE_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return null;
+            var out = [];
+            for (var i = 0; i < parsed.length && out.length < CPU_HIST_LEN; i++) {
+                var v = Number(parsed[i]);
+                if (isFinite(v)) out.push(Math.max(0, Math.min(100, v)));
+            }
+            return out.length ? out : null;
+        } catch (e) { return null; }
+    }
+    function saveCpuHistory() {
+        try { localStorage.setItem(CPU_SPARK_STORAGE_KEY, JSON.stringify(cpuHistory)); } catch (e) {}
+    }
+    function seedCpuHistory(len) {
+        var out = [], val = randomValue(2, 18, -1);
+        for (var i = 0; i < len; i++) {
+            val = Math.max(2, Math.min(18, val + (Math.random() * 6 - 3)));
+            out.push(Math.round(val));
+        }
+        return out;
+    }
+    var cpuHistoryPersisted = loadCpuHistory();
+    var cpuHistorySeeded = !cpuHistoryPersisted;
+    var cpuHistory = cpuHistoryPersisted || seedCpuHistory(CPU_HIST_LEN);
+    function ringColor(pct, warnAt, dangerAt) {
+        return pct < warnAt ? 'var(--card-success)' : pct < dangerAt ? 'var(--card-warning)' : 'var(--card-danger)';
+    }
+    function formatBytesMB(mb) {
+        if (!isFinite(mb) || mb <= 0) return '0 B';
+        if (mb < 1) return Math.round(mb * 1024) + ' KB';
+        if (mb < 1024) return mb.toFixed(mb < 10 ? 2 : 1) + ' MB';
+        return (mb / 1024).toFixed(2) + ' GB';
+    }
+    function cpuSparkPoints(values) {
+        var count = values.length;
+        if (count < 2) return [];
+        var stepX = CPU_SPARK_W / (count - 1), lo = values[0], hi = values[0];
+        for (var j = 1; j < count; j++) { if (values[j] < lo) lo = values[j]; if (values[j] > hi) hi = values[j]; }
+        var range = hi - lo, pad = range < CPU_SPARK_MIN_RANGE ? (CPU_SPARK_MIN_RANGE - range) / 2 : range * CPU_SPARK_HEADROOM;
+        lo = Math.max(0, lo - pad); hi = Math.min(100, hi + pad);
+        if (hi - lo < 1) hi = Math.min(100, lo + 1);
+        var span = hi - lo, points = [];
+        for (var i = 0; i < count; i++) {
+            var v = Math.max(0, Math.min(100, values[i]));
+            var norm = Math.max(0, Math.min(1, (v - lo) / span));
+            var x = i * stepX, y = CPU_SPARK_H - CPU_SPARK_PAD - norm * (CPU_SPARK_H - CPU_SPARK_PAD * 2);
+            points.push({ x: x, y: y });
+        }
+        return points;
+    }
+    function smoothLine(points) {
+        var n = points.length;
+        if (n === 0) return '';
+        if (n === 1) return 'M' + points[0].x.toFixed(2) + ',' + points[0].y.toFixed(2);
+        var d = 'M' + points[0].x.toFixed(2) + ',' + points[0].y.toFixed(2);
+        for (var i = 0; i < n - 1; i++) {
+            var p0 = points[i - 1] || points[i], p1 = points[i], p2 = points[i + 1], p3 = points[i + 2] || p2;
+            var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+            var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+            d += 'C' + c1x.toFixed(2) + ',' + c1y.toFixed(2) + ',' + c2x.toFixed(2) + ',' + c2y.toFixed(2) + ',' + p2.x.toFixed(2) + ',' + p2.y.toFixed(2);
+        }
+        return d;
+    }
+    function smoothFill(points) {
+        if (points.length === 0) return '';
+        return smoothLine(points) + 'L' + CPU_SPARK_W.toFixed(2) + ',' + CPU_SPARK_H.toFixed(2) + 'L0,' + CPU_SPARK_H.toFixed(2) + 'Z';
+    }
+    function paintSpark() {
+        var line = document.querySelector('#cpu-widget .cpu-spark-line');
+        var fill = document.querySelector('#cpu-widget .cpu-spark-fill');
+        if (!line || !fill) return;
+        var points = cpuSparkPoints(cpuHistory);
+        line.setAttribute('d', smoothLine(points));
+        fill.setAttribute('d', smoothFill(points));
+    }
+    function pushCpuSample(usage) {
+        cpuHistory.push(usage);
+        if (cpuHistory.length > CPU_HIST_LEN) cpuHistory.shift();
+        saveCpuHistory();
+        paintSpark();
+    }
+    function applyInitialCpuState() {
+        if (!cpuHistory.length) return;
+        var ring = document.querySelector('#cpu-widget .ring-progress');
+        var pctLabel = document.querySelector('#cpu-widget .ring-label b');
+        var line = document.querySelector('#cpu-widget .cpu-spark-line');
+        var fill = document.querySelector('#cpu-widget .cpu-spark-fill');
+        if (!ring || !pctLabel || !line || !fill) return;
+        var value = Math.max(0, Math.min(100, Math.round(cpuHistory[cpuHistory.length - 1])));
+        var color = ringColor(value, 50, 80);
+        ring.style.strokeDashoffset = String(RING_C * (1 - value / 100));
+        ring.style.stroke = color;
+        pctLabel.textContent = value + '%';
+        line.style.stroke = color;
+        fill.style.fill = color;
+        paintSpark();
+        if (cpuHistorySeeded) saveCpuHistory();
+    }
+    var MEM_TOTAL_MB = 3.98 * 1024, MEM_BUFFERED_MB = 5.2, MEM_CACHED_MB = 40.9;
+    var memUsedMB = 1925.12;
+    function updateCpu() {
+        var ring = document.querySelector('#cpu-widget .ring-progress');
+        var pctLabel = document.querySelector('#cpu-widget .ring-label b');
+        var line = document.querySelector('#cpu-widget .cpu-spark-line');
+        var fill = document.querySelector('#cpu-widget .cpu-spark-fill');
+        if (!ring || !pctLabel || !line || !fill) return;
+        var current = parseInt(pctLabel.textContent, 10) || 2;
+        var value = randomValue(2, 18, current);
+        var color = ringColor(value, 50, 80);
+        ring.style.strokeDashoffset = String(RING_C * (1 - value / 100));
+        ring.style.stroke = color;
+        pctLabel.textContent = value + '%';
+        line.style.stroke = color;
+        fill.style.fill = color;
+        pushCpuSample(value);
+    }
+    function updateMemory() {
+        var ring = document.querySelector('#memory-widget .ring-progress');
+        var pctLabel = document.querySelector('#memory-widget .ring-label b');
+        var usedValue = findMemStatValue('Used');
+        var availableValue = findMemStatValue('Available');
+        var barUsed = document.querySelector('#memory-widget .meter-stack i:first-child');
+        if (!ring || !pctLabel || !usedValue || !availableValue || !barUsed) return;
+        var amount = Math.random() < 0.5 ? 10 : 20;
+        var change = Math.random() < 0.5 ? -amount : amount;
+        memUsedMB = Math.max(0, Math.min(MEM_TOTAL_MB - MEM_BUFFERED_MB - MEM_CACHED_MB, memUsedMB + change));
+        var percent = Math.round((memUsedMB / MEM_TOTAL_MB) * 100);
+        var color = ringColor(percent, 60, 85);
+        ring.style.strokeDashoffset = String(RING_C * (1 - percent / 100));
+        ring.style.stroke = color;
+        pctLabel.textContent = percent + '%';
+        usedValue.textContent = formatBytesMB(memUsedMB);
+        availableValue.textContent = formatBytesMB(Math.max(0, MEM_TOTAL_MB - memUsedMB - MEM_BUFFERED_MB - MEM_CACHED_MB));
+        barUsed.style.width = Math.min(100, (memUsedMB / MEM_TOTAL_MB) * 100) + '%';
+    }
+    function update() { updateCpu(); updateMemory(); }
+    var refreshTimer = null;
+    var isPaused = false;
+    function startRefreshing() {
+        stopRefreshing();
+        update();
+        refreshTimer = setInterval(update, 2500 + Math.floor(Math.random() * 1500));
+    }
+    function stopRefreshing() {
+        if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+    }
+    function toggleRefreshing() {
+        var toggleBtn = document.getElementById('fhDashToggle');
+        var label = document.getElementById('fhDashIndicatorLabel');
+        isPaused = !isPaused;
+        var indicator = document.querySelector('.fh-dash-indicator');
+        if (isPaused) {
+            stopRefreshing();
+            if (toggleBtn) toggleBtn.setAttribute('aria-pressed', 'true');
+            if (indicator) indicator.classList.add('paused');
+            if (label) label.textContent = 'Paused';
+        } else {
+            startRefreshing();
+            if (toggleBtn) toggleBtn.setAttribute('aria-pressed', 'false');
+            if (indicator) indicator.classList.remove('paused');
+            if (label) label.textContent = 'Refreshing';
+        }
+    }
+    var started = false;
+    function init() {
+        if (started) return;
+        started = true;
+        applyInitialCpuState();
+        startRefreshing();
+        startUptime();
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        var toggleBtn = document.getElementById('fhDashToggle');
+        if (toggleBtn) toggleBtn.addEventListener('click', toggleRefreshing);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noopener noreferrer">
+					LuCI openwrt-24.10 branch (26.148.37199~3cf713a)</a>
+				/
+				<a href="https://github.com/fullband7/openwrt-theme-foxhound" target="_blank" rel="noopener noreferrer" style="color:var(--footer-fhc)">
+					FoxHound Theme <span data-fh-version></span></a>
+			</span>
+			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
+		</footer>
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div></body></html>

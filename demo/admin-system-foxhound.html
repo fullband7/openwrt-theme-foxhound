@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<title>OpenWrt - LuCI</title>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="luci-static/foxhound/resources/css/cascade.css">
+		<link id="fh-theme-css" rel="stylesheet" href="luci-static/foxhound/resources/css/palette/dark.css">
+		<script src="luci-static/resources/theme-mode.js"></script>
+		<script src="luci-static/resources/theme-animations.js"></script>
+		<link rel="stylesheet" href="luci-static/foxhound/resources/css/mobile.css">
+		<link rel="stylesheet" href="luci-static/foxhound/resources/css/icons.css">
+		<link rel="stylesheet" href="luci-static/foxhound/resources/css/passwall.css">
+		<link rel="icon" href="luci-static/foxhound/logo_48.png" sizes="48x48">
+		<link rel="icon" href="luci-static/foxhound/logo.svg" sizes="any">
+		<script src="luci-static/foxhound/resources/js/backbone.js"></script>
+	</head>
+	<body class="lang_en " data-page="admin-system-foxhound">
+		<header>
+			<div class="left-head">
+				<a href="index.html">
+					<img src="luci-static/foxhound/resources/icons/logo.svg" id="theme-logo" alt="Main Logo">
+					<span>FoxHound<p>OpenWRT - Wireless Freedom</p></span>
+				</a>
+			</div>
+		</header>
+		<div class="fh-toolbar" id="fhToolbar">
+			<div class="fh-toolbar-inner">
+				<div class="fh-search" id="fhSearch">
+					<span class="fh-search-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="m21 21-4.3-4.3"></path>
+						</svg>
+					</span>
+					<input type="text" id="fhSearchInput" class="fh-search-input" autocomplete="off" spellcheck="false" placeholder="Search..." aria-label="Search settings">
+					<button type="button" id="fhSearchClear" class="fh-search-clear" aria-label="Clear search" hidden="">×</button>
+					<div class="fh-search-results" id="fhSearchResults" role="listbox" hidden=""></div>
+				</div>
+				<div id="indicators" class="indi">
+				</div>
+			</div>
+		</div>
+		<div class="menu-toggle">
+			<button type="button" id="menuToggle" aria-controls="sideMenu" aria-expanded="false" aria-label="Menu">Menu</button>
+		</div>
+		<div class="menu-overlay" id="menuOverlay"></div>
+		<div class="main-wrapper">
+			<div class="nav-wrapper" id="sideMenu">
+				<div class="sticky-nav">
+					<ul class="nav fh-menu fh-menu-ready" id="topmenu" style="" data-fh-ready="1"><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-status" href="#" aria-expanded="false">Status</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="index.html">Dashboard</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-overview.html">Overview</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-routesj.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-nftables.html">Firewall</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-logs.html">System Log</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-processes.html">Processes</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-channel-analysis.html">Channel Analysis</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-status-realtime.html">Realtime Graphs</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown active fh-menu-item--active"><a class="fh-menu-link menu menu-system" href="#" aria-expanded="false">System</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-system.html">System</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-admin.html">Administration</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-package-manager.html">Software</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-startup.html">Startup</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-crontab.html">Scheduled Tasks</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-attendedsysupgrade.html">Attended Sysupgrade</a></li><li class="fh-submenu-item active fh-submenu-item--active"><a class="fh-submenu-link" href="admin-system-foxhound.html">Theme Settings</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-system-flash.html">Backup / Flash Firmware</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="#">Reboot</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-services" href="#" aria-expanded="false">Services</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-services-passwall2.html">PassWall 2</a></li></ul></li><li class="fh-menu-item dropdown fh-menu-item--dropdown"><a class="fh-menu-link menu menu-network" href="#" aria-expanded="false">Network</a><ul class="dropdown-menu fh-submenu"><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-network.html">Interfaces</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-wireless.html">Wireless</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-routes.html">Routing</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dhcp.html">DHCP</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-dns.html">DNS</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-diagnostics.html">Diagnostics</a></li><li class="fh-submenu-item"><a class="fh-submenu-link" href="admin-network-firewall.html">Firewall</a></li></ul></li><li class="fh-menu-item"><a class="fh-menu-link" href="#">Log out</a></li></ul>
+					<div class="taskbar-heading">Taskbar</div>
+					<ul class="taskbar" aria-label="Taskbar">
+						<li class="taskbar-item nav-syslog" data-menu-path="admin/status/logs">
+							<a href="admin-status-logs.html">System Log</a>
+						</li>
+						<li class="taskbar-item nav-software" data-menu-path="admin/system/package-manager">
+							<a href="admin-system-package-manager.html">Software</a>
+						</li>
+						<li class="taskbar-item nav-passwall" data-menu-path="admin/services/passwall2">
+							<a href="admin-services-passwall2.html">PassWall 2</a>
+						</li>
+					</ul>
+					<div class="nav-actions">
+						<span class="nav-reboot">
+							<a href="#">Reboot</a>
+						</span>
+						<span class="logout">
+							<a href="#">Log Out</a>
+						</span>
+					</div>
+				</div>
+			</div>
+			<div id="maincontent" class="container">
+				<noscript>
+					<div class="alert-message warning">
+						<h4>JavaScript required!</h4>
+						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+					</div>
+				</noscript>
+				 <div class="fh-tabmenu-wrap" id="tabmenu" style="display:none"></div>
+<link rel="stylesheet" href="luci-static/resources/foxhound-config/settings.css">
+<link rel="stylesheet" href="luci-static/resources/foxhound-config/palette/light.css" data-fh-palette="light" media="not all">
+<link rel="stylesheet" href="luci-static/resources/foxhound-config/palette/tailwind.css" data-fh-palette="tailwind" media="not all">
+<ul class="cbi-tabmenu">
+        <li id="subtab_theme" class="cbi-tab"><a href="#" data-fh-subtab="theme">Look &amp; Feel</a></li>
+        <li id="subtab_widget" class="cbi-tab-disabled"><a href="#" data-fh-subtab="widget">Widgets</a></li>
+    </ul>
+    <div id="subcontainer_theme" style="display: block;">
+<div class="cbi-map">
+    <div class="cbi-map-descr">
+	<span style="color:var(--upload-note-color);">Note :</span> Logos support PNG, JPG/JPEG, GIF and WEBP. Backgrounds support only JPG/JPEG.
+	</div>
+    <div class="cbi-section">
+        <div class="cbi-section-node">
+            <div class="cbi-value">
+            <div class="cbi-value-header">Header Bio</div>
+            <div class="cbi-value-field">
+       <input type="text" id="about_text_input" class="cbi-input-text" maxlength="30" style="width:100%;color:inherit" value="OpenWRT - Wireless Freedom">
+                <div style="margin-top: 8px;">
+                    <button type="button" id="save_about_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Apply Changes</button>
+                </div>
+            </div>
+            </div>
+            <div class="cbi-value">
+            <div class="cbi-value-header">Color Mode</div>
+            <div class="cbi-value-field">
+                <select id="theme_mode_select" class="cbi-input-select" data-current-palette="dark"><option value="dark" selected="">Dark</option><option value="light">Light</option><option value="tailwind">Tailwind</option></select>
+                <div style="margin-top: 8px;">
+                    <button type="button" id="theme_apply_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Apply</button>
+                </div>
+            </div>
+            </div>
+            <div class="cbi-value">
+                <div class="cbi-value-header">Header Logo</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_main_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_main_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+            <div class="cbi-value">
+                <div class="cbi-value-header">Login Page Logo</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_login_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_login_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+            <div class="cbi-value">
+                <div class="cbi-value-header">Dashboard Wallpaper</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_bg_main_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_bg_main_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Remove</button>
+                    </div>
+                </div>
+            </div>
+            <div class="cbi-value">
+                <div class="cbi-value-header">Login Wallpaper</div>
+                <div class="cbi-value-field">
+                    <div>
+                        <button type="button" id="upload_bg_login_btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Upload</button>
+                        <button type="button" id="reset_bg_login_btn" class="cbi-button cbi-button-remove" style="margin-left: 5px;color:var(--color-white)">Remove</button>
+                    </div>
+                </div>
+            </div>
+            <div class="cbi-value">
+                <div class="cbi-value-header">Background Animations</div>
+                <div class="cbi-value-field">
+                    <div style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 24px">
+                        <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;white-space:nowrap">
+                            <input type="checkbox" id="fh-animations-dashboard" checked>
+                            <span>Dashboard</span>
+                        </label>
+                        <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;white-space:nowrap">
+                            <input type="checkbox" id="fh-animations-login" checked>
+                            <span>Login Page</span>
+                        </label>
+                    </div>
+                    <select id="fh-animations-select" class="cbi-input-select" data-current="none" data-dashboard="1" aria-label="Background Animations">
+                        <option value="none" selected>None</option>
+                    </select>
+                    <p id="fh-animations-error" role="alert" style="margin:0;font-size:14px;font-weight:600;line-height:1.5;color:var(--error-text-color)" hidden></p>
+                    <p id="fh-animations-note" role="status" style="margin:0;font-size:13px;line-height:1.6;color:var(--upload-note-color)" hidden></p>
+                    <div style="margin-top:auto">
+                        <button type="button" id="fh-animations-apply" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply" disabled>Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cbi-map fh-tb" id="fh-tb" data-items="admin/status/logs admin/system/package-manager admin/services/passwall2" data-max="16">
+    <div class="cbi-section">
+        <div class="cbi-section-node">
+            <div class="cbi-value fh-tb-card">
+                <div class="cbi-value-header">Taskbar</div>
+                <div class="cbi-value-field">
+                    <p class="fh-tb-descr">Choose which pages appear in the sidebar taskbar and drag the handle to change their order.</p>
+                    <div class="fh-tb-toolbar">
+                        <button type="button" id="fh-tb-add" class="cbi-button cbi-button-action fh-tb-btn-primary">+ Add new menu</button>
+                        <div class="fh-tb-status">
+                            <span id="fh-tb-dirty" class="fh-tb-dirty" hidden="">Unsaved changes</span>
+                            <span id="fh-tb-count" aria-live="polite">3 / 16</span>
+                        </div>
+                    </div>
+                    <ul id="fh-tb-list" class="fh-tb-list" aria-label="Taskbar items"><li class="fh-tb-item" data-path="admin/status/logs"><button type="button" class="fh-tb-handle" title="Drag to reorder" aria-label="Reorder: System Log"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg></button><span class="fh-tb-index">1</span><div class="fh-tb-text"><div class="fh-tb-title"><span class="fh-tb-title-text">System Log</span></div><div class="fh-tb-path">admin/status/logs</div></div><button type="button" class="fh-tb-remove" title="Remove" aria-label="Remove: System Log"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button></li><li class="fh-tb-item" data-path="admin/system/package-manager"><button type="button" class="fh-tb-handle" title="Drag to reorder" aria-label="Reorder: Software"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg></button><span class="fh-tb-index">2</span><div class="fh-tb-text"><div class="fh-tb-title"><span class="fh-tb-title-text">Software</span></div><div class="fh-tb-path">admin/system/package-manager</div></div><button type="button" class="fh-tb-remove" title="Remove" aria-label="Remove: Software"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button></li><li class="fh-tb-item" data-path="admin/services/passwall2"><button type="button" class="fh-tb-handle" title="Drag to reorder" aria-label="Reorder: PassWall 2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg></button><span class="fh-tb-index">3</span><div class="fh-tb-text"><div class="fh-tb-title"><span class="fh-tb-title-text">PassWall 2</span></div><div class="fh-tb-path">admin/services/passwall2</div></div><button type="button" class="fh-tb-remove" title="Remove" aria-label="Remove: PassWall 2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button></li></ul>
+                    <p id="fh-tb-empty" class="fh-tb-empty" hidden="">The taskbar is empty. Use "Add new menu" to add a page.</p>
+                    <div class="fh-tb-actions">
+                        <button type="button" id="fh-tb-save" class="cbi-button cbi-button-apply fh-tb-btn-primary">Save &amp; Apply</button>
+                        <button type="button" id="fh-tb-reset" class="cbi-button cbi-button-remove" style="color:var(--color-white)">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+    <div id="subcontainer_widget" style="display:none;">
+<link rel="stylesheet" href="luci-static/fh-dashboard/settings.css">
+<link rel="stylesheet" href="luci-static/fh-dashboard/palette/tailwind.css" data-fh-palette="tailwind" media="not all">
+<div class="cbi-map">
+    <div class="cbi-map-descr">Choose which dashboard widgets are shown, and drag the handle to reorder them.</div>
+    <div class="fh-widgets-grid" id="fh-widget-settings-grid">
+        <div class="widget fh-widget-card" data-widget="cpu">
+            <div class="widget-header">
+                <span class="widget-icon cpu"></span>
+                <span class="widget-title">CPU Usage</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="cpu" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="memory">
+            <div class="widget-header">
+                <span class="widget-icon memory"></span>
+                <span class="widget-title">Memory</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="memory" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="storage">
+            <div class="widget-header">
+                <span class="widget-icon storage"></span>
+                <span class="widget-title">Storage</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="storage" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card fh-widget-disabled" data-widget="vpn">
+            <div class="widget-header">
+                <span class="widget-icon" style="background: var(--widget-icon-vpn); box-shadow: 0 0 8px var(--widget-icon-vpn);"></span>
+                <span class="widget-title">VPN Status</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="vpn" data-state="disabled">Disabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="temp">
+            <div class="widget-header">
+                <span class="widget-icon" style="background: var(--widget-icon-temp); box-shadow: 0 0 8px var(--widget-icon-temp);"></span>
+                <span class="widget-title">Temperature</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="temp" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="wireless">
+            <div class="widget-header">
+                <span class="widget-icon" style="background: var(--widget-icon-wireless); box-shadow: 0 0 8px var(--widget-icon-wireless);"></span>
+                <span class="widget-title">Wireless</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="wireless" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+        <div class="widget fh-widget-card" data-widget="network">
+            <div class="widget-header">
+                <span class="widget-icon" style="background: var(--widget-icon-network); box-shadow: 0 0 8px var(--widget-icon-network);"></span>
+                <span class="widget-title">Ethernet Ports</span>
+                <span class="fh-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="3" r="1.3"></circle><circle cx="11" cy="3" r="1.3"></circle><circle cx="5" cy="8" r="1.3"></circle><circle cx="11" cy="8" r="1.3"></circle><circle cx="5" cy="13" r="1.3"></circle><circle cx="11" cy="13" r="1.3"></circle></svg>
+                </span>
+            </div>
+            <div class="widget-body">
+                <button type="button" class="fh-widget-toggle-btn" data-widget="network" data-state="enabled">Enabled</button>
+            </div>
+        </div>
+    </div>
+    <div class="fh-widgets-savebar">
+        <button type="button" id="fh-widgets-save-btn" style="background:var(--button-apply);border:var(--button-apply-border);color:var(--color-white)" class="cbi-button cbi-button-apply">Save &amp; Apply</button>
+    </div>
+</div>
+    </div>
+		</div>
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noopener noreferrer">
+					LuCI (HEAD detached at 128a7812) branch (26.180.75667~128a781)</a>
+				/
+				<a href="https://github.com/fullband7/openwrt-theme-foxhound" target="_blank" rel="noopener noreferrer" style="color:var(--footer-fhc)">
+					FoxHound Theme <span data-fh-version></span></a>
+			</span>
+			<ul class="breadcrumb pull-right fh-modemenu" id="modemenu" style="display:none"><li class="fh-modemenu-item active fh-modemenu-item--active"><a class="fh-modemenu-link" href="index.html">Administration</a></li></ul>
+		</footer>
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
+(function(){
+    "use strict";
+    var STORAGE_KEY = "foxhound_theme_mode";
+    function currentMode(){
+        try { return localStorage.getItem(STORAGE_KEY) || "dark"; } catch (e) { return "dark"; }
+    }
+    function showModal(title, message, cls){
+        var overlay = document.getElementById("modal_overlay");
+        var modal = overlay ? overlay.querySelector(".modal") : null;
+        if (!modal) return;
+        modal.className = "modal" + (cls ? " " + cls : "");
+        modal.textContent = "";
+        var heading = document.createElement("h4");
+        heading.textContent = title;
+        var text = document.createElement("p");
+        text.className = cls === "success-upload" ? "cbi-margin-bottom spinning" : "cbi-margin-bottom";
+        text.textContent = message;
+        modal.appendChild(heading);
+        modal.appendChild(text);
+        document.body.classList.add("modal-overlay-active");
+    }
+    function showSubtab(name){
+        document.querySelectorAll("a[data-fh-subtab]").forEach(function(a){
+            var id = a.getAttribute("data-fh-subtab");
+            var on = id === name;
+            document.getElementById("subtab_" + id).className = on ? "cbi-tab" : "cbi-tab-disabled";
+            document.getElementById("subcontainer_" + id).style.display = on ? "block" : "none";
+        });
+    }
+    document.addEventListener("click", function(e){
+        var tab = e.target.closest("a[data-fh-subtab]");
+        if (!tab) return;
+        e.preventDefault();
+        showSubtab(tab.getAttribute("data-fh-subtab"));
+    });
+    document.addEventListener("DOMContentLoaded", function(){
+        var select = document.getElementById("theme_mode_select");
+        if (select) select.value = currentMode();
+        var btn = document.getElementById("theme_apply_btn");
+        if (!btn) return;
+        btn.addEventListener("click", function(){
+            var mode = select ? select.value : "dark";
+            try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+            if (typeof window.fhApplyTheme === "function") window.fhApplyTheme();
+            showModal("Success", "Theme updated! Reloading...", "success-upload");
+            setTimeout(function(){
+                window.location.replace(window.location.pathname + "?t=" + Date.now());
+            }, 900);
+        });
+    });
+})();
+</script>
+	</body></html>
