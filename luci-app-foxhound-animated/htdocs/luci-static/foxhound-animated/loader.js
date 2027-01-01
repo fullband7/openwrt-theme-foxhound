@@ -107,7 +107,7 @@
 		if (veil)
 			veil.remove();
 
-		console.warn('fh-animations: ' + status, error || '');
+		console.warn('fh_animations: ' + status, error || '');
 		report(status);
 	}
 

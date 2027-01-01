@@ -33,8 +33,8 @@
 	Promise.all([ L.require('ui'), L.require('rpc') ]).then(function (modules) {
 		var ui = modules[0];
 		var rpc = modules[1];
-		var callList = rpc.declare({ object: 'fh-animations', method: 'list', reject: true });
-		var callSet = rpc.declare({ object: 'fh-animations', method: 'set', params: [ 'effect', 'dashboard', 'login' ], reject: true });
+		var callList = rpc.declare({ object: 'fh_animations', method: 'list', reject: true });
+		var callSet = rpc.declare({ object: 'fh_animations', method: 'set', params: [ 'effect', 'dashboard', 'login' ], reject: true });
 
 		function notify(title, text, className, modalClass) {
 			ui.showModal(title, [ E('p', { 'class': className }, [ text ]) ], modalClass);

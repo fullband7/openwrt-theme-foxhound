@@ -1,10 +1,10 @@
 {%
 	import { cursor } from 'uci';
 	const config = cursor();
-	const effect = config.get('fh-animations', 'settings', 'effect');
+	const effect = config.get('fh_animations', 'settings', 'effect');
 	const target = blank_page ? 'login' : 'dashboard';
 -%}
-{% if ((effect in [ 'waves', 'birds', 'net', 'rings' ]) && config.get('fh-animations', 'settings', target) != '0'): %}
+{% if ((effect in [ 'waves', 'birds', 'net', 'rings' ]) && config.get('fh_animations', 'settings', target) != '0'): %}
 <style id="fh-animations-veil">html body:before{background-image:none!important}</style>
 <script src="/luci-static/foxhound-animated/three.min.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}"></script>
 <script src="/luci-static/foxhound-animated/vanta.{{ effect }}.min.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}"></script>

@@ -1,0 +1,15 @@
+{
+	"luci-app-foxhound-animated": {
+		"description": "Manage the FoxHound background animation",
+		"read": {
+			"ubus": {
+				"fh_animations": [ "list" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"fh_animations": [ "set" ]
+			}
+		}
+	}
+}

@@ -1,0 +1,14 @@
+#!/bin/sh
+
+[ -f /etc/config/fh-animations ] || exit 0
+
+uci -q get fh_animations.settings >/dev/null || uci set fh_animations.settings=general || exit 1
+
+for option in effect dashboard login; do
+	value=$(uci -q get "fh-animations.settings.$option") && uci set "fh_animations.settings.$option=$value"
+done
+
+uci commit fh_animations || exit 1
+rm -f /etc/config/fh-animations
+
+exit 0
