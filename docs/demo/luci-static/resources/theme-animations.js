@@ -3,7 +3,7 @@
     var STORAGE_KEY = "foxhound_animations";
     var MODE_KEY = "foxhound_theme_mode";
     var EFFECTS = ["waves", "birds", "net", "rings"];
-    var BASE = "luci-static/fh_animated/";
+    var BASE = "luci-static/foxhound-animated/";
 
     function read(){
         var saved;
