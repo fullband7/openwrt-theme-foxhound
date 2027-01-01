@@ -7,6 +7,8 @@ on:
       - "docs/demo/**"
       - "luci-theme-foxhound/htdocs/**"
       - "luci-app-foxhound-animated/htdocs/**"
+      - "luci-app-foxhound-config/htdocs/**"
+      - "luci-app-foxhound-dashboard/htdocs/**"
       - ".github/workflows/demo.yml"
       - ".github/workflows/publish.yml"
   workflow_dispatch:
@@ -31,6 +33,8 @@ jobs:
             docs/demo
             luci-theme-foxhound/htdocs
             luci-app-foxhound-animated/htdocs
+            luci-app-foxhound-config/htdocs
+            luci-app-foxhound-dashboard/htdocs
 
       - name: Prepare demo
         run: |
@@ -40,6 +44,8 @@ jobs:
           mkdir -p _site/demo/luci-static
           cp -R luci-theme-foxhound/htdocs/luci-static/foxhound _site/demo/luci-static/
           cp -R luci-app-foxhound-animated/htdocs/luci-static/foxhound-animated _site/demo/luci-static/
+          cp -R luci-app-foxhound-config/htdocs/luci-static/resources/foxhound-config _site/demo/luci-static/resources/
+          cp -R luci-app-foxhound-dashboard/htdocs/luci-static/fh-dashboard _site/demo/luci-static/
           printf '%s\n' \
             '<!doctype html>' \
             '<meta charset="utf-8">' \
