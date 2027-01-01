@@ -6,7 +6,7 @@ on:
     paths:
       - "docs/demo/**"
       - "luci-theme-foxhound/htdocs/**"
-      - "foxhound-theme-animated/htdocs/**"
+      - "luci-app-foxhound-animated/htdocs/**"
       - ".github/workflows/demo.yml"
       - ".github/workflows/publish.yml"
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
           sparse-checkout: |
             docs/demo
             luci-theme-foxhound/htdocs
-            foxhound-theme-animated/htdocs
+            luci-app-foxhound-animated/htdocs
 
       - name: Prepare demo
         run: |
@@ -39,7 +39,7 @@ jobs:
           cp -R docs/demo _site/demo
           mkdir -p _site/demo/luci-static
           cp -R luci-theme-foxhound/htdocs/luci-static/foxhound _site/demo/luci-static/
-          cp -R foxhound-theme-animated/htdocs/luci-static/fh_animated _site/demo/luci-static/
+          cp -R luci-app-foxhound-animated/htdocs/luci-static/foxhound-animated _site/demo/luci-static/
           printf '%s\n' \
             '<!doctype html>' \
             '<meta charset="utf-8">' \
